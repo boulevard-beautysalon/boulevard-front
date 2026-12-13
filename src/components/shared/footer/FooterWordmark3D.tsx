@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import {
   motion,
@@ -13,20 +12,24 @@ import {
 } from "motion/react";
 
 interface FooterWordmark3DProps {
-  src: string;
-  className: string;
-  /** Follow the mouse with a 3D tilt (desktop wordmark only). */
-  tiltWithMouse?: boolean;
+  /** The word shown, e.g. "Boulevard". */
+  text: string;
+  className?: string;
 }
 
+/** Brushed-silver fill, like the wordmark on zuhvala.com. */
+const SILVER =
+  "linear-gradient(100deg, #ffffff 0%, #d9d9d9 18%, #8f8f8f 34%, #f4f4f4 48%, #a6a6a6 62%, #ececec 78%, #9b9b9b 100%)";
+
 /**
- * The big BOULEVARD wordmark in the footer: it flips up into place in 3D as the
- * footer scrolls into view, then tilts towards the cursor with a moving sheen.
+ * The big silver BOULEVARD wordmark on the black footer band.
+ * It flips up into place in 3D as the footer scrolls into view, then tilts
+ * towards the cursor while a light sheen follows the mouse.
+ * The text always fills the band width (font size in container units).
  */
 export default function FooterWordmark3D({
-  src,
-  className,
-  tiltWithMouse = false,
+  text,
+  className = "",
 }: FooterWordmark3DProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -35,26 +38,29 @@ export default function FooterWordmark3D({
     target: ref,
     offset: ["start end", "end end"],
   });
-  const flip = useTransform(scrollYProgress, [0, 1], [65, 0]);
-  const lift = useTransform(scrollYProgress, [0, 1], [60, 0]);
-  const fade = useTransform(scrollYProgress, [0, 0.6], [0.2, 1]);
+  const flip = useTransform(scrollYProgress, [0, 1], [55, 0]);
+  const lift = useTransform(scrollYProgress, [0, 1], [40, 0]);
+  const fade = useTransform(scrollYProgress, [0, 0.6], [0.25, 1]);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const tiltY = useSpring(useTransform(mouseX, [-1, 1], [-14, 14]), {
+  const tiltY = useSpring(useTransform(mouseX, [-1, 1], [-10, 10]), {
     stiffness: 120,
     damping: 18,
   });
-  const tiltX = useSpring(useTransform(mouseY, [-1, 1], [10, -10]), {
+  const tiltX = useSpring(useTransform(mouseY, [-1, 1], [8, -8]), {
     stiffness: 120,
     damping: 18,
   });
   const rotateX = useTransform(() => flip.get() + tiltX.get());
-  const sheenX = useTransform(mouseX, [-1, 1], [0, 100]);
-  const sheen = useMotionTemplate`linear-gradient(105deg, transparent calc(${sheenX}% - 18%), rgba(255,255,255,0.35) ${sheenX}%, transparent calc(${sheenX}% + 18%))`;
+  const sheenX = useSpring(useTransform(mouseX, [-1, 1], [0, 100]), {
+    stiffness: 80,
+    damping: 20,
+  });
+  const sheen = useMotionTemplate`linear-gradient(105deg, transparent calc(${sheenX}% - 14%), rgba(255,255,255,0.9) ${sheenX}%, transparent calc(${sheenX}% + 14%))`;
 
   useEffect(() => {
-    if (!tiltWithMouse || reduceMotion) return;
+    if (reduceMotion) return;
     const footer = ref.current?.closest("footer");
     if (!footer) return;
     const onMove = (e: MouseEvent) => {
@@ -72,47 +78,48 @@ export default function FooterWordmark3D({
       footer.removeEventListener("mousemove", onMove);
       footer.removeEventListener("mouseleave", onLeave);
     };
-  }, [tiltWithMouse, reduceMotion, mouseX, mouseY]);
+  }, [reduceMotion, mouseX, mouseY]);
 
-  if (reduceMotion) {
-    return (
-      <div className={className}>
-        <Image src={src} alt="" fill sizes="100vw" className="object-cover" />
-      </div>
-    );
-  }
+  const word = (
+    <span
+      className="block font-evolenta uppercase leading-none pt-[0.04em] whitespace-nowrap text-center bg-clip-text text-transparent [-webkit-background-clip:text]"
+      style={{ backgroundImage: SILVER, fontSize: "17cqw" }}
+    >
+      {text}
+    </span>
+  );
 
   return (
     <div
       ref={ref}
       aria-hidden
-      className={className}
-      style={{ perspective: "900px" }}
+      className={`relative w-full [container-type:inline-size] ${className}`}
+      style={{ perspective: "1100px" }}
     >
-      <motion.div
-        className="absolute inset-0 origin-bottom"
-        style={{
-          rotateX,
-          rotateY: tiltWithMouse ? tiltY : 0,
-          y: lift,
-          opacity: fade,
-          transformStyle: "preserve-3d",
-        }}
-      >
-        <Image src={src} alt="" fill sizes="100vw" className="object-cover" />
-        {tiltWithMouse && (
-          <motion.div
-            className="absolute inset-0 mix-blend-overlay pointer-events-none"
-            style={{
-              backgroundImage: sheen,
-              WebkitMaskImage: `url(${src})`,
-              maskImage: `url(${src})`,
-              WebkitMaskSize: "100% 100%",
-              maskSize: "100% 100%",
-            }}
-          />
-        )}
-      </motion.div>
+      {reduceMotion ? (
+        word
+      ) : (
+        <motion.div
+          className="relative origin-bottom"
+          style={{
+            rotateX,
+            rotateY: tiltY,
+            y: lift,
+            opacity: fade,
+            transformStyle: "preserve-3d",
+          }}
+        >
+          {word}
+          <motion.span
+            className="pointer-events-none absolute inset-0 block font-evolenta uppercase leading-none pt-[0.04em] whitespace-nowrap text-center bg-clip-text text-transparent [-webkit-background-clip:text] mix-blend-screen"
+            style={{ backgroundImage: sheen, fontSize: "17cqw" }}
+          >
+            {text}
+          </motion.span>
+        </motion.div>
+      )}
+      {/* soft floor reflection under the letters */}
+      <div className="pointer-events-none mx-auto mt-2 h-6 w-[90%] rounded-[50%] bg-white/10 blur-xl" />
     </div>
   );
 }

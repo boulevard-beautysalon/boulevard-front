@@ -1,5 +1,7 @@
+import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
 import TextRevealCardsSlider from "@/components/homePage/services/TextRevealCardsSlider";
+import { localizePath } from "@/i18n/config";
 import type { Service } from "@/types/service";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
@@ -8,7 +10,8 @@ interface ServicesProps {
   services: Service[];
 }
 
-export default function Services({ services }: ServicesProps) {
+export default async function Services({ services }: ServicesProps) {
+  const { t, lang } = await getT();
   const slides = services
     ?.filter((service) => {
       if (service.hideOnHome === true) return false;
@@ -20,7 +23,7 @@ export default function Services({ services }: ServicesProps) {
       title: service.title,
       description: service.homePageDescription?.trim() ?? "",
       image: service.homePageImage!,
-      link: `/services#${service.slug}`,
+      link: localizePath(`/services#${service.slug}`, lang),
     }));
 
   return (
@@ -35,7 +38,7 @@ export default function Services({ services }: ServicesProps) {
             variants={fadeInAnimation({ scale: 0.95, delay: 0.3, x: -70 })}
             className="md:max-w-[400px] lg:max-w-[600px] xl:max-w-[787px] font-evolenta text-[28px] lg:text-[48px] leading-[120%] font-normal uppercase text-black"
           >
-            Ansigtsbehandling, manicure, lash lift, bryn og voks
+            {t.home.servicesTitle}
           </motion.h2>
           <motion.div
             initial="hidden"
@@ -47,7 +50,7 @@ export default function Services({ services }: ServicesProps) {
           >
             <div className="size-4.5 bg-black rounded-full shrink-0" />{" "}
             <p className="text-[14px] lg:text-[14px] leading-[120%] font-normal text-black">
-              Vælg den behandling, der passer til dig
+              {t.home.servicesSubtitle}
             </p>
           </motion.div>
         </div>

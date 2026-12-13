@@ -10,6 +10,8 @@ import { urlForSanityImage } from "@/utils/getUrlForSanityImage";
 import { getBlogCategory } from "@/constants/blogCategories";
 import type { SanityImage } from "@/types/page";
 import ServiceGallery, { type ServiceGalleryImage } from "./ServiceGallery";
+import { getDictionary } from "@/i18n/dictionary";
+import { localizePath } from "@/i18n/config";
 
 function cardImageUrl(image?: SanityImage | null, w = 640, h = 480) {
   if (!image?.asset) return null;
@@ -29,11 +31,11 @@ interface ServicePageContentProps {
 const sectionTitle =
   "font-evolenta text-[24px] lg:text-[36px] leading-[120%] font-normal uppercase mb-5 lg:mb-7";
 
-function formatUpdatedAt(value?: string): string | null {
+function formatUpdatedAt(value: string | undefined, locale: string): string | null {
   if (!value) return null;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat("da-DK", {
+  return new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -57,9 +59,12 @@ export default function ServicePageContent({
   page,
   hoursLine,
 }: ServicePageContentProps) {
+  const lang = page.language === "en" ? "en" : "da";
+  const t = getDictionary(lang);
+  const href = (path: string) => localizePath(path, lang);
   const bookingUrl = page.bookingButton?.url;
-  const bookingLabel = page.bookingButton?.label || "Book tid";
-  const updatedAt = formatUpdatedAt(page.updatedAt || page._updatedAt);
+  const bookingLabel = page.bookingButton?.label || t.nav.book;
+  const updatedAt = formatUpdatedAt(page.updatedAt || page._updatedAt, t.dateLocale);
   const hasPrices = Boolean(page.priceTable?.length);
   const serviceName = page.navLabel || page.title;
 
@@ -78,7 +83,7 @@ export default function ServicePageContent({
         .fit("max")
         .auto("format")
         .url(),
-      alt: image.alt || `${serviceName} hos Boulevard Beauty Salon i Horsens`,
+      alt: image.alt || t.service.atSalon(serviceName),
       caption: image.caption,
       width: image.dimensions?.width,
       height: image.dimensions?.height,
@@ -103,18 +108,18 @@ export default function ServicePageContent({
         {hasPrices && (
           <section aria-labelledby="priser">
             <h2 id="priser" className={sectionTitle}>
-              Priser
+              {t.service.prices}
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-black">
-                    <th className="py-3 pr-4 font-semibold">Behandling</th>
+                    <th className="py-3 pr-4 font-semibold">{t.service.treatment}</th>
                     <th className="py-3 pr-4 font-semibold whitespace-nowrap">
-                      Pris
+                      {t.service.price}
                     </th>
                     <th className="py-3 font-semibold whitespace-nowrap">
-                      Tid
+                      {t.service.time}
                     </th>
                   </tr>
                 </thead>
@@ -126,7 +131,7 @@ export default function ServicePageContent({
                     >
                       <td className="py-3 pr-4">{row.name}</td>
                       <td className="py-3 pr-4 whitespace-nowrap">
-                        {formatServicePrice(row)}
+                        {formatServicePrice(row, lang)}
                       </td>
                       <td className="py-3 whitespace-nowrap">
                         {row.duration || "–"}
@@ -141,7 +146,7 @@ export default function ServicePageContent({
         )}
 
         {/* 2b. Gallery (Sanity: servicePage.gallery) */}
-        <ServiceGallery images={galleryImages} title="Galleri" />
+        <ServiceGallery images={galleryImages} title={t.service.gallery} />
 
         {/* 3. Hvad er …? */}
         {page.whatIs && (
@@ -155,7 +160,7 @@ export default function ServicePageContent({
           >
             <div>
               <h2 id="hvad-er" className={sectionTitle}>
-                {page.whatIsTitle || `Hvad er ${serviceName}?`}
+                {page.whatIsTitle || t.service.whatIs(serviceName)}
               </h2>
               <p className="leading-[150%]">{page.whatIs}</p>
             </div>
@@ -163,7 +168,7 @@ export default function ServicePageContent({
               <div className="relative aspect-[4/5] overflow-hidden rounded-[18px]">
                 <Image
                   src={whatIsImageUrl}
-                  alt={whatIsImage?.alt || `${serviceName} i Horsens`}
+                  alt={whatIsImage?.alt || t.service.inHorsens(serviceName)}
                   fill
                   sizes="(min-width: 768px) 340px, 100vw"
                   className="object-cover"
@@ -177,7 +182,7 @@ export default function ServicePageContent({
         {page.steps?.length ? (
           <section aria-labelledby="saadan-foregaar">
             <h2 id="saadan-foregaar" className={sectionTitle}>
-              Sådan foregår behandlingen
+              {t.service.steps}
             </h2>
             <ol className="flex flex-col gap-3 list-decimal pl-5">
               {page.steps.map((step, index) => (
@@ -193,7 +198,7 @@ export default function ServicePageContent({
         {page.aftercare?.length ? (
           <section aria-labelledby="efterpleje">
             <h2 id="efterpleje" className={sectionTitle}>
-              Efterpleje
+              {t.service.aftercare}
             </h2>
             <BulletList items={page.aftercare} />
           </section>
@@ -203,7 +208,7 @@ export default function ServicePageContent({
         {page.whyUs?.length ? (
           <section aria-labelledby="hvorfor-boulevard">
             <h2 id="hvorfor-boulevard" className={sectionTitle}>
-              Hvorfor vælge Boulevard?
+              {t.service.whyUs}
             </h2>
             <BulletList items={page.whyUs} />
           </section>
@@ -220,7 +225,7 @@ export default function ServicePageContent({
         {page.relatedPosts?.length ? (
           <section aria-labelledby="laes-mere">
             <h2 id="laes-mere" className={sectionTitle}>
-              Læs mere om {serviceName.toLowerCase()}
+              {t.service.readMore(serviceName.toLowerCase())}
             </h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {page.relatedPosts.map((post) => {
@@ -231,7 +236,7 @@ export default function ServicePageContent({
                 return (
                   <li key={post.slug}>
                     <Link
-                      href={`/blog/${post.slug}`}
+                      href={href(`/blog/${post.slug}`)}
                       className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-black/15 transition-colors hover:border-black"
                     >
                       {img && (
@@ -255,7 +260,7 @@ export default function ServicePageContent({
                           {post.heroTitle}
                         </span>
                         <span className="mt-auto pt-2 text-[13px] underline underline-offset-4">
-                          Læs artiklen →
+                          {t.blog.readArticle}
                         </span>
                       </div>
                     </Link>
@@ -269,7 +274,7 @@ export default function ServicePageContent({
         {page.relatedServices?.length ? (
           <section aria-labelledby="andre-behandlinger">
             <h2 id="andre-behandlinger" className={sectionTitle}>
-              Andre behandlinger i Horsens
+              {t.service.otherTreatments}
             </h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {page.relatedServices.map((service) => {
@@ -277,7 +282,7 @@ export default function ServicePageContent({
                 return (
                   <li key={service.slug}>
                     <Link
-                      href={`/${service.slug}`}
+                      href={href(`/${service.slug}`)}
                       className="group relative flex aspect-[3/2] items-end overflow-hidden rounded-[16px] bg-black p-4 text-beige"
                     >
                       {img && (
@@ -298,9 +303,9 @@ export default function ServicePageContent({
               })}
             </ul>
             <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 underline underline-offset-4">
-              <Link href="/services">Alle behandlinger</Link>
-              <Link href="/blog">Blog</Link>
-              <Link href="/gavekort">Gavekort</Link>
+              <Link href={href("/services")}>{t.service.allTreatments}</Link>
+              <Link href={href("/blog")}>{t.nav.blog}</Link>
+              <Link href="/gavekort">{t.nav.giftCard}</Link>
             </p>
           </section>
         ) : null}
@@ -309,11 +314,10 @@ export default function ServicePageContent({
           <section className="flex flex-col items-start gap-5 rounded-[20px] bg-black p-8 lg:p-10 text-beige md:flex-row md:items-center md:justify-between">
             <div>
               <p className="font-evolenta text-[22px] lg:text-[28px] uppercase leading-[120%]">
-                Klar til {serviceName.toLowerCase()}?
+                {t.service.ready(serviceName.toLowerCase())}
               </p>
               <p className="mt-2 text-[14px] opacity-80">
-                Book online på 1 minut. Kongensgade 19, Horsens centrum. Tæt på
-                Skanderborg, Hedensted, Odder og Vejle.
+                {t.service.readyText}
               </p>
             </div>
             <div className="w-full max-w-[260px]">
@@ -330,7 +334,7 @@ export default function ServicePageContent({
           className="flex flex-col gap-2 border-t border-black/15 pt-8"
         >
           <h2 id="find-os" className="font-semibold uppercase">
-            Find os
+            {t.service.findUs}
           </h2>
           <p>
             Boulevard Beauty Salon ·{" "}
@@ -343,10 +347,14 @@ export default function ServicePageContent({
               {ADDRESS}
             </a>
           </p>
-          {hoursLine && <p>Åbningstider: {hoursLine}</p>}
+          {hoursLine && (
+            <p>
+              {t.service.openingHours}: {hoursLine}
+            </p>
+          )}
           {updatedAt && (
             <p className="text-[12px] lg:text-[14px] opacity-70">
-              Opdateret: <time dateTime={page.updatedAt}>{updatedAt}</time>
+              {t.service.updated}: <time dateTime={page.updatedAt}>{updatedAt}</time>
             </p>
           )}
         </section>

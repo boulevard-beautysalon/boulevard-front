@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 
 import AppLightbox from "@/components/shared/lightbox/AppLightbox";
 import ShevronIcon from "@/components/shared/icons/ShevronIcon";
+import { useT } from "@/i18n/LangProvider";
 
 export type ServiceGalleryImage = {
   key: string;
@@ -26,6 +27,7 @@ interface ServiceGalleryProps {
  * with arrow buttons; a click opens a full-screen lightbox with zoom.
  */
 export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
+  const { t } = useT();
   const trackRef = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -66,7 +68,7 @@ export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
           <div className="flex gap-3 shrink-0">
             <button
               type="button"
-              aria-label="Forrige billeder"
+              aria-label={t.service.prevImages}
               className={arrow}
               disabled={atStart}
               onClick={() => scrollBy(-1)}
@@ -78,7 +80,7 @@ export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
             </button>
             <button
               type="button"
-              aria-label="Næste billeder"
+              aria-label={t.service.nextImages}
               className={arrow}
               disabled={atEnd}
               onClick={() => scrollBy(1)}
@@ -104,7 +106,7 @@ export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
                 setIndex(i);
                 setOpen(true);
               }}
-              aria-label={`Åbn billede: ${image.alt}`}
+              aria-label={`${t.service.openImage}: ${image.alt}`}
               className="group relative block w-full aspect-[4/5] overflow-hidden rounded-[16px] bg-black/5 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-brown"
             >
               <Image

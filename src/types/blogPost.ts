@@ -71,6 +71,9 @@ export type BlogPostContent =
   | BlogPostContentLinkBlock;
 
 export type BlogPost = {
+  /** "da" (default) or "en". */
+  language?: string;
+  translation?: { slug: string; language: string } | null;
   createdAt?: string;
   updatedAt?: string;
   heroTitle: string;

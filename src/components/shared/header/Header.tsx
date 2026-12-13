@@ -12,6 +12,9 @@ import ContactFormModal from "../contactFormModal/ContactFormModal";
 import { usePathname } from "next/navigation";
 import type { ServicePageLink } from "@/types/servicePage";
 import { ServiceNavProvider, findServicePage } from "./ServiceNavContext";
+import LanguageSwitcher from "./LanguageSwitcher";
+import HeaderSearch from "../search/HeaderSearch";
+import { useT } from "@/i18n/LangProvider";
 
 interface HeaderProps {
   servicePages?: ServicePageLink[];
@@ -19,9 +22,10 @@ interface HeaderProps {
 
 export default function Header({ servicePages = [] }: HeaderProps) {
   const pathname = usePathname();
+  const { t, href } = useT();
   // On a service page the header button books that service directly; elsewhere it opens the Services hub.
   const currentServicePage = findServicePage(servicePages, pathname);
-  const bookingHref = currentServicePage?.bookingUrl || "/services";
+  const bookingHref = currentServicePage?.bookingUrl || href("/services");
   const isExternalBooking = /^https?:\/\//i.test(bookingHref);
   const [isOpenBurgerMenu, setIsOpenBurgerMenu] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
@@ -63,7 +67,7 @@ export default function Header({ servicePages = [] }: HeaderProps) {
           </div>
           <div className={`relative z-50 py-2`}>
             <Link
-              href="/#hero"
+              href={href("/#hero")}
               className={`relative z-50 ${isOpenBurgerMenu ? "text-black" : "text-beige"} outline-none transition duration-300 ease-in-out font-evolenta text-[18px] lg:text-[24px] leading-[120%] font-normal uppercase`}
             >
               Boulevard
@@ -73,8 +77,10 @@ export default function Header({ servicePages = [] }: HeaderProps) {
           <div className="flex items-center gap-1.5">
             <div className="reltive z-50 flex items-center gap-4 lg:gap-8 xl:gap-[78px]">
               <NavMenu />
+              <LanguageSwitcher className="hidden lg:flex" />
+              <HeaderSearch className="!bg-beige !text-black size-10 lg:size-11" />
               <StarIcon
-                className={`${isOpenBurgerMenu ? "text-black" : "text-beige"} transition duration-300 ease-in-out size-[21px] lg:size-[37px] `}
+                className={`${isOpenBurgerMenu ? "text-black" : "text-beige"} hidden sm:block transition duration-300 ease-in-out size-[21px] lg:size-[37px] `}
               />
               <Button
                 href={bookingHref}
@@ -82,7 +88,7 @@ export default function Header({ servicePages = [] }: HeaderProps) {
                 className="w-[119px] h-12 lg:w-[200px] lg:h-[57px] shrink-0"
                 onClick={() => setIsOpenBurgerMenu(false)}
               >
-                Book tid
+                {t.nav.book}
               </Button>
             </div>
             <BurgerMenu
@@ -95,7 +101,7 @@ export default function Header({ servicePages = [] }: HeaderProps) {
         <ContactFormModal
           isModalShown={isContactModalOpen}
           setIsModalShown={setIsContactModalOpen}
-          source="Kontakt os"
+          source={t.nav.contact}
         />
       </header>
     </ServiceNavProvider>

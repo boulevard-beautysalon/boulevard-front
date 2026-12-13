@@ -5,17 +5,18 @@
 }
 
 @theme inline {
+  /* Palette 2026-12: white / light grey base, graphite accent, near-black (token names kept for compatibility) */
   --breakpoint-xs: 27rem;
 
-  --color-beige: #ffefe2;
-  --color-beige-light: #fff4eb;
-  --color-black: #15100d;
-  --color-brown: #906059;
+  --color-beige: #f6f6f4;
+  --color-beige-light: #ffffff;
+  --color-black: #141414;
+  --color-brown: #6e6e6e;
   --color-white: #ffffff;
-  --color-gradient-brown-dark: #6d3a0b;
+  --color-gradient-brown-dark: #2e2e2e;
   --color-red-error: #e85d5d;
   /* Kontakt-modal (Frame-maket) */
-  --color-modal-surface: #fdf0e4;
+  --color-modal-surface: #f4f4f2;
   --color-modal-border: rgba(21, 16, 13, 0.12);
   --color-modal-input-border: rgba(21, 16, 13, 0.22);
 

@@ -10,10 +10,12 @@ import Container from "@/components/shared/container/Container";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import SmallHeroSlider from "./SmallHeroSlider";
+import { useT } from "@/i18n/LangProvider";
 
 export default function Hero() {
   const pathname = usePathname();
-  const isHomePage = pathname === "/" || pathname === "";
+  const { t, href } = useT();
+  const isHomePage = ["/", "", "/en"].includes(pathname);
 
   const scrollToServices: MouseEventHandler<HTMLAnchorElement> = (e) => {
     if (!isHomePage) return;
@@ -22,7 +24,7 @@ export default function Hero() {
       behavior: "smooth",
       block: "start",
     });
-    window.history.replaceState(null, "", "/#services");
+    window.history.replaceState(null, "", href("/#services"));
   };
   return (
     <section
@@ -54,7 +56,7 @@ export default function Hero() {
           })}
           className="max-w-[430px] sm:max-w-[517px] mb-9 font-evolenta text-[40px] lg:text-[72px] leading-[120%] font-normal uppercase text-beige"
         >
-          Beauty Salon Boulevard i Horsens
+          {t.home.heroTitle}
         </motion.h1>
         <motion.p
           initial="hidden"
@@ -69,8 +71,7 @@ export default function Hero() {
           })}
           className="mb-20 lg:mb-[54px] max-w-[270px] text-beige"
         >
-          Ansigtsbehandlinger, lash lift, brow lamination, manicure, pedicure og
-          voks
+          {t.home.heroText}
         </motion.p>
 
         <motion.div
@@ -88,12 +89,12 @@ export default function Hero() {
           className="xs:w-fit"
         >
           <Button
-            href="/#services"
+            href={href("/#services")}
             variant="beige"
             className="w-full xs:w-[270px] h-15 lg:h-[68px]"
             onClick={scrollToServices}
           >
-            Vælg behandling
+            {t.home.chooseTreatment}
           </Button>
         </motion.div>
         <SmallHeroSlider />

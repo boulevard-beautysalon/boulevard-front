@@ -1,3 +1,4 @@
+import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
 import Image from "next/image";
 import type { ResultsData } from "@/types/results";
@@ -9,7 +10,8 @@ interface ResultsProps {
   data: ResultsData | null;
 }
 
-export default function Results({ data }: ResultsProps) {
+export default async function Results({ data }: ResultsProps) {
+  const { t } = await getT();
   const cards = data?.cards?.filter(Boolean) ?? [];
 
   return (
@@ -30,7 +32,7 @@ export default function Results({ data }: ResultsProps) {
             height={116}
           />
           <h2 className="md:max-w-[380px] lg:max-w-[600px] xl:max-w-[825px] font-evolenta text-[26px] lg:text-[48px] leading-[120%] font-light text-right uppercase text-black">
-            Se resultater fra vores kunder før og efter behandlinger
+            {t.home.resultsTitle}
           </h2>
         </motion.div>
 

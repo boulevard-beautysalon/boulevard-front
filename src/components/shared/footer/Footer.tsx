@@ -5,147 +5,155 @@ import { getWorkingHours } from "@/utils/getWorkingHours";
 import {
   ADDRESS,
   ADDRESS_URL,
+  BODYCARE_INSTAGRAM_URL,
+  BODYCARE_SITE_URL,
+  CREDIT_URL,
   CVR_NUMBER,
   EMAIL,
-  CODE_SITE_URL,
-  WEB_BOND_URL,
+  INSTAGRAM_URL,
 } from "@/constants/constants";
 import SocialsGroup from "./SocialsGroup";
 import FooterWordmark3D from "./FooterWordmark3D";
 import Button from "../buttons/Button";
-import Image from "next/image";
 import WebBondIcon from "../icons/WebbondIcon";
-import CodeSiteIcon from "../icons/CodeSiteIcon";
+import InstagramIcon from "../icons/InstagramIcon";
+import { getT } from "@/i18n/server";
+import { localizePath } from "@/i18n/config";
+
+const headingClass =
+  "text-[14px] leading-[120%] font-light font-evolenta mb-3.5";
+const valueClass = "text-[12px] font-semibold leading-[120%] uppercase";
+const linkClass =
+  "xl:hover:opacity-60 transition-opacity duration-300 underline-offset-4";
 
 export default async function Footer() {
+  const { t, lang } = await getT();
   const workingHours = await getWorkingHours();
   const hoursLine = formatWorkingHoursDisplay(workingHours);
+  const year = new Date().getFullYear();
 
   return (
     <footer className="relative overflow-hidden">
-      <MarqueeLine className="" />
+      <MarqueeLine />
+
+      {/* Info */}
       <Container className="relative">
-        <FooterWordmark3D
-          src="/images/footer/logo-mob.webp"
-          className="lg:hidden absolute -z-10 top-[21px] right-0 w-[73px] h-[559px] pointer-events-none"
-        />
-
-        <FooterWordmark3D
-          src="/images/footer/logo-desk.webp"
-          tiltWithMouse
-          className="hidden lg:block absolute -z-10 bottom-[0px] left-[-3px] xl:left-[-11px] lg:w-[1024px] lg:h-[137px] xl:w-[1291px] xl:h-[173px] pointer-events-none"
-        />
-
-        <div className="lg:hidden absolute -z-10 top-[-71px] right-[68px] w-[186px] h-[259px] pointer-events-none">
-          <Image
-            src="/images/footer/spatulas.webp"
-            alt="footer background"
-            fill
-            className="object-cover"
-          />
-        </div>
-
-        <div className="hidden lg:block absolute top-[-71px] right-[-188px] w-[354px] h-[313px] pointer-events-none">
-          <Image
-            src="/images/footer/spatulas-desk.webp"
-            alt="footer background"
-            fill
-            className="-z-10 object-cover"
-          />
-        </div>
-
-        <div className="lg:hidden absolute bottom-0 right-0 w-[341px] h-[418px] pointer-events-none">
-          <Image
-            src="/images/footer/hand-mob.webp"
-            alt="footer background"
-            fill
-            className="-z-10 object-cover"
-          />
-        </div>
-
-        <div className="hidden lg:block absolute -z-20 left-[-16px] bottom-3 xl:bottom-0 xl:left-[0px] w-[666px] h-[522px] pointer-events-none">
-          <Image
-            src="/images/footer/hand.webp"
-            alt="footer background"
-            fill
-            className="-z-20 object-cover"
-          />
-        </div>
-
-        <div className="flex flex-col lg:flex-row-reverse lg:justify-end gap-[54px] pt-25 lg:pt-[116px] pb-[127px] lg:pb-[227px]">
-          <div className="flex flex-col gap-[54px] lg:flex-row ">
-            <div className="lg:w-[118px]">
-              <h2 className="text-[14px] leading-[120%] font-light font-evolenta mb-3.5">
-                Arbejdsplan
-              </h2>
-              <p className="text-[12px] font-semibold leading-[120%] uppercase">
-                {hoursLine}
-              </p>
+        <div className="grid gap-[54px] sm:grid-cols-2 lg:grid-cols-[auto_auto_auto_1fr] lg:gap-x-16 xl:gap-x-24 pt-20 lg:pt-[96px] pb-16 lg:pb-20">
+          <div>
+            <h2 className={headingClass}>{t.footer.hours}</h2>
+            <p className={valueClass}>{hoursLine}</p>
+          </div>
+          <div>
+            <h2 className={headingClass}>{t.footer.address}</h2>
+            <a
+              rel="noopener noreferrer nofollow"
+              href={ADDRESS_URL}
+              target="_blank"
+              className={`${valueClass} ${linkClass}`}
+            >
+              {ADDRESS}
+            </a>
+          </div>
+          <div className="flex flex-col gap-[27px]">
+            <div>
+              <h2 className={headingClass}>{t.footer.cvr}</h2>
+              <p className={valueClass}>{CVR_NUMBER}</p>
             </div>
             <div>
-              <h2 className="text-[14px] leading-[120%] font-light font-evolenta mb-3.5">
-                Vores adresse
-              </h2>
+              <h2 className={headingClass}>{t.footer.writeUs}</h2>
               <a
                 rel="noopener noreferrer nofollow"
-                href={ADDRESS_URL}
+                href={`mailto:${EMAIL}`}
                 target="_blank"
-                className="block max-w-[148px] text-[12px] font-semibold leading-[120%] uppercase"
+                className={`${valueClass} ${linkClass}`}
               >
-                {ADDRESS}
+                {EMAIL}
               </a>
             </div>
+          </div>
 
-            <div className="flex flex-col gap-[54px] lg:gap-[27px]">
-              <div>
-                <h2 className="text-[14px] leading-[120%] font-light font-evolenta mb-3.5">
-                  Cvr-nr.:
-                </h2>
-                <p className="text-[12px] font-semibold leading-[120%] uppercase">
-                  {CVR_NUMBER}
-                </p>
-              </div>
-              <div>
-                <h2 className="text-[14px] leading-[120%] font-light font-evolenta mb-3.5">
-                  Eller skriv til os:
-                </h2>
-                <a
-                  rel="noopener noreferrer nofollow"
-                  href={`mailto:${EMAIL}`}
-                  target="_blank"
-                  className="block text-[12px] font-semibold leading-[120%] uppercase"
-                >
-                  {EMAIL}
-                </a>
-              </div>
+          {/* Sister waxing studio: cross-link to push waxing */}
+          <div className="lg:justify-self-end max-w-[320px]">
+            <h2 className={headingClass}>{t.footer.waxStudio}</h2>
+            <p className="mb-4 text-[13px] leading-[140%] font-light">
+              {t.footer.waxStudioText}
+            </p>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-[12px] font-semibold uppercase">
+              <a
+                href={BODYCARE_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 ${linkClass}`}
+              >
+                <InstagramIcon className="w-4 h-4" />
+                @bodycareroom_horsens
+              </a>
+              <a
+                href={BODYCARE_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`underline ${linkClass}`}
+              >
+                {t.footer.waxStudioSite} →
+              </a>
             </div>
           </div>
-
-          <div className="flex flex-col lg:flex-row lg:items-center gap-[54px] xl:gap-[271px]">
-            <SocialsGroup />
-            <Button href="/blog" className="sm:w-[182px] h-[52px]">
-              Vores blog
-            </Button>
-          </div>
         </div>
 
-        <div className="absolute bottom-8 lg:bottom-13 xl:bottom-18 left-5 lg:left-auto lg:right-4 xl:right-7 lg:scale-85 xl:scale-100">
-          <p className="mb-3 text-[8px] leading-[120%] font-medium uppercase">
-            Created by:
-          </p>
-          <a
-            href={WEB_BOND_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block mb-1"
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8 pb-12 lg:pb-16">
+          <SocialsGroup />
+          <Button
+            href={localizePath("/blog", lang)}
+            className="sm:w-[182px] h-[52px]"
           >
-            <WebBondIcon />
-          </a>
-          <a href={CODE_SITE_URL} target="_blank" rel="noopener noreferrer">
-            <CodeSiteIcon />
-          </a>
+            {t.footer.blog}
+          </Button>
         </div>
       </Container>
+
+      {/* Black band with the silver wordmark (zuhvala-style) */}
+      <div className="bg-black text-white">
+        <Container className="pt-10 lg:pt-14">
+          <FooterWordmark3D text="Boulevard" />
+
+          <div className="mt-6 lg:mt-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between border-t border-white/15 py-6 lg:py-8 text-[11px] lg:text-[12px] font-medium uppercase tracking-[0.08em]">
+            <p className="text-white/80">
+              © {year} · Boulevard {t.footer.salon}, Horsens
+            </p>
+
+            <p className="flex items-center gap-2">
+              <InstagramIcon className="w-4 h-4" />
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                Instagram
+              </a>
+              <span aria-hidden>·</span>
+              <a
+                href={BODYCARE_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                Body Care Room
+              </a>
+            </p>
+
+            <a
+              href={CREDIT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`flex items-center gap-3 ${linkClass}`}
+            >
+              <span className="text-white/80">{t.footer.createdBy}</span>
+              <WebBondIcon className="h-[14px] w-auto text-white" />
+            </a>
+          </div>
+        </Container>
+      </div>
     </footer>
   );
 }

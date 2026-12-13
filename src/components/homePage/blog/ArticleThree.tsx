@@ -1,6 +1,7 @@
 import { BlogPost } from "@/types/blogPost";
 import Image from "next/image";
 import Link from "next/link";
+import { postHref, postT } from "@/utils/blogPostLang";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import { getBlogPostCardImageUrl } from "@/utils/getBlogPostImageUrl";
@@ -11,11 +12,12 @@ interface ArticleThreeProps {
 }
 
 export default function ArticleThree({ post }: ArticleThreeProps) {
-  const { heroTitle, heroDescription, slug } = post;
+  const { heroTitle, heroDescription } = post;
+  const t = postT(post);
 
   return (
     <Link
-      href={`/blog/${slug}`}
+      href={postHref(post)}
       className="hidden xl:block xl:w-[calc(50%-7px)] h-full rounded-[20px] overflow-hidden"
     >
       <motion.div

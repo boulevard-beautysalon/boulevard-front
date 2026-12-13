@@ -1,3 +1,4 @@
+import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
 import Image from "next/image";
 import * as motion from "motion/react-client";
@@ -10,7 +11,8 @@ interface ReviewsProps {
   reviews: Review[];
 }
 
-export default function Reviews({ reviews }: ReviewsProps) {
+export default async function Reviews({ reviews }: ReviewsProps) {
+  const { t } = await getT();
   if (!reviews.length) return null;
 
   return (
@@ -37,7 +39,7 @@ export default function Reviews({ reviews }: ReviewsProps) {
             variants={fadeInAnimation({ delay: 0.2, duration: 1, x: -30 })}
             className="font-evolenta text-[36px] lg:text-[64px] leading-[120%] font-normal uppercase text-black"
           >
-            Anmeldelser
+            {t.home.reviews}
           </motion.h2>
           <motion.div
             className="flex items-center gap-6 max-w-[173px]"
@@ -49,7 +51,7 @@ export default function Reviews({ reviews }: ReviewsProps) {
           >
             <div className="size-4.5 rounded-full bg-black shrink-0" />
             <p className="text-[14px] leading-[120%] font-light text-black">
-              Hvad vores kunder siger om os
+              {t.home.reviewsTitle}
             </p>
           </motion.div>
         </div>

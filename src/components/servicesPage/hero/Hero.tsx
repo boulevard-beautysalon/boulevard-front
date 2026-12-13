@@ -1,9 +1,11 @@
+import { getT } from "@/i18n/server";
 import Image from "next/image";
 import Container from "@/components/shared/container/Container";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
-export default function Hero() {
+export default async function Hero() {
+  const { t } = await getT();
   return (
     <section
       id="hero"
@@ -41,7 +43,7 @@ export default function Hero() {
           })}
           className="max-w-[239px] lg:max-w-[497px] mb-6 lg:mb-9 font-evolenta text-[24px] lg:text-[48px] leading-[120%] font-normal uppercase text-beige"
         >
-          Boulevard Beauty Salon i Horsens
+          {t.servicesHub.heroTitle}
         </motion.h1>
         <motion.p
           initial="hidden"
@@ -56,8 +58,7 @@ export default function Hero() {
           })}
           className="max-w-[239px] lg:max-w-[325px] mb-6 lg:mb-9 text-[14px] lg:text-[16px] leading-[120%] font-light text-beige"
         >
-          Book din behandling online og vælg den service, der passer bedst til
-          dig
+          {t.servicesHub.heroText}
         </motion.p>
       </Container>
     </section>

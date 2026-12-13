@@ -15,6 +15,8 @@ export interface ServicePageLink {
   navLabel?: string;
   slug: string;
   bookingUrl?: string | null;
+  /** Danish slug of the page (its own slug for Danish pages); used to group the menu. */
+  groupKey?: string;
   heroImage?: SanityImage | null;
   intro?: string;
 }
@@ -35,8 +37,15 @@ export interface ServicePageRelatedPost {
   heroMobileImage?: SanityImage | null;
 }
 
+export interface TranslationLink {
+  slug: string;
+  language: "da" | "en";
+}
+
 export interface ServicePage {
   _id: string;
+  language?: "da" | "en";
+  translation?: TranslationLink | null;
   _updatedAt?: string;
   title: string;
   slug: string;

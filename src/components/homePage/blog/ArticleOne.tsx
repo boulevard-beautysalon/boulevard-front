@@ -2,6 +2,7 @@ import Button from "@/components/shared/buttons/Button";
 import { BlogPost } from "@/types/blogPost";
 import Image from "next/image";
 import Link from "next/link";
+import { postHref, postT } from "@/utils/blogPostLang";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import { getBlogPostCardImageUrl } from "@/utils/getBlogPostImageUrl";
@@ -12,7 +13,8 @@ interface ArticleOneProps {
 }
 
 export default function ArticleOne({ post }: ArticleOneProps) {
-  const { heroTitle, heroDescription, slug } = post;
+  const { heroTitle, heroDescription } = post;
+  const t = postT(post);
 
   return (
     <motion.div
@@ -23,7 +25,7 @@ export default function ArticleOne({ post }: ArticleOneProps) {
       variants={fadeInAnimation({ x: 30 })}
       className="md:w-[calc(50%-8px)] mb-5 md:mb-0"
     >
-      <Link href={`/blog/${slug}`}>
+      <Link href={postHref(post)}>
         <div className="px-4 py-5 rounded-[20px] bg-beige-light">
           <h3 className="mb-5 font-evolenta text-[24px] font-normal leading-[133%] uppercase">
             {heroTitle}
@@ -37,7 +39,7 @@ export default function ArticleOne({ post }: ArticleOneProps) {
               className=" xl:w-[175px] xl:mt-7 px-5 lg:px-[22px] xl:h-14 shrink-0 normal-case"
             >
               <div className="flex gap-2 justify-between items-center">
-                Læs mere <ArrowIcon className="w-4 h-4 rotate-45" />
+                {t.blog.readMore} <ArrowIcon className="w-4 h-4 rotate-45" />
               </div>
             </Button>
           </div>

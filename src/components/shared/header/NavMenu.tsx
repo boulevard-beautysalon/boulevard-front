@@ -5,6 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { handleHomeHashAnchorClick } from "@/utils/homeHashLink";
+import { useT } from "@/i18n/LangProvider";
+import { stripLocale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionary";
 import {
   findServicePage,
   groupServicePages,
@@ -48,16 +51,16 @@ export type NavMenuItem = {
   slug: string;
 };
 
-export const navMenuList: NavMenuItem[] = [
-  { title: "Hjem", slug: "/#hero" },
-  { title: "Services", slug: "/services" },
-  { title: "Gavekort", slug: "/gavekort" },
-  {
-    title: "Åbningstider",
-    slug: "/#opening-hours",
-  },
-  { title: "Om os", slug: "/#about" },
-];
+/** Main menu items; `slug` is the Danish (un-prefixed) path, localize it with `href()`. */
+export function getNavMenuList(t: Dictionary): NavMenuItem[] {
+  return [
+    { title: t.nav.home, slug: "/#hero" },
+    { title: t.nav.services, slug: "/services" },
+    { title: t.nav.giftCard, slug: "/gavekort" },
+    { title: t.nav.openingHours, slug: "/#opening-hours" },
+    { title: t.nav.about, slug: "/#about" },
+  ];
+}
 
 /** Index of "Services" in `navMenuList`: it gets the dropdown with service pages. */
 export const SERVICES_NAV_INDEX = 1;
@@ -67,10 +70,11 @@ export const SERVICES_NAV_INDEX = 1;
  * `isServicePage` — поточний шлях є сторінкою послуги (/{slug}), тоді активний пункт "Services".
  */
 export function getActiveIndex(
-  pathname: string,
+  rawPathname: string,
   hash: string,
   isServicePage = false,
 ): number {
+  const pathname = stripLocale(rawPathname);
   if (
     isServicePage ||
     pathname === "/services" ||
@@ -102,6 +106,8 @@ const BORDER_MASK_STYLE = {
 
 export default function NavMenu() {
   const pathname = usePathname();
+  const { t, href } = useT();
+  const navMenuList = getNavMenuList(t);
   const servicePages = useServicePages();
   const treatmentPages = useTreatmentPages();
   const [isHashReady, setIsHashReady] = useState(false);
@@ -169,7 +175,7 @@ export default function NavMenu() {
 
   return (
     <nav
-      aria-label="Hovedmenu"
+      aria-label={t.nav.mainMenu}
       className="hidden lg:flex relative my-2 p-2 rounded-full bg-[linear-gradient(270.67deg,_#F2F2F2_-9.58%,_#C7C7C7_103.45%)_1] backdrop-blur-[10px]"
     >
       <div
@@ -190,7 +196,7 @@ export default function NavMenu() {
             return (
               <li key={item.title} className="flex relative z-20">
                 <Link
-                  href={item.slug}
+                  href={href(item.slug)}
                   onClick={(e) => handleHomeHashAnchorClick(e, pathname)}
                   aria-current={isActive ? "page" : undefined}
                   className={linkClass(isActive)}
@@ -210,8 +216,8 @@ export default function NavMenu() {
               onMouseLeave={() => setServicesOpen(false)}
             >
               <Link
-                href={item.slug}
-                aria-current={pathname === item.slug ? "page" : undefined}
+                href={href(item.slug)}
+                aria-current={pathname === href(item.slug) ? "page" : undefined}
                 className={`${linkClass(isActive)} flex items-center gap-1.5`}
               >
                 {item.title}
@@ -229,7 +235,7 @@ export default function NavMenu() {
                 }
                 aria-expanded={servicesOpen}
                 aria-controls="services-dropdown"
-                aria-label="Vis alle behandlinger"
+                aria-label={t.nav.showAllTreatments}
                 className="sr-only focus:not-sr-only focus:absolute focus:-right-2 focus:top-1 focus:z-20 focus:rounded-full focus:bg-beige focus:px-2 focus:text-black"
               >
                 ▾
@@ -251,19 +257,19 @@ export default function NavMenu() {
               >
                 <div className="relative rounded-[24px] bg-beige text-black shadow-[0_24px_60px_rgba(0,0,0,0.35)] p-8">
                   <div className="grid grid-cols-4 gap-8">
-                    {groupServicePages(treatmentPages).map((group) => (
+                    {groupServicePages(treatmentPages, t.serviceGroups).map((group) => (
                       <div key={group.title}>
                         <p className="mb-4 pb-3 border-b border-black/15 font-evolenta text-[15px] uppercase leading-[120%] text-brown">
                           {group.title}
                         </p>
                         <ul className="flex flex-col gap-1">
                           {group.pages.map((page) => {
-                            const href = `/${page.slug}`;
-                            const current = pathname === href;
+                            const pageHref = href(`/${page.slug}`);
+                            const current = pathname === pageHref;
                             return (
                               <li key={page.slug}>
                                 <Link
-                                  href={href}
+                                  href={pageHref}
                                   onClick={() => setServicesOpen(false)}
                                   aria-current={current ? "page" : undefined}
                                   className={`group/item flex items-center justify-between gap-2 rounded-[10px] -mx-3 px-3 py-2 font-montserrat text-[14px] leading-[130%] transition-colors hover:bg-black hover:text-beige ${current ? "bg-black/5 font-semibold" : "font-normal"}`}
@@ -285,14 +291,14 @@ export default function NavMenu() {
                   </div>
                   <div className="mt-7 pt-5 border-t border-black/15 flex items-center justify-between gap-4">
                     <p className="text-[13px] text-black/60">
-                      Boulevard Beauty Salon · Kongensgade 19, Horsens
+                      {t.nav.salonLine}
                     </p>
                     <Link
-                      href="/services"
+                      href={href("/services")}
                       onClick={() => setServicesOpen(false)}
                       className="rounded-full bg-black text-beige px-5 py-2.5 text-[13px] uppercase hover:bg-brown transition-colors"
                     >
-                      Alle behandlinger →
+                      {t.nav.allTreatments}
                     </Link>
                   </div>
                 </div>

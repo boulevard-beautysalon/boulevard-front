@@ -1,5 +1,6 @@
 import { BlogPost } from "@/types/blogPost";
 import SectionTitle from "@/components/shared/titles/SectionTitle";
+import { postT } from "@/utils/blogPostLang";
 import BlogCard from "@/components/blogPage/blogList/BlogCard";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
@@ -20,7 +21,7 @@ export default function RecommendedPostsDesktop({
   return (
     <section>
       <SectionTitle className="lg:text-[24px] font-light leading-[120%] mb-8">
-        Læs også
+        {postT(posts[0]!).blog.readAlso}
       </SectionTitle>
       <ul className="flex flex-col gap-6">
         {recommendedPosts.map((post) => (

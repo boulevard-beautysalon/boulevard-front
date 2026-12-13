@@ -1,3 +1,4 @@
+import { getT } from "@/i18n/server";
 import Button from "@/components/shared/buttons/Button";
 import Container from "@/components/shared/container/Container";
 import StarIcon from "@/components/shared/icons/StarIcon";
@@ -5,7 +6,8 @@ import Image from "next/image";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
-export default function Course() {
+export default async function Course() {
+  const { t } = await getT();
   return (
     <section className="pb-25 lg:pb-[116px]">
       <Container>
@@ -39,11 +41,10 @@ export default function Course() {
               />
               <div className="pt-6 px-6">
                 <h2 className="mb-8 font-evolenta text-[32px] leading-[120%] font-normal uppercase text-black">
-                  Voks kursus og gavekort
+                  {t.home.courseTitle}
                 </h2>
                 <p className="mb-8 lg:mb-[65px] text-[14px] lg:text-[14px] leading-[120%] font-normal text-black">
-                  Bliv certificeret behandler med vores professionelle voks
-                  kursus
+                  {t.home.courseText}
                 </p>
               </div>
               <Button
@@ -52,7 +53,7 @@ export default function Course() {
                 variant="brown"
                 className="w-full h-[68px]"
               >
-                Se kursus detaljer
+                {t.home.courseCta}
               </Button>
             </div>
           </div>
@@ -97,7 +98,7 @@ export default function Course() {
               />
               <div className="pt-6 px-6">
                 <h2 className="mb-9 font-evolenta text-[32px] leading-[120%] font-normal uppercase text-black">
-                  Køb et gavekort til enhver behandling i salon Boulevard
+                  {t.home.giftText}
                 </h2>
               </div>
               <Button
@@ -105,7 +106,7 @@ export default function Course() {
                 variant="black"
                 className="w-full h-[68px]"
               >
-                Bestil gavekort
+                {t.home.giftCta}
               </Button>
             </div>
           </div>

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { BlogPost } from "@/types/blogPost";
-import { getBlogCategory } from "@/constants/blogCategories";
+import { getLocalizedCategory, postLang, postT } from "@/utils/blogPostLang";
 
-/** "Relateret behandling" link from an article to its service page (internal linking). */
+/** "{t.blog.relatedTreatment}
+" link from an article to its service page (internal linking). */
 export default function RelatedServiceBox({ article }: { article: BlogPost }) {
-  const category = getBlogCategory(article.category);
+  const t = postT(article);
+  const category = getLocalizedCategory(article.category, postLang(article));
   if (!category) return null;
 
   return (
@@ -17,14 +19,14 @@ export default function RelatedServiceBox({ article }: { article: BlogPost }) {
           {category.serviceLabel}
         </p>
         <p className="mt-2 text-[14px] opacity-80">
-          Se priser, forløb og ofte stillede spørgsmål.
+          {t.blog.relatedText}
         </p>
       </div>
       <Link
         href={category.servicePath}
         className="shrink-0 rounded-full bg-beige text-black px-7 py-4 text-[14px] uppercase text-center hover:bg-white transition-colors"
       >
-        Se behandlingen →
+        {t.blog.seeTreatment}
       </Link>
     </aside>
   );

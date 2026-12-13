@@ -1,5 +1,6 @@
 import { SchemaJson } from "@/components/shared/SchemaJson";
 import type { BlogPost } from "@/types/blogPost";
+import { postHref } from "@/utils/blogPostLang";
 import { getBlogPostCardImageUrl } from "@/utils/getBlogPostImageUrl";
 
 import { SCHEMA_IDS, SITE_URL } from "@/lib/siteUrl";
@@ -15,7 +16,7 @@ interface ArticleSchemaProps {
 }
 
 export function ArticleSchema({ article }: ArticleSchemaProps) {
-  const currentUrl = toAbsoluteUrl(`/blog/${article.slug}`);
+  const currentUrl = toAbsoluteUrl(postHref(article));
   const imageUrl = toAbsoluteUrl(getBlogPostCardImageUrl(article));
   const publishedAt = article.createdAt || new Date().toISOString();
   const modifiedAt = article.updatedAt || publishedAt;

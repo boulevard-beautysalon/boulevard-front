@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/i18n/LangProvider";
 
 import { Dispatch, SetStateAction } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -21,6 +22,7 @@ export default function BurgerMenuContent({
   setIsOpenBurgerMenu,
   onContactClick,
 }: BurgerMenuContentProps) {
+  const { t } = useT();
   return (
     <AnimatePresence>
       {isOpen && (
@@ -58,7 +60,7 @@ export default function BurgerMenuContent({
                   onContactClick?.();
                 }}
               >
-                Kontakt os
+                {t.nav.contact}
               </Button>
             </motion.div>
           </Container>

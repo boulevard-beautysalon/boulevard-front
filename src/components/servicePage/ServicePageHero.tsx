@@ -17,7 +17,8 @@ interface ServicePageHeroProps {
  */
 export default function ServicePageHero({ page }: ServicePageHeroProps) {
   const bookingUrl = page.bookingButton?.url;
-  const bookingLabel = page.bookingButton?.label || "Book tid";
+  const bookingLabel =
+    page.bookingButton?.label || (page.language === "en" ? "Book now" : "Book tid");
   const image = page.heroImage?.asset ? page.heroImage : null;
 
   return (

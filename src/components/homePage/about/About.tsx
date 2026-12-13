@@ -1,3 +1,4 @@
+import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
 import Image from "next/image";
 import FormButton from "@/components/shared/buttons/FormButton";
@@ -7,7 +8,8 @@ import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import { ADDRESS_URL } from "@/constants/constants";
 
-export default function About() {
+export default async function About() {
+  const { t } = await getT();
   return (
     <section id="about" className="pb-20 lg:pb-30 scroll-mt-30">
       <Container className="relative lg:flex lg:flex-row-reverse lg:gap-6">
@@ -59,13 +61,13 @@ export default function About() {
               className="-z-20 object-cover"
             />
             <h2 className="mb-11 lg:mb-[53px] font-evolenta text-[32px] leading-[120%] font-normal uppercase text-beige">
-              Om Boulevard Beauty Salon i Horsens
+              {t.home.aboutTitle}
             </h2>
             <FormButton
               variant="beige"
               className="w-full sm:w-[238px] h-[68px] mb-[213px] lg:mb-[365px]"
             >
-              Kontakt os
+              {t.nav.contact}
             </FormButton>
           </div>
           <MarqueeLine
@@ -103,11 +105,7 @@ export default function About() {
             className="flex flex-col justify-between xs:w-[calc(50%-12px)] p-5 rounded-[20px] bg-brown"
           >
             <p className="mb-12 font-montserrat text-[14px] leading-[120%] font-light text-beige">
-              Boulevard Beauty Salon i Horsens er et moderne skønhedssalon, hvor
-              du kan få flere kosmetiske behandlinger samlet ét sted. Vi
-              tilbyder professionelle ansigtsbehandlinger, chemical peelings,
-              anti-aging peelings, hydrofacial, microneedling og mesoterapi til
-              hudforbedring og naturlig glød.
+              {t.home.about1}
             </p>
             <p className="font-evolenta text-[24px] leading-[120%] font-normal uppercase text-beige text-right">
               01
@@ -140,14 +138,10 @@ export default function About() {
               }}
             />
             <p className="mb-5 font-montserrat text-[14px] leading-[120%] font-light">
-              Vi arbejder også med kropsbehandlinger som body slimming og
-              pressotherapy, samt full body waxing for glat og langvarigt
-              resultat.
+              {t.home.about2}
             </p>
             <p className="mb-[58px] font-montserrat text-[14px] leading-[120%] font-light">
-              I vores salon kan du få manicure og pedicure, lash lamination,
-              bryn shaping og laminering samt makeup og hårstyling til events og
-              brude.
+              {t.home.about3}
             </p>
             <p className="font-evolenta text-[24px] leading-[120%] font-normal uppercase text-right">
               02
@@ -180,9 +174,7 @@ export default function About() {
               }}
             />
             <p className="mb-[146px] font-montserrat text-[14px] leading-[120%] font-light">
-              Vi lægger vægt på tryghed, ærlighed og personlig kontakt. Vores
-              mål er, at du kan slappe af, føle dig velkommen og få resultater,
-              der både kan ses og mærkes.
+              {t.home.about4}
             </p>
 
             <p className="font-evolenta text-[24px] leading-[120%] font-normal uppercase text-right">

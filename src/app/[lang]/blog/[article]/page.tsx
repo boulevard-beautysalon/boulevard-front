@@ -19,39 +19,46 @@ import { FaqSchema } from "@/components/shared/faq/FaqSchema";
 import ArticleMeta from "@/components/articlePage/meta/ArticleMeta";
 import RelatedServiceBox from "@/components/articlePage/meta/RelatedServiceBox";
 import TableOfContents from "@/components/articlePage/toc/TableOfContents";
+import { localizePath, toLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
+import { notFound } from "next/navigation";
 
-interface ArticlePageProps {
-  params: Promise<{ article: string }>;
-}
+type ArticlePageProps = PageProps<"/[lang]/blog/[article]">;
 
 export async function generateMetadata({
   params,
 }: ArticlePageProps): Promise<Metadata> {
-  const { article } = await params;
+  const { article, lang: rawLang } = await params;
+  const lang = toLocale(rawLang);
 
   return getDynamicPageMetadata({
     query: BLOG_POST_BY_SLUG_QUERY,
     queryParams: {
       slug: article,
     },
-    path: `/blog/${article}`,
+    lang,
+    path: localizePath(`/blog/${article}`, lang),
+    pathForSlug: (slug) => `/blog/${slug}`,
   });
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
-  const { article } = await params;
+  const { article, lang: rawLang } = await params;
+  const lang = toLocale(rawLang);
+  const t = getDictionary(lang);
 
   const currentArticle = await fetchSanityData<BlogPost>(
     BLOG_POST_BY_SLUG_QUERY,
     {
       slug: article,
+      lang,
     },
   );
 
-  const blogPosts = await fetchSanityData<BlogPost[]>(ALL_BLOG_POSTS_QUERY);
+  const blogPosts = await fetchSanityData<BlogPost[]>(ALL_BLOG_POSTS_QUERY, { lang });
 
   if (!currentArticle) {
-    return null;
+    notFound();
   }
 
   const { heroTitle, slug } = currentArticle;
@@ -67,17 +74,18 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   const schemaJson = await getDynamicPageSchemaJson(BLOG_POST_BY_SLUG_QUERY, {
     slug: article,
+    lang,
   });
 
   const breadcrumbSteps = [
-    { label: "Hjem", href: "/" },
+    { label: t.breadcrumbs.home, href: localizePath("/", lang) },
     {
-      label: "Blog",
-      href: "/blog",
+      label: t.breadcrumbs.blog,
+      href: localizePath("/blog", lang),
     },
     {
       label: heroTitle,
-      href: `/blog/${slug}`,
+      href: localizePath(`/blog/${slug}`, lang),
     },
   ];
 
@@ -90,7 +98,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <Hero article={currentArticle} />
         <Breadcrumbs
           steps={breadcrumbSteps}
-          currentPath={`/blog/${slug}`}
+          currentPath={localizePath(`/blog/${slug}`, lang)}
           className="pb-6 lg:pb-8"
         />
         <Container className="lg:flex gap-8 lg:pb-30">

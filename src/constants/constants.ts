@@ -9,6 +9,16 @@ export const EMAIL = "boulevardsalondk@gmail.com";
 export const INSTAGRAM_URL =
   "https://www.instagram.com/boulevard.beauty_salon_/";
 
+/** Sister waxing studio (same owner) – cross-linked to push waxing. */
+export const BODYCARE_INSTAGRAM_URL =
+  "https://www.instagram.com/bodycareroom_horsens/";
+
+/** Body Care Room's own website (waxing course). */
+export const BODYCARE_SITE_URL = "https://www.learnwax.eu/";
+
+/** Where the "site created by WEBBOND" credit points. */
+export const CREDIT_URL = "https://webbond.dk/";
+
 export const FACEBOOK_URL =
   "https://www.facebook.com/share/17Fr2f9xsW/?mibextid=wwXIfr";
 
