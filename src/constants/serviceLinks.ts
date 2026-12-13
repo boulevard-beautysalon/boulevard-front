@@ -22,6 +22,8 @@ export const SERVICE_TO_PAGE: Record<string, string> = {
 /** Public path of the treatment page for a service card, or null if none. */
 export function servicePagePath(serviceSlug: string | undefined | null): string | null {
   if (!serviceSlug) return null;
-  const page = SERVICE_TO_PAGE[serviceSlug];
+  // English service cards use the Danish slug + "-en" (Katya's has its own English slug).
+  const base = serviceSlug === "brow-and-lash-artist-katya-en" ? "bryn-og-vippetekniker-katya" : serviceSlug.replace(/-en$/, "");
+  const page = SERVICE_TO_PAGE[base];
   return page ? `/${page}` : null;
 }
