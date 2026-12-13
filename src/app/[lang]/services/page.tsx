@@ -9,8 +9,6 @@ import { Service } from "@/types/service";
 import type { ServicesFaq } from "@/types/faq";
 import { fetchSanityData } from "@/utils/fetchSanityData";
 import Services from "@/components/servicesPage/services/Services";
-import { Suspense } from "react";
-import Loader from "@/components/shared/loader/Loader";
 import Faq from "@/components/shared/faq/Faq";
 import { FaqSchema } from "@/components/shared/faq/FaqSchema";
 import type { Metadata } from "next";
@@ -70,13 +68,13 @@ export default async function ServicesPage({
         steps={breadcrumbSteps}
         currentPath={localizePath("/services", lang)}
       />
-      <Suspense fallback={<Loader />}>
+      <>
         <Services services={services} />
-      </Suspense>
+      </>
       <FaqSchema faqItems={servicesFaq?.faq?.items} id="services-faq-schema" />
-      <Suspense fallback={<Loader className="h-[425px]" />}>
+      <>
         <Faq faq={servicesFaq?.faq} />
-      </Suspense>
+      </>
     </>
   );
 }
