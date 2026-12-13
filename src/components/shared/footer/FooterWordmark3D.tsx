@@ -15,11 +15,13 @@ interface FooterWordmark3DProps {
   /** The word shown, e.g. "Boulevard". */
   text: string;
   className?: string;
+  /** Mobile: the word runs top-to-bottom along the right edge (as the old logo-mob image). */
+  vertical?: boolean;
 }
 
-/** Brushed silver, like the BOULEVARD letters on the salon mirror. */
+/** Dark brushed graphite: the silver gradient Christina liked, in dark tones for the light footer. */
 const SILVER =
-  "linear-gradient(100deg, #ffffff 0%, #f1f0ee 18%, #c9c5c0 34%, #ffffff 48%, #d8d4cf 62%, #fbfaf9 78%, #cdc8c2 100%)";
+  "linear-gradient(100deg, #4a4542 0%, #1f1c1a 18%, #77716c 34%, #2a2624 48%, #5e5853 62%, #1d1a18 78%, #6a645f 100%)";
 
 /**
  * The big silver BOULEVARD wordmark on the black footer band.
@@ -30,6 +32,7 @@ const SILVER =
 export default function FooterWordmark3D({
   text,
   className = "",
+  vertical = false,
 }: FooterWordmark3DProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -86,18 +89,32 @@ export default function FooterWordmark3D({
       style={{
         backgroundImage: SILVER,
         fontSize: "17cqw",
-        filter: "drop-shadow(0 2px 1px rgba(0,0,0,0.45)) drop-shadow(0 12px 28px rgba(0,0,0,0.35))",
+        filter: "drop-shadow(0 1px 0 rgba(255,255,255,0.6)) drop-shadow(0 10px 22px rgba(30,25,20,0.18))",
       }}
     >
       {text}
     </span>
   );
 
+  if (vertical) {
+    // Box is tall and narrow; the word is laid out horizontally at the box height, then turned 90°.
+    return (
+      <div aria-hidden className={`relative ${className}`}>
+        <div
+          className="absolute top-0 left-full h-full [container-type:inline-size]"
+          style={{ width: "var(--wm-length, 559px)", transformOrigin: "top left", transform: "rotate(90deg)" }}
+        >
+          {word}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       ref={ref}
       aria-hidden
-      className={`relative w-full [container-type:inline-size] ${className}`}
+      className={`[container-type:inline-size] ${vertical ? "" : "relative"} ${className}`}
       style={{ perspective: "1100px" }}
     >
       {reduceMotion ? (
@@ -122,8 +139,6 @@ export default function FooterWordmark3D({
           </motion.span>
         </motion.div>
       )}
-      {/* soft floor reflection under the letters */}
-      <div className="pointer-events-none mx-auto mt-2 h-6 w-[90%] rounded-[50%] bg-white/8 blur-xl" />
     </div>
   );
 }

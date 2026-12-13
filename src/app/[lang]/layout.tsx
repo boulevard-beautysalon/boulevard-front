@@ -5,7 +5,6 @@ import localFont from "next/font/local";
 import "../globals.css";
 import HeaderWithNav from "@/components/shared/header/HeaderWithNav";
 import Footer from "@/components/shared/footer/Footer";
-import BgToneSwitcher from "@/components/shared/preview/BgToneSwitcher";
 import Script from "next/script";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { getDefaultMetadata } from "@/utils/getDefaultMetadata";
@@ -74,9 +73,6 @@ export default async function RootLayout({
           <HeaderWithNav />
           <main className="flex-1">{children}</main>
           <Footer />
-          {process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" ? (
-            <BgToneSwitcher />
-          ) : null}
         </LangProvider>
       </body>
     </html>
