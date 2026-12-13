@@ -1,30 +1,30 @@
 /**
- * Traffic channels for the stats dashboard (/admin). A visit gets exactly one
+ * Traffic channels (labels per language are in ./i18n.ts) for the stats dashboard (/admin). A visit gets exactly one
  * channel, worked out on the server from UTM tags, ad click ids and the referrer.
  * Spend entered in the dashboard uses the same keys, so cost per booking click
  * can be computed per channel.
  */
 export const CHANNELS = [
-  { key: "google_ads", label: "Google Ads", paid: true },
-  { key: "meta_ads", label: "Meta Ads (Instagram/Facebook)", paid: true },
-  { key: "tiktok_ads", label: "TikTok Ads", paid: true },
-  { key: "other_ads", label: "Інша реклама", paid: true },
-  { key: "google_organic", label: "Google пошук (SEO)", paid: false },
-  { key: "google_maps", label: "Google Maps / Business Profile", paid: false },
-  { key: "chatgpt", label: "ChatGPT", paid: false },
-  { key: "gemini", label: "Gemini", paid: false },
-  { key: "perplexity", label: "Perplexity", paid: false },
-  { key: "copilot", label: "Copilot", paid: false },
-  { key: "ai", label: "Інші AI (Claude, Meta AI…)", paid: false },
-  { key: "other_search", label: "Інші пошуковики (Bing…)", paid: false },
-  { key: "instagram", label: "Instagram (органіка)", paid: false },
-  { key: "facebook", label: "Facebook (органіка)", paid: false },
-  { key: "tiktok", label: "TikTok (органіка)", paid: false },
-  { key: "threads", label: "Threads", paid: false },
-  { key: "partner", label: "Партнерські сайти (learnwax…)", paid: false },
-  { key: "email", label: "Email / розсилки", paid: false },
-  { key: "referral", label: "Інші сайти (посилання)", paid: false },
-  { key: "direct", label: "Прямі заходи", paid: false },
+  { key: "google_ads", paid: true },
+  { key: "meta_ads", paid: true },
+  { key: "tiktok_ads", paid: true },
+  { key: "other_ads", paid: true },
+  { key: "google_organic", paid: false },
+  { key: "google_maps", paid: false },
+  { key: "chatgpt", paid: false },
+  { key: "gemini", paid: false },
+  { key: "perplexity", paid: false },
+  { key: "copilot", paid: false },
+  { key: "ai", paid: false },
+  { key: "other_search", paid: false },
+  { key: "instagram", paid: false },
+  { key: "facebook", paid: false },
+  { key: "tiktok", paid: false },
+  { key: "threads", paid: false },
+  { key: "partner", paid: false },
+  { key: "email", paid: false },
+  { key: "referral", paid: false },
+  { key: "direct", paid: false },
 ] as const;
 
 /** AI assistants by referrer host or utm_source. */
@@ -40,10 +40,6 @@ function aiChannel(hostOrSource: string): ChannelKey | null {
 
 export type ChannelKey = (typeof CHANNELS)[number]["key"];
 
-const LABELS = new Map<string, string>(CHANNELS.map((c) => [c.key, c.label]));
-/** Clicks whose visit started before tracking could see it (e.g. a reload in a new tab). */
-LABELS.set("unknown", "Невідомо (візит без джерела)");
-export const channelLabel = (key: string) => LABELS.get(key) ?? key;
 export const isChannel = (key: string): key is ChannelKey => CHANNELS.some((c) => c.key === key);
 
 export type VisitSource = {

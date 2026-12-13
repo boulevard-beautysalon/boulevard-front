@@ -4,15 +4,7 @@ import { CHANNELS } from "./channels";
 import { ANALYTICS } from "./config";
 
 export type PeriodKey = "7d" | "30d" | "90d" | "month" | "prev" | "year" | "all";
-export const PERIODS: { key: PeriodKey; label: string }[] = [
-  { key: "7d", label: "7 днів" },
-  { key: "30d", label: "30 днів" },
-  { key: "90d", label: "90 днів" },
-  { key: "month", label: "Цей місяць" },
-  { key: "prev", label: "Минулий місяць" },
-  { key: "year", label: "Цей рік" },
-  { key: "all", label: "Весь час" },
-];
+export const PERIODS: PeriodKey[] = ["7d", "30d", "90d", "month", "prev", "year", "all"];
 
 export type Range = { key: PeriodKey; from: string; to: string }; // [from, to) as YYYY-MM-DD
 
@@ -26,7 +18,7 @@ function today(): Date {
 }
 
 export function rangeFor(key: string | undefined): Range {
-  const k = (PERIODS.find((p) => p.key === key)?.key ?? "30d") as PeriodKey;
+  const k: PeriodKey = PERIODS.find((p) => p === key) ?? "30d";
   const t = today();
   const tomorrow = new Date(t.getTime() + 86400000);
   const daysBack = (n: number) => new Date(tomorrow.getTime() - n * 86400000);
@@ -135,7 +127,7 @@ export async function loadReport(range: Range): Promise<Report> {
          from bv_results group by channel`,
       db`select channel, count(*)::int as sales, sum(amount)::float as revenue from bv_sales where ${inRange("at")} group by channel`,
       db`select kind, count(*)::int as clicks from bv_events where kind not in ('booking','booked') and ${inRange("at")} group by kind order by clicks desc`,
-      db`select coalesce(service, 'Інше') as service, channel,
+      db`select coalesce(service, '') as service, channel,
            count(*) filter (where kind = 'booking')::int as clicks, count(*) filter (where kind = 'booked')::int as booked
          from bv_events where kind in ('booking','booked') and ${inRange("at")} group by 1, 2`,
       db`select page, count(*)::int as clicks from bv_events where kind = 'booking' and ${inRange("at")}
