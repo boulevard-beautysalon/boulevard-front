@@ -17,6 +17,7 @@ import Button from "../buttons/Button";
 import Image from "next/image";
 import InstagramIcon from "../icons/InstagramIcon";
 import FacebookIcon from "../icons/FacebookIcon";
+import WebbondSpinningGlobe from "../icons/WebbondSpinningGlobe";
 import CookieSettingsLink from "../consent/CookieSettingsLink";
 import { getT } from "@/i18n/server";
 import { localizePath } from "@/i18n/config";
@@ -152,7 +153,7 @@ export default async function Footer() {
               </nav>
               <a href={CREDIT_URL} target="_blank" rel="noopener noreferrer" className={`flex shrink-0 items-center gap-3 whitespace-nowrap text-[10px] font-medium text-white/60 ${link}`}>
                 <span>Created by</span>
-                <Image src="/images/footer/webbond-planet.webp" alt="" width={96} height={94} className="size-9 lg:size-11 shrink-0 spin-slow" />
+                <WebbondSpinningGlobe className="size-9 lg:size-11 shrink-0 drop-shadow-[0_0_8px_rgba(255,40,30,0.35)]" />
                 <Image src="/images/footer/webbond-wordmark.webp" alt="WEBBOND" width={407} height={48} className="block h-[15px] lg:h-[17px] w-auto shrink-0" />
               </a>
             </div>

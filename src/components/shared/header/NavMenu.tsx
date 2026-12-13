@@ -245,14 +245,14 @@ export default function NavMenu() {
                   visibility: servicesOpen ? "visible" : "hidden",
                 }}
               >
-                <div className="relative overflow-hidden rounded-[24px] border border-white/10 bg-[#1d1a18]/92 text-white backdrop-blur-xl backdrop-saturate-150 shadow-[0_24px_60px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] p-8">
-                  <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#c9c6c2,transparent)]" />
+                <div className="relative overflow-hidden rounded-[24px] border border-white/80 bg-[#f8f7f4]/92 text-[#1d1a18] backdrop-blur-xl backdrop-saturate-150 shadow-[0_24px_60px_rgba(29,26,24,0.18),inset_0_1px_0_rgba(255,255,255,0.9)] p-8">
+                  <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#ffffff,transparent)]" />
                   <div className="grid grid-cols-4 gap-8">
                     {groupServicePages(treatmentPages, t.serviceGroups).map((group) => (
                       <div key={group.title}>
-                        <p className="mb-4 pb-3 flex items-center gap-2.5 border-b border-white/10 font-evolenta text-[16px] uppercase tracking-[0.04em] leading-[120%]">
+                        <p className="mb-4 pb-3 flex items-center gap-2.5 border-b border-[#1d1a18]/12 font-evolenta text-[16px] uppercase tracking-[0.04em] leading-[120%]">
                           <WaxBead className="size-4" />
-                          <span className="text-metal">{group.title}</span>
+                          <span className="text-[#1d1a18]">{group.title}</span>
                         </p>
                         <ul className="flex flex-col gap-1">
                           {group.pages.map((page) => {
@@ -264,7 +264,7 @@ export default function NavMenu() {
                                   href={pageHref}
                                   onClick={() => setServicesOpen(false)}
                                   aria-current={current ? "page" : undefined}
-                                  className={`group/item flex items-center justify-between gap-2 rounded-[10px] -mx-3 px-3 py-2 font-montserrat text-[14px] leading-[130%] text-white/85 transition-colors hover:bg-white/10 hover:text-white ${current ? "bg-white/10 font-semibold text-white" : "font-light"}`}
+                                  className={`group/item flex items-center justify-between gap-2 rounded-[10px] -mx-3 px-3 py-2 font-montserrat text-[14px] leading-[130%] text-[#1d1a18]/80 transition-colors hover:bg-[#1d1a18]/[0.06] hover:text-[#1d1a18] ${current ? "bg-[#1d1a18]/[0.07] font-semibold text-[#1d1a18]" : "font-light"}`}
                                 >
                                   {page.navLabel || page.title}
                                   <span
@@ -281,14 +281,14 @@ export default function NavMenu() {
                       </div>
                     ))}
                   </div>
-                  <div className="mt-7 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
-                    <p className="text-[13px] text-white/55">
+                  <div className="mt-7 pt-5 border-t border-[#1d1a18]/12 flex items-center justify-between gap-4">
+                    <p className="text-[13px] text-[#1d1a18]/55">
                       {t.nav.salonLine}
                     </p>
                     <Link
                       href={href("/services")}
                       onClick={() => setServicesOpen(false)}
-                      className="glass-shimmer metal-silver rounded-full border border-white/70 px-6 py-3 text-[12px] uppercase tracking-[0.06em] text-black transition-[filter] hover:brightness-105"
+                      className="glass-shimmer rounded-full bg-[#1d1a18] border border-[#1d1a18] px-6 py-3 text-[12px] uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#3a3430]"
                     >
                       {t.nav.allTreatments}
                     </Link>
