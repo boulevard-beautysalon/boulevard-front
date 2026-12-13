@@ -16,7 +16,7 @@ interface BeforeInstallPromptEvent extends Event {
 export default function InstallAppButton({ className = "" }: { className?: string }) {
   const { t } = useT();
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
-  const [mode, setMode] = useState<"hidden" | "prompt" | "ios" | "installed">("hidden");
+  const [mode, setMode] = useState<"hidden" | "prompt" | "ios" | "manual" | "installed">("hidden");
   const [showHint, setShowHint] = useState(false);
 
   useEffect(() => {
@@ -39,8 +39,12 @@ export default function InstallAppButton({ className = "" }: { className?: strin
     window.addEventListener("appinstalled", onInstalled);
     // Decide the initial mode after mount (browser-only checks).
     const id = window.setTimeout(() => {
+      // Always offer the button (except inside the installed app). Browsers that
+      // never fire beforeinstallprompt (Firefox, Safari on Mac, or Chrome when
+      // the app is already installed) get a short how-to instead.
       if (standalone) setMode("hidden");
       else if (ios) setMode("ios");
+      else setMode((m) => (m === "hidden" ? "manual" : m));
     }, 0);
     return () => {
       window.clearTimeout(id);
@@ -60,7 +64,7 @@ export default function InstallAppButton({ className = "" }: { className?: strin
       <button
         type="button"
         onClick={async () => {
-          if (mode === "ios") {
+          if (mode === "ios" || mode === "manual") {
             setShowHint((v) => !v);
             return;
           }
@@ -79,7 +83,7 @@ export default function InstallAppButton({ className = "" }: { className?: strin
       </button>
       {showHint && (
         <p role="status" className="mt-2 rounded-[12px] bg-white px-4 py-3 text-[12px] leading-[140%] text-[#1d1a18] shadow-[0_10px_30px_rgba(29,26,24,0.12)]">
-          {t.footer.iosInstall}
+          {mode === "ios" ? t.footer.iosInstall : t.footer.desktopInstall}
         </p>
       )}
     </div>
