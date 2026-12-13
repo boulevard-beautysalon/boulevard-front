@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useRef } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useUrlSearchParams } from "@/hooks/useUrlSearchParams";
 import Container from "@/components/shared/container/Container";
 import { BlogPost } from "@/types/blogPost";
 import BlogCard from "./BlogCard";
@@ -21,9 +21,7 @@ interface BlogListProps {
 export default function BlogList({ blogPosts }: BlogListProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const itemsPerPage = useBlogArticlesPerPage();
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const { searchParams, pushQuery } = useUrlSearchParams();
 
   const requested = searchParams.get(BLOG_CATEGORY_PARAM);
   const activeCategory = getBlogCategory(requested)?.value ?? null;
@@ -51,8 +49,7 @@ export default function BlogList({ blogPosts }: BlogListProps) {
     // A new rubric starts again at page 1.
     const params = new URLSearchParams();
     if (value) params.set(BLOG_CATEGORY_PARAM, value);
-    const query = params.toString();
-    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    pushQuery(params);
   };
 
   return (

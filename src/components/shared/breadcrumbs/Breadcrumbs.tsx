@@ -73,6 +73,9 @@ function buildBreadcrumbSchema(
     unique.push(item);
   }
 
+  // Google requires at least two items; a one-item trail (the home page) is invalid.
+  if (unique.length < 2) return null;
+
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, ReactNode, RefObject } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useUrlSearchParams } from "@/hooks/useUrlSearchParams";
 import ShevronIcon from "../icons/ShevronIcon";
 
 interface PaginationProps<T> {
@@ -18,8 +18,7 @@ export default function Pagination<T>({
   scrollTargetRef,
   className = "",
 }: PaginationProps<T>) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
+  const { searchParams, pushQuery } = useUrlSearchParams();
   const page = Number(searchParams.get("page")) || 1;
   const [currentPage, setCurrentPage] = useState(page);
   const itemsPerPage = useItemsPerPage();
@@ -29,9 +28,10 @@ export default function Pagination<T>({
     currentPage * itemsPerPage,
   );
 
+  const pageParam = searchParams.get("page");
   useEffect(() => {
-    setCurrentPage(parseInt(searchParams.get("page") || "1", 10));
-  }, [searchParams]);
+    setCurrentPage(parseInt(pageParam || "1", 10));
+  }, [pageParam]);
 
   const handlePageChange = (page: number) => {
     if (page < 1 || page > totalPages) return;
@@ -46,7 +46,7 @@ export default function Pagination<T>({
 
     const params = new URLSearchParams(searchParams.toString());
     params.set("page", page.toString());
-    router.push(`?${params.toString()}`, { scroll: false });
+    pushQuery(params);
   };
 
   const getPageButtons = (): (number | string)[] => {
