@@ -102,7 +102,7 @@ export default function ServicePageContent({
   ) : null;
 
   return (
-    <article className="pt-0 pb-20 lg:pb-30">
+    <article className="pt-0 pb-16 lg:pb-20">
       <Container className="flex flex-col gap-14 lg:gap-20 max-w-[960px]">
         {/* 2. Prices */}
         {hasPrices && (

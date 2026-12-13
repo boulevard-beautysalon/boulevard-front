@@ -20,13 +20,13 @@ export default async function Reviews({ reviews }: ReviewsProps) {
       <Container className="relative py-9 mb-7 lg:mb-8">
         <Image
           src="/images/homePage/reviews/image-mob.webp"
-          alt="Reviews"
+          alt=""
           fill
           className="md:hidden -z-10 object-cover rounded-[28px]"
         />
         <Image
           src="/images/homePage/reviews/image.webp"
-          alt="Reviews"
+          alt=""
           fill
           className="hidden md:block -z-10 object-cover rounded-[28px]"
         />

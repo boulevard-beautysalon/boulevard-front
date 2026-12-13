@@ -81,8 +81,8 @@ export default async function LegalPageView({ pageKey, lang }: { pageKey: LegalP
   return (
     <>
       <section className="bg-greige text-black">
-        <Container className="pt-[130px] lg:pt-[179px] pb-8 lg:pb-14">
-          <h1 className="font-evolenta text-[34px] sm:text-[44px] lg:text-[64px] leading-[110%] uppercase break-words">{title}</h1>
+        <Container className="pt-[124px] lg:pt-[150px] pb-8 lg:pb-14">
+          <h1 className="font-evolenta text-[34px] sm:text-[44px] lg:text-[52px] leading-[110%] uppercase break-words">{title}</h1>
           {updated && (
             <p className="mt-4 text-[12px] uppercase tracking-[0.06em] text-black/60">
               {t.legal.updated}: {updated}
@@ -95,7 +95,7 @@ export default async function LegalPageView({ pageKey, lang }: { pageKey: LegalP
         currentPath={path}
         className="pb-6 lg:pb-8"
       />
-      <Container className="pb-20 lg:pb-[116px]">
+      <Container className="pb-16 lg:pb-20">
         <article lang={doc?.language === "en" ? "en" : "da"} className="max-w-[760px] text-[15px] lg:text-[16px] font-light">
           {doc?.body?.length ? (
             <PortableText value={doc.body} components={components} />

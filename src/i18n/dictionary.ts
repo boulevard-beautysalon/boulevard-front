@@ -41,6 +41,9 @@ const da = {
     salon: "Beauty salon",
     followUs: "Følg os",
     readBlog: "Læs vores blog",
+    installApp: "Installer app",
+    installedApp: "Appen er installeret",
+    iosInstall: "Tryk på Del-knappen i Safari og vælg “Føj til hjemmeskærm”.",
     legal: "Juridisk",
   },
   home: {
@@ -215,6 +218,9 @@ const en: Dictionary = {
     salon: "Beauty salon",
     followUs: "Follow us",
     readBlog: "Read our blog",
+    installApp: "Install app",
+    installedApp: "App installed",
+    iosInstall: "In Safari, tap the Share button and choose “Add to Home Screen”.",
     legal: "Legal",
   },
   home: {

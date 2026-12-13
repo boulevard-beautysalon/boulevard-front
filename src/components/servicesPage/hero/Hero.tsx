@@ -9,7 +9,7 @@ export default async function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full pt-[249px] lg:pt-[184px] pb-5 lg:pb-10 min-h-[447px] lg:min-h-[486px]"
+      className="relative w-full pt-[200px] lg:pt-[150px] pb-5 lg:pb-10 min-h-[447px] lg:min-h-[486px]"
     >
       <div
         className="absolute -z-10 inset-0 w-full h-full rounded-b-[36px]"
@@ -21,7 +21,7 @@ export default async function Hero() {
       <div className="absolute -z-20 inset-0 w-full h-full rounded-b-[36px] overflow-hidden">
         <Image
           src="/images/servicesPage/hero/image.webp"
-          alt="Hero"
+          alt="Behandlinger hos Boulevard Beauty Salon i Horsens"
           fill
           priority
           fetchPriority="high"

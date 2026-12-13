@@ -50,8 +50,8 @@ export default async function SearchPage({
   return (
     <>
       <section className="bg-greige text-black">
-        <Container className="pt-[147px] lg:pt-[179px] pb-10 lg:pb-16">
-          <h1 className="mb-6 lg:mb-9 font-evolenta text-[36px] lg:text-[64px] leading-[120%] uppercase">
+        <Container className="pt-[124px] lg:pt-[150px] pb-10 lg:pb-14">
+          <h1 className="mb-6 lg:mb-9 font-evolenta text-[36px] lg:text-[52px] leading-[120%] uppercase">
             {q ? t.search.resultsFor(q) : t.search.title}
           </h1>
           <SearchForm initialQuery={q} />
@@ -65,7 +65,7 @@ export default async function SearchPage({
         currentPath={localizePath("/search", lang)}
         className="pb-6 lg:pb-8"
       />
-      <Container className="pb-25 lg:pb-[116px]">
+      <Container className="pb-16 lg:pb-20">
         {!q && <p className="text-[16px]">{t.search.empty}</p>}
         {q && services.length === 0 && posts.length === 0 && (
           <p className="text-[16px]">

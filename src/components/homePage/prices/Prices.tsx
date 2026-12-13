@@ -17,13 +17,13 @@ export default async function Prices({ from, to }: WorkingHours) {
       <Container className="relative rounded-[36px] overflow-hidden">
         <Image
           src="/images/homePage/price/image-mob.webp"
-          alt="Price"
+          alt=""
           fill
           className="lg:hidden -z-10 object-cover lg:object-[right_59%] rounded-[36px]"
         />
         <Image
           src="/images/homePage/price/image.webp"
-          alt="Price"
+          alt=""
           fill
           className="hidden lg:block -z-10 object-cover lg:object-[right_59%] rounded-[36px] lg:scale-102"
         />

@@ -32,7 +32,7 @@ export default function Faq({ faq }: FaqProps) {
         >
           <Image
             src="/images/homePage/faq/decor-left.webp"
-            alt="Decor"
+            alt=""
             width={292}
             height={640}
             className="w-[253px] lg:w-[292px] h-auto"
@@ -54,7 +54,7 @@ export default function Faq({ faq }: FaqProps) {
         >
           <Image
             src="/images/homePage/faq/decor-right.webp"
-            alt="Decor"
+            alt=""
             width={705}
             height={470}
             className="w-[348px] lg:w-[705px] h-auto"

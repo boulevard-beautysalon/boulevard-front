@@ -21,8 +21,8 @@ export default function GiftCardItem({ card }: GiftCardItemProps) {
   }`;
 
   return (
-    <article className="flex flex-col rounded-2xl border border-[#E2D9CF] bg-white overflow-hidden will-change-transform transition-all duration-700 ease-in-out lg:hover:-translate-y-1 lg:hover:shadow-[0_20px_56px_rgba(26,26,24,0.10)]">
-      <div className="relative aspect-[1280/905] w-full shrink-0 bg-[#E8DDD2]">
+    <article className="flex flex-col rounded-2xl border border-[#e4e1dc] bg-white overflow-hidden will-change-transform transition-all duration-700 ease-in-out lg:hover:-translate-y-1 lg:hover:shadow-[0_20px_56px_rgba(26,26,24,0.10)]">
+      <div className="relative aspect-[1280/905] w-full shrink-0 bg-[#efece7]">
         {imageUrl ? (
           <Image
             src={imageUrl}

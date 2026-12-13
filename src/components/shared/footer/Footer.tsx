@@ -18,6 +18,7 @@ import Image from "next/image";
 import InstagramIcon from "../icons/InstagramIcon";
 import FacebookIcon from "../icons/FacebookIcon";
 import WebbondPlanet from "./WebbondPlanet";
+import InstallAppButton from "../pwa/InstallAppButton";
 import CookieSettingsLink from "../consent/CookieSettingsLink";
 import { getT } from "@/i18n/server";
 import { localizePath } from "@/i18n/config";
@@ -114,6 +115,7 @@ export default async function Footer() {
               <Button href={localizePath("/blog", lang)} className="w-full sm:w-[220px] lg:w-full max-w-[260px] h-[48px] text-[11px] lg:text-[12px] whitespace-nowrap">
                 {t.footer.readBlog} →
               </Button>
+              <InstallAppButton className="w-full sm:w-[220px] lg:w-full max-w-[260px]" />
             </div>
           </div>
         </Container>

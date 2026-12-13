@@ -11,9 +11,9 @@ export default function CertVisual({ className = "" }: CertVisualProps) {
       <div className="aspect-[1280/905] w-full" />
 
       <div
-        className="absolute top-1/2 left-1/2 w-[88%] aspect-[1280/905] rounded-2xl border border-[#E2D9CF]"
+        className="absolute top-1/2 left-1/2 w-[88%] aspect-[1280/905] rounded-2xl border border-[#e4e1dc]"
         style={{
-          background: "linear-gradient(135deg, #E8DDD2, #D5C9BC)",
+          background: "linear-gradient(135deg, #efece7, #dcd8d2)",
           boxShadow: "0 8px 32px rgba(26,26,24,0.08)",
           transform:
             "translate(calc(-50% - 6%), calc(-50% + 4%)) rotate(-4deg)",
@@ -21,7 +21,7 @@ export default function CertVisual({ className = "" }: CertVisualProps) {
       />
       {/* back side of the card, peeking out behind the front */}
       <div
-        className="absolute top-1/2 left-1/2 w-[94%] aspect-[1280/905] rounded-2xl overflow-hidden border border-[#E2D9CF]"
+        className="absolute top-1/2 left-1/2 w-[94%] aspect-[1280/905] rounded-2xl overflow-hidden border border-[#e4e1dc]"
         style={{
           boxShadow: "0 12px 40px rgba(26,26,24,0.10)",
           transform:

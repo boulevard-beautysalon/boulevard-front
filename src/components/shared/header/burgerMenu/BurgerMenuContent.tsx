@@ -1,5 +1,6 @@
 "use client";
 import { useT } from "@/i18n/LangProvider";
+import InstallAppButton from "@/components/shared/pwa/InstallAppButton";
 
 import { Dispatch, SetStateAction } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -74,6 +75,7 @@ export default function BurgerMenuContent({
               >
                 {t.nav.contact}
               </Button>
+              <InstallAppButton className="mt-3" />
               <div className="mt-6 grid grid-cols-3 gap-2 text-[10px] uppercase tracking-[0.04em]">
                 {[
                   { href: INSTAGRAM_URL, label: "Salon", Icon: InstagramIcon },

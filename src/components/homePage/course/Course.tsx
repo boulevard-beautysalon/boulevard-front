@@ -60,7 +60,7 @@ export default async function Course() {
           <div className="relative sm:w-[calc(100%-267px-20px)] h-[150px] xs:h-50 sm:h-auto rounded-[16px] overflow-hidden">
             <Image
               src="/images/homePage/course/imageOne.webp"
-              alt="Course image"
+              alt="Voksekursus hos Boulevard Beauty Salon i Horsens"
               fill
               className="object-cover object-[center_73%]"
             />

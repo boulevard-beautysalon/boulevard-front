@@ -36,7 +36,7 @@ export default async function About() {
             />
             <Image
               src="/images/homePage/about/image.webp"
-              alt="About"
+              alt="Boulevard Beauty Salon, Kongensgade 19 i Horsens"
               fill
               className="-z-20 object-cover"
             />
@@ -166,7 +166,7 @@ export default async function About() {
           >
             <Image
               src="/images/homePage/about/map.webp"
-              alt="map"
+              alt="Kort: Boulevard Beauty Salon, Kongensgade 19, 8700 Horsens"
               fill
               className="object-cover xl:group-hover:scale-105 transition duration-1200 ease-in-out"
             />

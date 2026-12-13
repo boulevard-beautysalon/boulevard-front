@@ -9,7 +9,7 @@ export default async function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full pt-[128px] lg:pt-[219px] pb-[56px] lg:pb-[120px]"
+      className="relative w-full pt-[124px] lg:pt-[160px] pb-12 lg:pb-20"
     >
       <div
         className="absolute -z-10 inset-0 w-full h-full rounded-b-[36px]"
@@ -21,7 +21,7 @@ export default async function Hero() {
       <div className="absolute -z-20 inset-0 w-full h-full rounded-b-[36px] overflow-hidden">
         <Image
           src="/images/blogPage/hero/image.webp"
-          alt="Hero"
+          alt="Boulevard Beauty Salon blog: tips om voks, hudpleje, bryn, vipper og negle"
           fill
           priority
           fetchPriority="high"
