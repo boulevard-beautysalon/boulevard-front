@@ -70,7 +70,7 @@ export default async function Footer() {
                 <a
                   rel="noopener noreferrer nofollow"
                   href={`mailto:${EMAIL}`}
-                  className={`block whitespace-nowrap ${value} !normal-case text-[11px] min-[400px]:text-[12px] ${link}`}
+                  className={`block whitespace-nowrap text-[11px] min-[400px]:text-[12px] font-semibold leading-[140%] ${link}`}
                 >
                   {EMAIL}
                 </a>
