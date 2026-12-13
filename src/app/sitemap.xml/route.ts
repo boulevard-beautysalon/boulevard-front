@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { headers } from "next/headers";
 import { fetchSanityData } from "@/utils/fetchSanityData";
+import { SITE_URL } from "@/lib/siteUrl";
 
 type BlogPostSitemapEntry = {
   slug: string;
@@ -19,31 +19,21 @@ const BLOG_POSTS_SITEMAP_QUERY = `*[_type == "blogPost" && defined(slug.current)
   _updatedAt
 }`;
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
-const DEFAULT_BASE_URL = "https://boulevard-horsens-frontend.vercel.app";
+// Real "last modified" dates for the static pages, taken from the Sanity
+// documents that feed them, so lastmod only changes when content changes.
+const STATIC_PAGES_LASTMOD_QUERY = `{
+  "home": *[_type in ["homePageSeo", "homeFaq", "service", "teamMember", "results", "workingHours"]] | order(_updatedAt desc)[0]._updatedAt,
+  "services": *[_type in ["servicesPageSeo", "servicesFaq", "service"]] | order(_updatedAt desc)[0]._updatedAt,
+  "gavekort": *[_type == "giftCard"] | order(_updatedAt desc)[0]._updatedAt,
+  "blog": *[_type == "blogPost"] | order(_updatedAt desc)[0]._updatedAt
+}`;
 
-function normalizeBaseUrl(url: string): string {
-  return url.replace(/\/+$/, "");
-}
-
-async function resolveBaseUrl(): Promise<string> {
-  if (SITE_URL) {
-    return normalizeBaseUrl(SITE_URL);
-  }
-
-  const headersList = await headers();
-  const host = headersList.get("host") || headersList.get("x-forwarded-host");
-
-  if (!host) {
-    return DEFAULT_BASE_URL;
-  }
-
-  const protocol =
-    headersList.get("x-forwarded-proto") ||
-    (process.env.NODE_ENV === "production" ? "https" : "http");
-
-  return `${protocol}://${host}`;
-}
+type StaticPagesLastmod = {
+  home?: string;
+  services?: string;
+  gavekort?: string;
+  blog?: string;
+};
 
 function toIsoDate(value?: string): string {
   const date = value ? new Date(value) : new Date();
@@ -72,14 +62,21 @@ ${entries}
 
 export async function GET() {
   try {
-    const baseUrl = normalizeBaseUrl(await resolveBaseUrl());
+    const baseUrl = SITE_URL;
     const now = new Date().toISOString();
 
+    const lastmod = await fetchSanityData<StaticPagesLastmod>(
+      STATIC_PAGES_LASTMOD_QUERY,
+    ).catch((error) => {
+      console.warn("Failed to fetch lastmod dates for sitemap:", error);
+      return {} as StaticPagesLastmod;
+    });
+
     const staticPages: SitemapUrl[] = [
-      { loc: "/", lastmod: now, changefreq: "weekly", priority: 1.0 },
-      { loc: "/services", lastmod: now, changefreq: "monthly", priority: 0.9 },
-      { loc: "/gavekort", lastmod: now, changefreq: "monthly", priority: 0.85 },
-      { loc: "/blog", lastmod: now, changefreq: "monthly", priority: 0.8 },
+      { loc: "/", lastmod: lastmod?.home || now, changefreq: "weekly", priority: 1.0 },
+      { loc: "/services", lastmod: lastmod?.services || now, changefreq: "monthly", priority: 0.9 },
+      { loc: "/gavekort", lastmod: lastmod?.gavekort || now, changefreq: "monthly", priority: 0.85 },
+      { loc: "/blog", lastmod: lastmod?.blog || now, changefreq: "monthly", priority: 0.8 },
     ];
 
     const blogPosts = await fetchSanityData<BlogPostSitemapEntry[]>(

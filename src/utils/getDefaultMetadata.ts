@@ -1,8 +1,7 @@
 import { Metadata } from "next";
 import { getCanonicalUrl } from "./getCanonicalUrl";
 import { getRobotsMetadata } from "./getRobotsMetadata";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
+import { SITE_URL } from "@/lib/siteUrl";
 
 export function getDefaultMetadata(path: string = "/"): Metadata {
   const canonicalUrl = getCanonicalUrl(path);

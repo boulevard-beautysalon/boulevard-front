@@ -3,8 +3,7 @@ import { PageSeo } from "@/types/page";
 import { getCanonicalUrl } from "./getCanonicalUrl";
 import { urlForSanityImage } from "./getUrlForSanityImage";
 import { getRobotsMetadata } from "./getRobotsMetadata";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "";
+import { SITE_URL } from "@/lib/siteUrl";
 
 interface GetMetadataFromSanityParams {
   seo: PageSeo | null | undefined;

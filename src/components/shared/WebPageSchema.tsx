@@ -3,9 +3,7 @@
 import { useMemo } from "react";
 import { usePathname } from "next/navigation";
 
-const BASE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://boulevardsalon.dk"
-).replace(/\/+$/, "");
+import { SCHEMA_IDS, SITE_URL as BASE_URL } from "@/lib/siteUrl";
 
 function normalizePath(pathname: string): string {
   if (!pathname) return "/";
@@ -40,10 +38,10 @@ export function WebPageSchema() {
       url: currentUrl,
       name: pageTitle,
       isPartOf: {
-        "@id": "https://boulevardsalon.dk/#website",
+        "@id": SCHEMA_IDS.website,
       },
       about: {
-        "@id": "https://boulevardsalon.dk/#localbusiness",
+        "@id": SCHEMA_IDS.localBusiness,
       },
     };
   }, [pathname]);
