@@ -15,9 +15,9 @@ interface MobileNavMenuProps {
 }
 
 const LINK_CLASS =
-  "block py-[18px] text-[16px] font-light leading-[120%] uppercase hover:opacity-80 transition-opacity";
+  "block py-4 font-evolenta text-[22px] sm:text-[26px] font-normal leading-[110%] uppercase tracking-[0.02em] active:opacity-60 transition-opacity";
 const DIVIDER = (
-  <div className="h-[1.5px] bg-[linear-gradient(90deg,_#8c8c8c_23.92%,_#141414_99.51%)]" />
+  <div className="h-px bg-[linear-gradient(90deg,_#c9c6c2_0%,_#b3a89d_45%,_transparent_100%)]" />
 );
 
 export default function MobileNavMenu({
@@ -36,7 +36,7 @@ export default function MobileNavMenu({
 
   return (
     <nav aria-label={t.nav.mobileMenu}>
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-col">
         {navMenuList.map((item, i) =>
           i === SERVICES_NAV_INDEX && treatmentPages.length > 0 ? (
             <li key={item.title}>
@@ -54,14 +54,18 @@ export default function MobileNavMenu({
                   aria-expanded={servicesOpen}
                   aria-controls="mobile-services-list"
                   aria-label={t.nav.showAllTreatments}
-                  className="p-3 text-[16px] leading-none hover:opacity-80 transition-opacity"
+                  className="flex size-11 items-center justify-center rounded-full border border-black/10 bg-white/70 transition-colors active:bg-white"
                 >
-                  <span
+                  <svg
                     aria-hidden
-                    className={`inline-block transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
+                    viewBox="0 0 16 16"
+                    className={`size-4 transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
                   >
-                    ▾
-                  </span>
+                    <path d="M3 6l5 5 5-5" />
+                  </svg>
                 </button>
               </div>
               <AnimatePresence initial={false}>
@@ -87,7 +91,7 @@ export default function MobileNavMenu({
                     }}
                     className="overflow-hidden"
                   >
-                    <div className="flex flex-col gap-5 pl-4 pb-5">
+                    <div className="mb-4 flex flex-col gap-5 rounded-[16px] border border-black/5 bg-white/60 p-4">
                       {groupServicePages(treatmentPages, t.serviceGroups).map((group) => (
                         <div key={group.title}>
                           <p className="mb-2 text-[11px] uppercase tracking-[0.08em] text-brown">
@@ -104,7 +108,7 @@ export default function MobileNavMenu({
                                     aria-current={
                                       pathname === pageHref ? "page" : undefined
                                     }
-                                    className={`block text-[14px] leading-[120%] hover:opacity-80 transition-opacity ${pathname === pageHref ? "font-medium" : "font-light"}`}
+                                    className={`block py-1.5 text-[15px] leading-[125%] active:opacity-60 transition-opacity ${pathname === pageHref ? "font-medium" : "font-light"}`}
                                   >
                                     {page.navLabel || page.title}
                                   </Link>
@@ -142,7 +146,7 @@ export default function MobileNavMenu({
           </Link>
           {DIVIDER}
         </li>
-        <li className="pt-4">
+        <li className="pt-5">
           <LanguageSwitcher
             onNavigate={closeBurger}
             className="w-fit [&_a:not([aria-current])]:!text-black/50 [&_a[aria-current]]:!text-black"

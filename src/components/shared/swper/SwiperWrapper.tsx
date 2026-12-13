@@ -4,6 +4,7 @@ import "swiper/css/effect-coverflow";
 
 import {
   ReactNode,
+  useEffect,
   useRef,
   useState,
   type MouseEvent,
@@ -81,6 +82,33 @@ export default function SwiperWrapper({
   /** Коли true — усі слайди вміщуються (watchOverflow); стрілки ховаємо самі, без класів Swiper. */
   const [isLocked, setIsLocked] = useState(false);
 
+  /* Side arrows: the slider often runs past the right edge of the screen,
+     so the right arrow is placed at the visible right edge. */
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [nextLeft, setNextLeft] = useState<number | null>(null);
+  const sideArrows = buttonsPosition !== "onSlides";
+  useEffect(() => {
+    if (!sideArrows) return;
+    const el = wrapRef.current;
+    if (!el) return;
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      const visibleRight = Math.min(rect.width, document.documentElement.clientWidth - rect.left);
+      setNextLeft(Math.max(0, visibleRight - 12));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [sideArrows]);
+
+  const sideArrowClass =
+    "side-arrow absolute top-1/2 z-[30] size-11 lg:size-[52px] rounded-full flex items-center justify-center pointer-events-auto cursor-pointer transition duration-300 xl:hover:scale-105 disabled:opacity-0 disabled:pointer-events-none";
+
   const syncSlideState = (swiper: SwiperType) => {
     setIsBeginning(swiper.isBeginning);
     setIsEnd(swiper.isEnd);
@@ -116,6 +144,7 @@ export default function SwiperWrapper({
 
   return (
     <>
+      <div ref={wrapRef} className="relative">
       <Swiper
         key={`${uniqueKey}-swiper`}
         onSwiper={(swiper) => {
@@ -158,7 +187,36 @@ export default function SwiperWrapper({
       >
         {children}
       </Swiper>
-      {showNavigation && !isLocked && (
+      {sideArrows && showNavigation && !isLocked && (
+        <>
+          <button
+            type="button"
+            disabled={infiniteSlideBuffer ? false : isBeginning && !loop && !rewind}
+            aria-label="Forrige slide"
+            className={`${sideArrowClass} left-3 -translate-y-1/2`}
+            onClick={handlePrevClick}
+          >
+            <ShevronIcon className="-rotate-90 mr-0.5 text-black" />
+          </button>
+          <button
+            type="button"
+            disabled={infiniteSlideBuffer ? false : isEnd && !loop && !rewind}
+            aria-label="Næste slide"
+            className={`${sideArrowClass} -translate-x-full -translate-y-1/2 ${nextLeft === null ? "right-3" : ""}`}
+            style={nextLeft === null ? undefined : { left: nextLeft }}
+            onClick={handleNextClick}
+          >
+            <ShevronIcon className="rotate-90 ml-0.5 text-black" />
+          </button>
+        </>
+      )}
+      </div>
+      {sideArrows && component && (
+        <div key={`${uniqueKey}-component`} className={twMerge("flex flex-col-reverse gap-10 mb-0.5", buttonsClassName)}>
+          {component}
+        </div>
+      )}
+      {!sideArrows && showNavigation && !isLocked && (
         <div
           key={`${uniqueKey}-buttons`}
           className={twMerge(
@@ -233,7 +291,7 @@ export default function SwiperWrapper({
           </div>
         </div>
       )}
-      {!showNavigation && component && (
+      {!sideArrows && !showNavigation && component && (
         <div key={`${uniqueKey}-component`}>{component}</div>
       )}
     </>

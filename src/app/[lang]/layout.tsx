@@ -1,12 +1,13 @@
 export const revalidate = 21600; // 6 h fallback (Hobby ISR-writes quota: never lower); instant updates come from the Sanity webhook (/api/revalidate)
 
+import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 import "../globals.css";
 import HeaderWithNav from "@/components/shared/header/HeaderWithNav";
 import Footer from "@/components/shared/footer/Footer";
-import Script from "next/script";
-import { GoogleTagManager } from "@next/third-parties/google";
+import ConsentManager from "@/components/shared/consent/ConsentManager";
+import PwaRegister from "@/components/shared/pwa/PwaRegister";
 import { getDefaultMetadata } from "@/utils/getDefaultMetadata";
 import { OrganizationSchema } from "@/components/shared/OrganizationSchema";
 import { WebPageSchema } from "@/components/shared/WebPageSchema";
@@ -32,11 +33,26 @@ const evolenta = localFont({
   fallback: ["Arial", "sans-serif"],
 });
 
-export async function generateMetadata({ params }: LayoutProps<"/[lang]">) {
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
-  if (lang === "en") return getMetadataFromSanity({ seo: null, path: "/en", lang: "en" });
-  return getDefaultMetadata("/");
+  const base =
+    lang === "en"
+      ? await getMetadataFromSanity({ seo: null, path: "/en", lang: "en" })
+      : await getDefaultMetadata("/");
+  return {
+    ...base,
+    applicationName: "Boulevard Beauty Salon",
+    appleWebApp: { capable: true, title: "Boulevard", statusBarStyle: "black-translucent" },
+    formatDetection: { telephone: false },
+  };
 }
+
+export const viewport: Viewport = {
+  themeColor: "#1d1a18",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -60,12 +76,6 @@ export default async function RootLayout({
     >
       <head>
         <OrganizationSchema />
-        <GoogleTagManager gtmId={GTM_ID} />
-        <Script
-          id="cookieyes"
-          type="text/javascript"
-          src="https://cdn-cookieyes.com/client_data/5266dfce1791de0e19363075f42147be/script.js"
-        />
       </head>
       <body className="flex min-h-dvh flex-col text-[14px] lg:text-[16px] font-light leading-[120%]">
         <LangProvider lang={lang}>
@@ -73,6 +83,8 @@ export default async function RootLayout({
           <HeaderWithNav />
           <main className="flex-1">{children}</main>
           <Footer />
+          <ConsentManager gtmId={GTM_ID} />
+          <PwaRegister />
         </LangProvider>
       </body>
     </html>

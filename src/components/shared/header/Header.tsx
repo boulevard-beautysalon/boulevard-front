@@ -44,10 +44,10 @@ export default function Header({ servicePages = [] }: HeaderProps) {
           }`}
           aria-hidden
         />
-        <div className="relative z-10 mx-auto flex h-[72px] lg:h-[84px] max-w-[1680px] items-center justify-between gap-4 px-5 lg:px-10">
+        <div className="relative z-10 mx-auto flex h-[72px] lg:h-[84px] max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-5 lg:px-10">
           <Link
             href={href("/#hero")}
-            className="relative z-50 shrink-0 px-3 py-1.5 outline-none font-evolenta text-[20px] lg:text-[28px] leading-none font-normal uppercase tracking-[0.06em]"
+            className="relative z-50 shrink-0 px-2.5 sm:px-3 py-1.5 outline-none font-evolenta text-[18px] min-[400px]:text-[20px] lg:text-[28px] leading-none font-normal uppercase tracking-[0.06em]"
           >
             {/* corner brackets like the BOULEVARD sign on the salon mirror */}
             <span aria-hidden className="absolute left-0 top-0 size-2.5 border-l border-t border-silver/70" />
@@ -56,15 +56,15 @@ export default function Header({ servicePages = [] }: HeaderProps) {
           </Link>
 
           <div className="flex items-center gap-1.5">
-            <div className="relative z-50 flex items-center gap-3 lg:gap-6 xl:gap-10">
+            <div className="relative z-50 flex items-center gap-2 sm:gap-3 lg:gap-6 xl:gap-10">
               <NavMenu />
               <LanguageSwitcher className="hidden lg:flex" />
-              <HeaderSearch className="size-10 lg:size-11" />
+              <HeaderSearch className="size-9 sm:size-10 lg:size-11" />
               <Button
                 href={bookingHref}
                 linkType={isExternalBooking ? "external" : "internal"}
                 variant="brown"
-                className="w-[119px] h-10 lg:w-[180px] lg:h-11 shrink-0 rounded-none"
+                className="w-[92px] min-[400px]:w-[112px] sm:w-[119px] h-9 sm:h-10 lg:w-[180px] lg:h-11 shrink-0 rounded-none text-[11px] sm:text-[12px] lg:text-[14px]"
                 onClick={() => setIsOpenBurgerMenu(false)}
               >
                 {t.nav.book}

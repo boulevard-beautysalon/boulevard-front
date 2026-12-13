@@ -115,6 +115,23 @@
     color: transparent;
   }
 
+  /* Slider arrows on the sides of the photos: translucent frosted silver */
+  .side-arrow {
+    background-image: linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(205, 202, 198, 0.55) 45%,
+      rgba(255, 255, 255, 0.7) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 6px 20px rgba(0, 0, 0, 0.18);
+    color: #2c2825;
+  }
+
   /* Frosted matte glass with a light streak that sweeps across (zuhvala-style buttons) */
   .glass-shimmer {
     position: relative;

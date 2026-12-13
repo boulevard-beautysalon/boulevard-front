@@ -436,3 +436,9 @@ export const SITE_SEARCH_QUERY = `{
     "language": ${LANG}
   }
 }`;
+
+/** Legal page (privacy / cookies / terms) in the requested language, Danish as fallback. */
+export const LEGAL_PAGE_QUERY = `coalesce(
+  *[_type == "legalPage" && pageKey == $key && language == $lang][0],
+  *[_type == "legalPage" && pageKey == $key && coalesce(language, "da") == "da"][0]
+){ title, metaDescription, updatedAt, language, body }`;
