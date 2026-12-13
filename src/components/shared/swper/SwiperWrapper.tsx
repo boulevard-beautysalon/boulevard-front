@@ -107,7 +107,7 @@ export default function SwiperWrapper({
   }, [sideArrows]);
 
   const sideArrowClass =
-    "side-arrow absolute top-1/2 z-[30] size-11 lg:size-[52px] rounded-full flex items-center justify-center pointer-events-auto cursor-pointer transition duration-300 xl:hover:scale-105 active:scale-95 disabled:opacity-0 disabled:pointer-events-none";
+    "side-arrow absolute top-1/2 max-sm:top-auto max-sm:bottom-3 max-sm:!translate-y-0 z-[30] size-8 sm:size-11 lg:size-[52px] [&_svg]:max-sm:scale-75 rounded-full flex items-center justify-center pointer-events-auto cursor-pointer transition duration-300 xl:hover:scale-105 active:scale-95 disabled:opacity-0 disabled:pointer-events-none";
 
   const syncSlideState = (swiper: SwiperType) => {
     setIsBeginning(swiper.isBeginning);
@@ -193,7 +193,7 @@ export default function SwiperWrapper({
             type="button"
             disabled={infiniteSlideBuffer ? false : isBeginning && !loop && !rewind}
             aria-label="Forrige slide"
-            className={`${sideArrowClass} left-3 -translate-y-1/2`}
+            className={`${sideArrowClass} left-2 sm:left-3 -translate-y-1/2`}
             onClick={handlePrevClick}
           >
             <ShevronIcon className="-rotate-90 mr-0.5 text-black" />

@@ -23,10 +23,10 @@ export default async function Results({ data }: ResultsProps) {
           exit="exit"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeInAnimation({ x: -50, delay: 0.3, duration: 1.3 })}
-          className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between mb-8 lg:mb-[50px]"
+          className="flex flex-row items-center justify-between gap-4 mb-6 lg:mb-[50px]"
         >
-          <SilverBadge text={`${t.home.before} | ${t.home.after}`} />
-          <h2 className="md:max-w-[380px] lg:max-w-[600px] xl:max-w-[825px] font-evolenta text-[26px] lg:text-[40px] xl:text-[44px] leading-[115%] font-light text-right uppercase text-black">
+          <SilverBadge text={`${t.home.before} | ${t.home.after}`} className="size-[64px] sm:size-[96px] lg:size-[116px]" />
+          <h2 className="max-w-[250px] sm:max-w-[380px] lg:max-w-[600px] xl:max-w-[825px] font-evolenta text-[18px] sm:text-[26px] lg:text-[40px] xl:text-[44px] leading-[115%] font-light text-right uppercase text-black">
             {t.home.resultsTitle}
           </h2>
         </motion.div>

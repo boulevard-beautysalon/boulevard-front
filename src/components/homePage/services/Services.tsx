@@ -1,3 +1,4 @@
+import { servicePagePath } from "@/constants/serviceLinks";
 import { WaxBeadCluster } from "@/components/shared/decor/WaxBead";
 import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
@@ -24,7 +25,7 @@ export default async function Services({ services }: ServicesProps) {
       title: service.title,
       description: service.homePageDescription?.trim() ?? "",
       image: service.homePageImage!,
-      link: localizePath(`/services#${service.slug}`, lang),
+      link: servicePagePath(service.slug) ?? localizePath(`/services#${service.slug}`, lang),
     }));
 
   return (

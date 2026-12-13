@@ -15,7 +15,7 @@ interface MobileNavMenuProps {
 }
 
 const LINK_CLASS =
-  "block py-4 font-evolenta text-[22px] sm:text-[26px] font-normal leading-[110%] uppercase tracking-[0.02em] active:opacity-60 transition-opacity";
+  "block py-3 font-evolenta text-[18px] min-[400px]:text-[20px] sm:text-[24px] whitespace-nowrap font-normal leading-[110%] uppercase tracking-[0.02em] active:opacity-60 transition-opacity";
 const DIVIDER = (
   <div className="h-px bg-[linear-gradient(90deg,_#c9c6c2_0%,_#b3a89d_45%,_transparent_100%)]" />
 );

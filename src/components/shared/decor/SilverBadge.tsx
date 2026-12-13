@@ -17,7 +17,7 @@ export default function SilverBadge({
       )}
     >
       {text && (
-        <span className="px-3 text-center font-evolenta text-[16px] lg:text-[20px] leading-[110%] uppercase text-black">
+        <span className="px-3 text-center font-evolenta text-[11px] sm:text-[16px] lg:text-[20px] leading-[110%] uppercase text-black">
           {text}
         </span>
       )}

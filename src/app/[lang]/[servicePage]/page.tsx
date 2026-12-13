@@ -27,13 +27,14 @@ export const dynamicParams = true;
 export async function generateStaticParams({
   params,
 }: {
-  params: { lang: string };
+  params: { lang: string } | Promise<{ lang: string }>;
 }) {
+  const { lang } = await Promise.resolve(params);
   const pages = await fetchSanityData<{ slug: string; language: string }[]>(
     SERVICE_PAGE_SLUGS_QUERY,
   ).catch(() => []);
   return (pages || [])
-    .filter((page) => page.language === params.lang)
+    .filter((page) => page.language === lang)
     .map((page) => ({ servicePage: page.slug }));
 }
 
