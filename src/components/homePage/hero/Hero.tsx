@@ -4,8 +4,7 @@ import type { MouseEventHandler } from "react";
 import { usePathname } from "next/navigation";
 
 import Button from "@/components/shared/buttons/Button";
-import HeroGallerySlider from "./HeroGallerySlider";
-import { HERO_GALLERY_IMAGES } from "./heroImages";
+import Image from "next/image";
 import Container from "@/components/shared/container/Container";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
@@ -39,7 +38,16 @@ export default function Hero() {
         }}
       />
       <div className="absolute -z-20 inset-0 w-full h-full rounded-b-[36px] overflow-hidden">
-        <HeroGallerySlider images={HERO_GALLERY_IMAGES} />
+        {/* One calm photo (the BOULEVARD mirror sign) instead of a slideshow. */}
+        <Image
+          src="/images/homePage/hero/imageThree.webp"
+          alt="BOULEVARD Beauty Salon skilt på spejlet i salonen i Horsens"
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover"
+        />
       </div>
 
       <Container className="relative pt-[134px] lg:pt-[151px]">
