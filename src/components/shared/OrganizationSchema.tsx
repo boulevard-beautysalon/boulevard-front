@@ -6,14 +6,15 @@ import { getWorkingHours } from "@/utils/getWorkingHours";
 const GOOGLE_MAPS_URL =
   "https://www.google.com/maps/place/?q=place_id:ChIJDcpm7ERjTEYRh8Dl_ACLe7o";
 
-// TODO(Christina): confirm the opening days. Hours come from Sanity
-// ("workingHours"), the site shows 09:00–18:00 without days.
+// Open Monday–Saturday (confirmed by the salon 13.12.2026). Hours come from
+// Sanity ("workingHours"); the Google Business Profile uses the same hours.
 const OPENING_DAYS = [
   "Monday",
   "Tuesday",
   "Wednesday",
   "Thursday",
   "Friday",
+  "Saturday",
 ] as const;
 
 const DEFAULT_OPENS = "09:00";
