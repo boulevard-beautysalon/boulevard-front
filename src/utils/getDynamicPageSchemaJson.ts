@@ -1,10 +1,5 @@
 import { fetchSanityData } from "./fetchSanityData";
 import { fetchSchemaJson } from "./fetchSchemaJson";
-import defaultSchema from "@/data/defaultSchema.json";
-
-function getDefaultSchema(): Record<string, unknown> {
-  return defaultSchema as Record<string, unknown>;
-}
 
 export async function getDynamicPageSchemaJson(
   query: string,
@@ -24,5 +19,8 @@ export async function getDynamicPageSchemaJson(
     console.error("Failed to fetch schema JSON:", error);
   }
 
-  return getDefaultSchema();
+  // No page-specific schema: output nothing. The site-wide BeautySalon schema comes
+  // from the layout, and articles get BlogPosting + FAQPage automatically.
+  // (The old fallback file described a different business and was removed.)
+  return null;
 }
