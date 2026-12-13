@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import Container from "@/components/shared/container/Container";
@@ -5,6 +6,20 @@ import Button from "@/components/shared/buttons/Button";
 import { ADDRESS, ADDRESS_URL } from "@/constants/constants";
 import type { ServicePage } from "@/types/servicePage";
 import { formatServicePrice } from "@/utils/formatServicePrice";
+import { urlForSanityImage } from "@/utils/getUrlForSanityImage";
+import { getBlogCategory } from "@/constants/blogCategories";
+import type { SanityImage } from "@/types/page";
+import ServiceGallery, { type ServiceGalleryImage } from "./ServiceGallery";
+
+function cardImageUrl(image?: SanityImage | null, w = 640, h = 480) {
+  if (!image?.asset) return null;
+  return urlForSanityImage(image)
+    .width(w)
+    .height(h)
+    .fit("crop")
+    .auto("format")
+    .url();
+}
 
 interface ServicePageContentProps {
   page: ServicePage;
@@ -46,6 +61,32 @@ export default function ServicePageContent({
   const bookingLabel = page.bookingButton?.label || "Book tid";
   const updatedAt = formatUpdatedAt(page.updatedAt || page._updatedAt);
   const hasPrices = Boolean(page.priceTable?.length);
+  const serviceName = page.navLabel || page.title;
+
+  const galleryImages: ServiceGalleryImage[] = (page.gallery ?? [])
+    .filter((image) => image?.asset)
+    .map((image) => ({
+      key: image._key,
+      thumb: urlForSanityImage(image)
+        .width(600)
+        .height(750)
+        .fit("crop")
+        .auto("format")
+        .url(),
+      full: urlForSanityImage(image)
+        .width(2000)
+        .fit("max")
+        .auto("format")
+        .url(),
+      alt: image.alt || `${serviceName} hos Boulevard Beauty Salon i Horsens`,
+      caption: image.caption,
+      width: image.dimensions?.width,
+      height: image.dimensions?.height,
+    }));
+
+  const whatIsImage =
+    page.gallery?.find((image) => image?.asset) ?? page.heroImage;
+  const whatIsImageUrl = cardImageUrl(whatIsImage, 700, 860);
 
   const bookingCta = bookingUrl ? (
     <div className="max-w-[320px]">
@@ -56,7 +97,7 @@ export default function ServicePageContent({
   ) : null;
 
   return (
-    <article className="pt-6 lg:pt-10 pb-20 lg:pb-30">
+    <article className="pt-0 pb-20 lg:pb-30">
       <Container className="flex flex-col gap-14 lg:gap-20 max-w-[960px]">
         {/* 2. Prices */}
         {hasPrices && (
@@ -99,13 +140,36 @@ export default function ServicePageContent({
           </section>
         )}
 
+        {/* 2b. Gallery (Sanity: servicePage.gallery) */}
+        <ServiceGallery images={galleryImages} title="Galleri" />
+
         {/* 3. Hvad er …? */}
         {page.whatIs && (
-          <section aria-labelledby="hvad-er">
-            <h2 id="hvad-er" className={sectionTitle}>
-              {page.whatIsTitle || `Hvad er ${page.navLabel || page.title}?`}
-            </h2>
-            <p className="leading-[150%]">{page.whatIs}</p>
+          <section
+            aria-labelledby="hvad-er"
+            className={
+              whatIsImageUrl
+                ? "grid gap-8 md:grid-cols-[1fr_minmax(0,340px)] md:items-center"
+                : undefined
+            }
+          >
+            <div>
+              <h2 id="hvad-er" className={sectionTitle}>
+                {page.whatIsTitle || `Hvad er ${serviceName}?`}
+              </h2>
+              <p className="leading-[150%]">{page.whatIs}</p>
+            </div>
+            {whatIsImageUrl && (
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[18px]">
+                <Image
+                  src={whatIsImageUrl}
+                  alt={whatIsImage?.alt || `${serviceName} i Horsens`}
+                  fill
+                  sizes="(min-width: 768px) 340px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
           </section>
         )}
 
@@ -147,35 +211,116 @@ export default function ServicePageContent({
 
         {/* 7. Optional free text */}
         {page.body?.length ? (
-          <section className="flex flex-col gap-4 leading-[150%] [&_h2]:font-evolenta [&_h2]:text-[24px] [&_h2]:uppercase [&_h3]:font-semibold [&_a]:underline">
+          <section className="flex flex-col gap-4 leading-[150%] [&_h2]:font-evolenta [&_h2]:text-[24px] lg:[&_h2]:text-[32px] [&_h2]:leading-[120%] [&_h2]:uppercase [&_h2]:mt-6 first:[&_h2]:mt-0 [&_h3]:font-semibold [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-brown [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2">
             <PortableText value={page.body} />
           </section>
         ) : null}
 
-        {/* 8. Internal links */}
-        {(page.relatedServices?.length || page.relatedPosts?.length) && (
-          <section aria-labelledby="se-ogsaa">
-            <h2 id="se-ogsaa" className={sectionTitle}>
-              Se også
+        {/* 8. Internal links: articles + other treatments as photo cards */}
+        {page.relatedPosts?.length ? (
+          <section aria-labelledby="laes-mere">
+            <h2 id="laes-mere" className={sectionTitle}>
+              Læs mere om {serviceName.toLowerCase()}
             </h2>
-            <ul className="flex flex-wrap gap-x-6 gap-y-3 underline underline-offset-4">
-              {page.relatedServices?.map((service) => (
-                <li key={service.slug}>
-                  <Link href={`/${service.slug}`}>{service.title}</Link>
-                </li>
-              ))}
-              {page.relatedPosts?.map((post) => (
-                <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`}>{post.heroTitle}</Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/services">Alle behandlinger</Link>
-              </li>
-              <li>
-                <Link href="/gavekort">Gavekort</Link>
-              </li>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {page.relatedPosts.map((post) => {
+                const img = cardImageUrl(
+                  post.heroDesktopImage || post.heroMobileImage,
+                );
+                const category = getBlogCategory(post.category);
+                return (
+                  <li key={post.slug}>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-black/15 transition-colors hover:border-black"
+                    >
+                      {img && (
+                        <div className="relative aspect-[4/3] overflow-hidden">
+                          <Image
+                            src={img}
+                            alt={post.heroDesktopImage?.alt || post.heroTitle}
+                            fill
+                            sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
+                      )}
+                      <div className="flex flex-1 flex-col gap-2 p-4">
+                        {category && (
+                          <span className="text-[12px] uppercase text-brown">
+                            {category.label}
+                          </span>
+                        )}
+                        <span className="font-semibold leading-[130%]">
+                          {post.heroTitle}
+                        </span>
+                        <span className="mt-auto pt-2 text-[13px] underline underline-offset-4">
+                          Læs artiklen →
+                        </span>
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
+          </section>
+        ) : null}
+
+        {page.relatedServices?.length ? (
+          <section aria-labelledby="andre-behandlinger">
+            <h2 id="andre-behandlinger" className={sectionTitle}>
+              Andre behandlinger i Horsens
+            </h2>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {page.relatedServices.map((service) => {
+                const img = cardImageUrl(service.heroImage, 640, 420);
+                return (
+                  <li key={service.slug}>
+                    <Link
+                      href={`/${service.slug}`}
+                      className="group relative flex aspect-[3/2] items-end overflow-hidden rounded-[16px] bg-black p-4 text-beige"
+                    >
+                      {img && (
+                        <Image
+                          src={img}
+                          alt={service.heroImage?.alt || service.title}
+                          fill
+                          sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw"
+                          className="object-cover opacity-70 transition duration-500 group-hover:scale-105 group-hover:opacity-60"
+                        />
+                      )}
+                      <span className="relative z-[1] font-evolenta text-[20px] uppercase leading-[120%]">
+                        {service.navLabel || service.title} →
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 underline underline-offset-4">
+              <Link href="/services">Alle behandlinger</Link>
+              <Link href="/blog">Blog</Link>
+              <Link href="/gavekort">Gavekort</Link>
+            </p>
+          </section>
+        ) : null}
+
+        {bookingUrl && (
+          <section className="flex flex-col items-start gap-5 rounded-[20px] bg-black p-8 lg:p-10 text-beige md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="font-evolenta text-[22px] lg:text-[28px] uppercase leading-[120%]">
+                Klar til {serviceName.toLowerCase()}?
+              </p>
+              <p className="mt-2 text-[14px] opacity-80">
+                Book online på 1 minut. Kongensgade 19, Horsens centrum. Tæt på
+                Skanderborg, Hedensted, Odder og Vejle.
+              </p>
+            </div>
+            <div className="w-full max-w-[260px]">
+              <Button href={bookingUrl} linkType="external" variant="beige">
+                {bookingLabel}
+              </Button>
+            </div>
           </section>
         )}
 

@@ -88,7 +88,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <FaqSchema faqItems={currentArticle.faq?.items} id="article-faq-schema" />
       <Suspense fallback={<Loader />}>
         <Hero article={currentArticle} />
-        <Breadcrumbs steps={breadcrumbSteps} currentPath={`/blog/${slug}`} />
+        <Breadcrumbs
+          steps={breadcrumbSteps}
+          currentPath={`/blog/${slug}`}
+          className="pb-6 lg:pb-8"
+        />
         <Container className="lg:flex gap-8 lg:pb-30">
           <div className="min-w-0 flex-1">
             <ArticleMeta article={currentArticle} />

@@ -15,6 +15,24 @@ export interface ServicePageLink {
   navLabel?: string;
   slug: string;
   bookingUrl?: string | null;
+  heroImage?: SanityImage | null;
+  intro?: string;
+}
+
+export type ServicePageGalleryImage = SanityImage & {
+  _key: string;
+  alt?: string;
+  caption?: string;
+  dimensions?: { width: number; height: number } | null;
+};
+
+export interface ServicePageRelatedPost {
+  heroTitle: string;
+  heroDescription?: string;
+  category?: string | null;
+  slug: string;
+  heroDesktopImage?: SanityImage | null;
+  heroMobileImage?: SanityImage | null;
 }
 
 export interface ServicePage {
@@ -27,6 +45,7 @@ export interface ServicePage {
   bookingButton?: { label?: string; url?: string };
   heroImage?: SanityImage | null;
   priceTable?: ServicePagePriceRow[];
+  gallery?: ServicePageGalleryImage[] | null;
   whatIsTitle?: string;
   whatIs?: string;
   steps?: string[];
@@ -35,7 +54,7 @@ export interface ServicePage {
   body?: PortableTextBlock[];
   faq?: FaqSection;
   relatedServices?: ServicePageLink[];
-  relatedPosts?: { heroTitle: string; slug: string }[];
+  relatedPosts?: ServicePageRelatedPost[];
   updatedAt?: string;
   seo?: PageSeo | null;
 }

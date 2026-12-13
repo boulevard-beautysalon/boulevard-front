@@ -41,7 +41,11 @@ export default async function BlogPage() {
   return (
     <>
       <Hero />
-      <Breadcrumbs steps={breadcrumbSteps} currentPath="/blog" />
+      <Breadcrumbs
+        steps={breadcrumbSteps}
+        currentPath="/blog"
+        className="pb-6 lg:pb-8"
+      />
       <Suspense fallback={<Loader />}>
         <BlogList blogPosts={blogPosts} />
       </Suspense>

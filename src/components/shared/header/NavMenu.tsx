@@ -120,6 +120,26 @@ export default function NavMenu() {
   );
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesRef = useRef<HTMLLIElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  /** Left offset of the mega menu relative to the <ul>, clamped to stay on screen. */
+  const [panel, setPanel] = useState({ left: 0, width: 860 });
+
+  const openServices = () => {
+    const list = listRef.current;
+    if (list) {
+      const vw = document.documentElement.clientWidth;
+      const gutter = 24;
+      const width = Math.min(860, vw - gutter * 2);
+      const rect = list.getBoundingClientRect();
+      const centered = rect.left + rect.width / 2 - width / 2;
+      const viewportLeft = Math.max(
+        gutter,
+        Math.min(centered, vw - gutter - width),
+      );
+      setPanel({ left: viewportLeft - rect.left, width });
+    }
+    setServicesOpen(true);
+  };
 
   const prevPathname = useRef(pathname);
   useEffect(() => {
@@ -157,7 +177,10 @@ export default function NavMenu() {
         style={BORDER_MASK_STYLE}
       />
 
-      <ul className="relative z-10 flex items-center xl:gap-3 list-none">
+      <ul
+        ref={listRef}
+        className="relative z-10 flex items-center xl:gap-3 list-none"
+      >
         {navMenuList.map((item, i) => {
           const isActive = activeIndex === i;
           const hasDropdown =
@@ -183,7 +206,7 @@ export default function NavMenu() {
               key={item.title}
               ref={servicesRef}
               className="flex static z-30"
-              onMouseEnter={() => setServicesOpen(true)}
+              onMouseEnter={openServices}
               onMouseLeave={() => setServicesOpen(false)}
             >
               <Link
@@ -201,7 +224,9 @@ export default function NavMenu() {
               </Link>
               <button
                 type="button"
-                onClick={() => setServicesOpen((prev) => !prev)}
+                onClick={() =>
+                  servicesOpen ? setServicesOpen(false) : openServices()
+                }
                 aria-expanded={servicesOpen}
                 aria-controls="services-dropdown"
                 aria-label="Vis alle behandlinger"
@@ -209,15 +234,17 @@ export default function NavMenu() {
               >
                 ▾
               </button>
-              {/* Mega menu: anchored to the whole nav pill, pt-4 keeps hover alive across the gap */}
+              {/* Mega menu: positioned on open (openServices) so it never leaves the viewport; pt-4 keeps hover alive across the gap */}
               <div
                 id="services-dropdown"
-                className="absolute left-1/2 top-full z-50 w-[min(860px,calc(100vw-48px))] -translate-x-1/2 pt-4 transition duration-200 ease-out"
+                className="absolute top-full z-50 pt-4 transition duration-200 ease-out"
                 style={{
+                  left: panel.left,
+                  width: panel.width,
                   opacity: servicesOpen ? 1 : 0,
                   transform: servicesOpen
-                    ? "translate(-50%, 0)"
-                    : "translate(-50%, -8px)",
+                    ? "translateY(0)"
+                    : "translateY(-8px)",
                   pointerEvents: servicesOpen ? "auto" : "none",
                   visibility: servicesOpen ? "visible" : "hidden",
                 }}

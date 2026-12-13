@@ -363,6 +363,12 @@ export const SERVICE_PAGE_BY_SLUG_QUERY = `*[_type == "servicePage" && slug.curr
     "alt": alt
   },
   priceTable[]{ _key, name, price, priceFrom, duration },
+  gallery[]{
+    ...,
+    "alt": alt,
+    caption,
+    "dimensions": asset->metadata.dimensions{ width, height }
+  },
   whatIsTitle,
   whatIs,
   steps,
@@ -373,8 +379,8 @@ export const SERVICE_PAGE_BY_SLUG_QUERY = `*[_type == "servicePage" && slug.curr
     description,
     items[]{ _key, question, answer }
   },
-  "relatedServices": relatedServices[]->{ title, navLabel, "slug": slug.current },
-  "relatedPosts": relatedPosts[]->{ heroTitle, "slug": slug.current },
+  "relatedServices": relatedServices[]->{ title, navLabel, "slug": slug.current, heroImage, intro },
+  "relatedPosts": relatedPosts[]->{ heroTitle, heroDescription, category, "slug": slug.current, heroDesktopImage, heroMobileImage },
   updatedAt,
   seo{
     metaTitle,

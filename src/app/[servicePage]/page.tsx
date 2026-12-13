@@ -77,7 +77,11 @@ export default async function ServiceLandingPage({ params }: ServicePageProps) {
       <ServicePageSchema page={page} />
       <FaqSchema faqItems={page.faq?.items} id="service-page-faq-schema" />
       <ServicePageHero page={page} />
-      <Breadcrumbs steps={breadcrumbSteps} currentPath={`/${page.slug}`} />
+      <Breadcrumbs
+        steps={breadcrumbSteps}
+        currentPath={`/${page.slug}`}
+        className="pb-6 lg:pb-8"
+      />
       <ServicePageContent page={page} hoursLine={hoursLine} />
       <Faq faq={page.faq} />
       {page.bookingButton?.url && (
