@@ -29,7 +29,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[882px] sm:min-h-[640px] lg:min-h-[820px] mb-25 sm:mb-[96px] lg:mb-[104px]"
+      className="relative w-full min-h-[882px] sm:min-h-[640px] lg:min-h-[max(640px,min(820px,100svh))] mb-25 sm:mb-[96px] lg:mb-[104px]"
     >
       <div
         className="absolute -z-10 inset-0 w-full h-full rounded-b-[36px]"
