@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Dispatch, SetStateAction, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { navMenuList, SERVICES_NAV_INDEX } from "../NavMenu";
-import { useTreatmentPages } from "../ServiceNavContext";
+import { groupServicePages, useTreatmentPages } from "../ServiceNavContext";
 import { handleHomeHashAnchorClick } from "@/utils/homeHashLink";
 
 interface MobileNavMenuProps {
@@ -83,25 +83,34 @@ export default function MobileNavMenu({
                     }}
                     className="overflow-hidden"
                   >
-                    <ul className="flex flex-col gap-4 pl-4 pb-5">
-                      {treatmentPages.map((page) => {
-                        const href = `/${page.slug}`;
-                        return (
-                          <li key={page.slug}>
-                            <Link
-                              href={href}
-                              onClick={closeBurger}
-                              aria-current={
-                                pathname === href ? "page" : undefined
-                              }
-                              className={`block text-[14px] leading-[120%] hover:opacity-80 transition-opacity ${pathname === href ? "font-medium" : "font-light"}`}
-                            >
-                              {page.navLabel || page.title}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
+                    <div className="flex flex-col gap-5 pl-4 pb-5">
+                      {groupServicePages(treatmentPages).map((group) => (
+                        <div key={group.title}>
+                          <p className="mb-2 text-[11px] uppercase tracking-[0.08em] text-brown">
+                            {group.title}
+                          </p>
+                          <ul className="flex flex-col gap-3">
+                            {group.pages.map((page) => {
+                              const href = `/${page.slug}`;
+                              return (
+                                <li key={page.slug}>
+                                  <Link
+                                    href={href}
+                                    onClick={closeBurger}
+                                    aria-current={
+                                      pathname === href ? "page" : undefined
+                                    }
+                                    className={`block text-[14px] leading-[120%] hover:opacity-80 transition-opacity ${pathname === href ? "font-medium" : "font-light"}`}
+                                  >
+                                    {page.navLabel || page.title}
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>

@@ -11,6 +11,7 @@ import {
   WEB_BOND_URL,
 } from "@/constants/constants";
 import SocialsGroup from "./SocialsGroup";
+import FooterWordmark3D from "./FooterWordmark3D";
 import Button from "../buttons/Button";
 import Image from "next/image";
 import WebBondIcon from "../icons/WebbondIcon";
@@ -24,23 +25,16 @@ export default async function Footer() {
     <footer className="relative overflow-hidden">
       <MarqueeLine className="" />
       <Container className="relative">
-        <div className="lg:hidden absolute top-[21px] right-0 w-[73px] h-[559px]">
-          <Image
-            src="/images/footer/logo-mob.webp"
-            alt="footer background"
-            fill
-            className="-z-10 object-cover"
-          />
-        </div>
+        <FooterWordmark3D
+          src="/images/footer/logo-mob.webp"
+          className="lg:hidden absolute -z-10 top-[21px] right-0 w-[73px] h-[559px] pointer-events-none"
+        />
 
-        <div className="hidden lg:block absolute bottom-[0px] left-[-3px] xl:left-[-11px] lg:w-[1024px] lg:h-[137px] xl:w-[1291px] xl:h-[173px]">
-          <Image
-            src="/images/footer/logo-desk.webp"
-            alt="footer background"
-            fill
-            className="-z-10 object-cover"
-          />
-        </div>
+        <FooterWordmark3D
+          src="/images/footer/logo-desk.webp"
+          tiltWithMouse
+          className="hidden lg:block absolute -z-10 bottom-[0px] left-[-3px] xl:left-[-11px] lg:w-[1024px] lg:h-[137px] xl:w-[1291px] xl:h-[173px] pointer-events-none"
+        />
 
         <div className="lg:hidden absolute -z-10 top-[-71px] right-[68px] w-[186px] h-[259px] pointer-events-none">
           <Image

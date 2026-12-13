@@ -152,6 +152,7 @@ export const ALL_BLOG_POSTS_QUERY = `*[_type == "blogPost"] | order(_createdAt d
   "updatedAt": _updatedAt,
   heroTitle,
   heroDescription,
+  category,
   "heroDesktopImage": heroDesktopImage{
     ...,
     "alt": alt
@@ -247,6 +248,7 @@ export const BLOG_POST_BY_SLUG_QUERY = `*[
   "updatedAt": _updatedAt,
   heroTitle,
   heroDescription,
+  category,
   "heroDesktopImage": heroDesktopImage{
     ...,
     "alt": alt

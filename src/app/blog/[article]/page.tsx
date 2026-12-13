@@ -16,6 +16,9 @@ import { SchemaJson } from "@/components/shared/SchemaJson";
 import { getDynamicPageSchemaJson } from "@/utils/getDynamicPageSchemaJson";
 import { ArticleSchema } from "@/components/articlePage/ArticleSchema";
 import { FaqSchema } from "@/components/shared/faq/FaqSchema";
+import ArticleMeta from "@/components/articlePage/meta/ArticleMeta";
+import RelatedServiceBox from "@/components/articlePage/meta/RelatedServiceBox";
+import TableOfContents from "@/components/articlePage/toc/TableOfContents";
 
 interface ArticlePageProps {
   params: Promise<{ article: string }>;
@@ -53,6 +56,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   const { heroTitle, slug } = currentArticle;
 
+  // Same rubric first, never the current article.
+  const relatedPosts = (blogPosts || [])
+    .filter((post) => post.slug !== slug)
+    .sort(
+      (a, b) =>
+        Number(b.category === currentArticle.category) -
+        Number(a.category === currentArticle.category),
+    );
+
   const schemaJson = await getDynamicPageSchemaJson(BLOG_POST_BY_SLUG_QUERY, {
     slug: article,
   });
@@ -78,21 +90,24 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <Hero article={currentArticle} />
         <Breadcrumbs steps={breadcrumbSteps} currentPath={`/blog/${slug}`} />
         <Container className="lg:flex gap-8 lg:pb-30">
-          <div>
+          <div className="min-w-0 flex-1">
+            <ArticleMeta article={currentArticle} />
+            <TableOfContents article={currentArticle} />
             {currentArticle.content && (
               <ContentSection article={currentArticle} />
             )}
+            <RelatedServiceBox article={currentArticle} />
           </div>
           <div className="hidden lg:block w-80 shrink-0">
             <RecommendedPostsDesktop
-              posts={blogPosts}
+              posts={relatedPosts}
               uniqueKey={`blog-${currentArticle.slug}-recommended-posts-mobile`}
             />
           </div>
         </Container>
         <div className="lg:hidden">
           <RecommendedPostsMobile
-            posts={blogPosts}
+            posts={relatedPosts}
             uniqueKey={`blog-${currentArticle.slug}-recommended-posts-mobile`}
           />
         </div>

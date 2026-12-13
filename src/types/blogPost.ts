@@ -75,6 +75,8 @@ export type BlogPost = {
   updatedAt?: string;
   heroTitle: string;
   heroDescription: string;
+  /** Rubric, see BLOG_CATEGORIES. */
+  category?: string | null;
   heroDesktopImage: SanityImage;
   heroMobileImage: SanityImage;
   slug: string;

@@ -27,7 +27,7 @@ export default function ServicePageHero({ page }: ServicePageHeroProps) {
       exit="exit"
       viewport={{ once: true, amount: 0.01 }}
       variants={headerVariants}
-      className="relative rounded-b-[18px] overflow-hidden bg-black"
+      className="relative isolate rounded-b-[18px] overflow-hidden bg-black"
     >
       {image && (
         <Image
@@ -39,19 +39,19 @@ export default function ServicePageHero({ page }: ServicePageHeroProps) {
           fill
           alt={image.alt || page.title}
           sizes="100vw"
-          className="object-cover -z-20"
+          className="object-cover z-0"
           priority
           fetchPriority="high"
         />
       )}
       <div
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0 z-[1]"
         style={{
           background: `linear-gradient(0deg, rgba(0, 0, 0, 0) -36.89%, rgba(0, 0, 0, 0.464) 91.14%, rgba(0, 0, 0, 0) 144.39%),
                        linear-gradient(240.18deg, rgba(0, 0, 0, 0) 19.24%, rgba(0, 0, 0, 0.8) 82.96%)`,
         }}
       />
-      <Container className="relative pt-[147px] lg:pt-[179px] pb-10 lg:pb-[108px]">
+      <Container className="relative z-[2] pt-[147px] lg:pt-[179px] pb-10 lg:pb-[108px]">
         <PageTitle className="max-w-[978px] mb-6 lg:mb-9 text-beige">
           {page.title}
         </PageTitle>

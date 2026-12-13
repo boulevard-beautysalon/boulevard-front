@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getBlogPostCardImageUrl } from "@/utils/getBlogPostImageUrl";
 import Link from "next/link";
 import EstimatedReadingTime from "@/components/shared/estReadingTime/EstimatedReadingTime";
+import { getBlogCategory } from "@/constants/blogCategories";
 
 interface BlogCardProps {
   post: BlogPost;
@@ -10,6 +11,7 @@ interface BlogCardProps {
 
 export default function BlogCard({ post }: BlogCardProps) {
   const { heroTitle, heroDescription, slug } = post;
+  const category = getBlogCategory(post.category);
 
   return (
     <Link
@@ -32,7 +34,11 @@ export default function BlogCard({ post }: BlogCardProps) {
         <Image
           src={getBlogPostCardImageUrl(post)}
           fill
-          alt={post.heroMobileImage?.alt || post.heroDesktopImage?.alt || "Blog indlæg billede"}
+          alt={
+            post.heroMobileImage?.alt ||
+            post.heroDesktopImage?.alt ||
+            "Blog indlæg billede"
+          }
           sizes="(max-width: 440px) 100vw, 328px"
           className="object-cover xl:group-hover:scale-105 transition duration-1200 ease-in-out"
         />
@@ -43,6 +49,11 @@ export default function BlogCard({ post }: BlogCardProps) {
       </div>
       <div className="flex flex-col justify-between flex-1 py-6 px-4">
         <div>
+          {category && (
+            <p className="mb-3 text-[11px] font-medium leading-[120%] uppercase tracking-[0.08em] text-brown">
+              {category.label}
+            </p>
+          )}
           <p className="mb-6 font-evolenta text-[18px] text-light leading-[120%] uppercase">
             {heroTitle}
           </p>

@@ -15,7 +15,7 @@ export default function RecommendedPostsDesktop({
 }: RecommendedPostsDesktopProps) {
   if (!posts || !posts?.length) return null;
 
-  const recommendedPosts = posts.slice(0, 10);
+  const recommendedPosts = posts.slice(0, 4);
 
   return (
     <section>

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { handleHomeHashAnchorClick } from "@/utils/homeHashLink";
 import {
   findServicePage,
+  groupServicePages,
   useServicePages,
   useTreatmentPages,
 } from "./ServiceNavContext";
@@ -181,7 +182,7 @@ export default function NavMenu() {
             <li
               key={item.title}
               ref={servicesRef}
-              className="flex relative z-30"
+              className="flex static z-30"
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
             >
@@ -208,51 +209,66 @@ export default function NavMenu() {
               >
                 ▾
               </button>
-              {/* Невидимий місток, щоб hover не зникав між пунктом і меню */}
-              <div className="absolute left-0 top-full h-4 w-full" />
+              {/* Mega menu: anchored to the whole nav pill, pt-4 keeps hover alive across the gap */}
               <div
                 id="services-dropdown"
-                className="absolute left-0 top-full mt-4 w-[280px] rounded-[18px] bg-[linear-gradient(90.95deg,rgba(231,231,231,0.92)_52.25%,rgba(255,255,255,0.92)_99.18%)] shadow-[0_12px_32px_rgba(0,0,0,0.25)] backdrop-blur-[10px] transition duration-200 ease-out z-50"
+                className="absolute left-1/2 top-full z-50 w-[min(860px,calc(100vw-48px))] -translate-x-1/2 pt-4 transition duration-200 ease-out"
                 style={{
                   opacity: servicesOpen ? 1 : 0,
                   transform: servicesOpen
-                    ? "translateY(0) scale(1)"
-                    : "translateY(-8px) scale(0.98)",
+                    ? "translate(-50%, 0)"
+                    : "translate(-50%, -8px)",
                   pointerEvents: servicesOpen ? "auto" : "none",
                   visibility: servicesOpen ? "visible" : "hidden",
                 }}
               >
-                <div
-                  className="absolute inset-0 rounded-[18px] pointer-events-none"
-                  style={BORDER_MASK_STYLE}
-                />
-                <ul className="relative py-2 max-h-[70vh] overflow-y-auto">
-                  <li>
+                <div className="relative rounded-[24px] bg-beige text-black shadow-[0_24px_60px_rgba(0,0,0,0.35)] p-8">
+                  <div className="grid grid-cols-4 gap-8">
+                    {groupServicePages(treatmentPages).map((group) => (
+                      <div key={group.title}>
+                        <p className="mb-4 pb-3 border-b border-black/15 font-evolenta text-[15px] uppercase leading-[120%] text-brown">
+                          {group.title}
+                        </p>
+                        <ul className="flex flex-col gap-1">
+                          {group.pages.map((page) => {
+                            const href = `/${page.slug}`;
+                            const current = pathname === href;
+                            return (
+                              <li key={page.slug}>
+                                <Link
+                                  href={href}
+                                  onClick={() => setServicesOpen(false)}
+                                  aria-current={current ? "page" : undefined}
+                                  className={`group/item flex items-center justify-between gap-2 rounded-[10px] -mx-3 px-3 py-2 font-montserrat text-[14px] leading-[130%] transition-colors hover:bg-black hover:text-beige ${current ? "bg-black/5 font-semibold" : "font-normal"}`}
+                                >
+                                  {page.navLabel || page.title}
+                                  <span
+                                    aria-hidden
+                                    className="opacity-0 -translate-x-1 transition duration-200 group-hover/item:opacity-100 group-hover/item:translate-x-0"
+                                  >
+                                    →
+                                  </span>
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-7 pt-5 border-t border-black/15 flex items-center justify-between gap-4">
+                    <p className="text-[13px] text-black/60">
+                      Boulevard Beauty Salon · Kongensgade 19, Horsens
+                    </p>
                     <Link
                       href="/services"
                       onClick={() => setServicesOpen(false)}
-                      className="block px-5 py-2.5 font-montserrat text-[14px] font-medium text-black transition-colors hover:bg-black/5"
+                      className="rounded-full bg-black text-beige px-5 py-2.5 text-[13px] uppercase hover:bg-brown transition-colors"
                     >
-                      Alle behandlinger
+                      Alle behandlinger →
                     </Link>
-                  </li>
-                  {treatmentPages.map((page) => {
-                    const href = `/${page.slug}`;
-                    const current = pathname === href;
-                    return (
-                      <li key={page.slug}>
-                        <Link
-                          href={href}
-                          onClick={() => setServicesOpen(false)}
-                          aria-current={current ? "page" : undefined}
-                          className={`block px-5 py-2.5 font-montserrat text-[14px] text-black transition-colors hover:bg-black/5 ${current ? "font-semibold" : "font-normal"}`}
-                        >
-                          {page.navLabel || page.title}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
+                  </div>
+                </div>
               </div>
             </li>
           );
