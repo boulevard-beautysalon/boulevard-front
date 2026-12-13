@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 import AppLightbox from "@/components/shared/lightbox/AppLightbox";
+import ShevronIcon from "@/components/shared/icons/ShevronIcon";
 
 export type ServiceGalleryImage = {
   key: string;
@@ -28,6 +29,15 @@ export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  const updateEdges = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    setAtStart(track.scrollLeft <= 4);
+    setAtEnd(track.scrollLeft + track.clientWidth >= track.scrollWidth - 4);
+  };
 
   if (!images.length) return null;
 
@@ -37,8 +47,11 @@ export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
     track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: "smooth" });
   };
 
+  /* Same look as the site's slider buttons (SwiperWrapper): black circle, white chevron, white when disabled. */
   const arrow =
-    "hidden md:flex size-12 items-center justify-center rounded-full border border-black/30 text-[18px] transition-colors hover:bg-black hover:text-beige focus:outline-none focus-visible:ring-2 focus-visible:ring-brown";
+    "group relative size-[54px] rounded-full flex items-center justify-center border border-black bg-white disabled:bg-white enabled:bg-black disabled:cursor-default enabled:cursor-pointer transition duration-300 xl:enabled:hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brown";
+  const chevron =
+    "group-enabled:text-white group-disabled:text-black pointer-events-none";
 
   return (
     <section aria-labelledby="galleri">
@@ -50,29 +63,35 @@ export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
           {title}
         </h2>
         {images.length > 1 && (
-          <div className="flex gap-2">
+          <div className="flex gap-3 shrink-0">
             <button
               type="button"
               aria-label="Forrige billeder"
               className={arrow}
+              disabled={atStart}
               onClick={() => scrollBy(-1)}
             >
-              ←
+              <ShevronIcon
+                decorative
+                className={`${chevron} -rotate-90 mr-1`}
+              />
             </button>
             <button
               type="button"
               aria-label="Næste billeder"
               className={arrow}
+              disabled={atEnd}
               onClick={() => scrollBy(1)}
             >
-              →
+              <ShevronIcon decorative className={`${chevron} rotate-90 ml-1`} />
             </button>
           </div>
         )}
       </div>
       <ul
         ref={trackRef}
-        className="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 lg:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 [scrollbar-width:thin]"
+        onScroll={updateEdges}
+        className="-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 lg:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((image, i) => (
           <li
