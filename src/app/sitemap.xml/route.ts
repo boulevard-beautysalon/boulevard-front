@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { fetchSanityData } from "@/utils/fetchSanityData";
 import { SITE_URL } from "@/lib/siteUrl";
+import { SERVICE_PAGE_SLUGS_QUERY } from "@/lib/queries";
 
 type BlogPostSitemapEntry = {
   slug: string;
@@ -23,7 +24,7 @@ const BLOG_POSTS_SITEMAP_QUERY = `*[_type == "blogPost" && defined(slug.current)
 // documents that feed them, so lastmod only changes when content changes.
 const STATIC_PAGES_LASTMOD_QUERY = `{
   "home": *[_type in ["homePageSeo", "homeFaq", "service", "teamMember", "results", "workingHours"]] | order(_updatedAt desc)[0]._updatedAt,
-  "services": *[_type in ["servicesPageSeo", "servicesFaq", "service"]] | order(_updatedAt desc)[0]._updatedAt,
+  "services": *[_type in ["servicesPageSeo", "servicesFaq", "service", "servicePage"]] | order(_updatedAt desc)[0]._updatedAt,
   "gavekort": *[_type == "giftCard"] | order(_updatedAt desc)[0]._updatedAt,
   "blog": *[_type == "blogPost"] | order(_updatedAt desc)[0]._updatedAt
 }`;
@@ -93,7 +94,25 @@ export async function GET() {
       priority: 0.7,
     }));
 
-    const xml = generateSitemapXml(baseUrl, [...staticPages, ...blogPages]);
+    const servicePagesData = await fetchSanityData<BlogPostSitemapEntry[]>(
+      SERVICE_PAGE_SLUGS_QUERY,
+    ).catch((error) => {
+      console.warn("Failed to fetch service pages for sitemap:", error);
+      return [];
+    });
+
+    const servicePages: SitemapUrl[] = (servicePagesData || []).map((page) => ({
+      loc: `/${page.slug}`,
+      lastmod: page._updatedAt || now,
+      changefreq: "monthly",
+      priority: 0.9,
+    }));
+
+    const xml = generateSitemapXml(baseUrl, [
+      ...staticPages,
+      ...servicePages,
+      ...blogPages,
+    ]);
 
     return new NextResponse(xml, {
       status: 200,

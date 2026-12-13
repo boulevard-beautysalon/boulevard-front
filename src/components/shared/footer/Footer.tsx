@@ -15,10 +15,17 @@ import Button from "../buttons/Button";
 import Image from "next/image";
 import WebBondIcon from "../icons/WebbondIcon";
 import CodeSiteIcon from "../icons/CodeSiteIcon";
+import Link from "next/link";
+import { SERVICE_PAGES_NAV_QUERY } from "@/lib/queries";
+import type { ServicePageLink } from "@/types/servicePage";
+import { fetchSanityData } from "@/utils/fetchSanityData";
 
 export default async function Footer() {
   const workingHours = await getWorkingHours();
   const hoursLine = formatWorkingHoursDisplay(workingHours);
+  const servicePages = await fetchSanityData<ServicePageLink[]>(
+    SERVICE_PAGES_NAV_QUERY,
+  ).catch(() => []);
 
   return (
     <footer className="relative overflow-hidden">
@@ -126,6 +133,26 @@ export default async function Footer() {
               </div>
             </div>
           </div>
+
+          {servicePages?.length ? (
+            <nav aria-label="Behandlinger i Horsens" className="lg:max-w-[220px]">
+              <h2 className="text-[14px] leading-[120%] font-light font-evolenta mb-3.5">
+                Behandlinger
+              </h2>
+              <ul className="flex flex-col gap-2">
+                {servicePages.map((page) => (
+                  <li key={page.slug}>
+                    <Link
+                      href={`/${page.slug}`}
+                      className="text-[12px] font-semibold leading-[120%] uppercase"
+                    >
+                      {page.navLabel || page.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
 
           <div className="flex flex-col lg:flex-row lg:items-center gap-[54px] xl:gap-[271px]">
             <SocialsGroup />

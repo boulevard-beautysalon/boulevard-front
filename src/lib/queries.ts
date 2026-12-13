@@ -333,3 +333,53 @@ export const BLOG_POST_BY_SLUG_QUERY = `*[
     "schemaJsonUrl": schemaJson.asset->url
   }
 }`;
+
+/* ---------- SEO service landing pages (/[servicePage]) ---------- */
+
+export const SERVICE_PAGE_SLUGS_QUERY = `*[_type == "servicePage" && defined(slug.current)]{
+  "slug": slug.current,
+  _updatedAt
+}`;
+
+export const SERVICE_PAGES_NAV_QUERY = `*[_type == "servicePage" && defined(slug.current)] | order(coalesce(order, 9999) asc, title asc){
+  title,
+  navLabel,
+  "slug": slug.current
+}`;
+
+export const SERVICE_PAGE_BY_SLUG_QUERY = `*[_type == "servicePage" && slug.current == $slug][0]{
+  _id,
+  _updatedAt,
+  title,
+  "slug": slug.current,
+  navLabel,
+  intro,
+  bookingButton,
+  heroImage{
+    ...,
+    "alt": alt
+  },
+  priceTable[]{ _key, name, price, priceFrom, duration },
+  whatIsTitle,
+  whatIs,
+  steps,
+  aftercare,
+  whyUs,
+  body,
+  "faq": faq{
+    description,
+    items[]{ _key, question, answer }
+  },
+  "relatedServices": relatedServices[]->{ title, navLabel, "slug": slug.current },
+  "relatedPosts": relatedPosts[]->{ heroTitle, "slug": slug.current },
+  updatedAt,
+  seo{
+    metaTitle,
+    metaDescription,
+    keywords,
+    opengraphImage{
+      ...,
+      "alt": alt
+    }
+  }
+}`;
