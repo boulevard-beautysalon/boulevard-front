@@ -3,9 +3,9 @@ import Container from "@/components/shared/container/Container";
 import Image from "next/image";
 import FormButton from "@/components/shared/buttons/FormButton";
 import MarqueeLine from "@/components/shared/marquee/MarqueeLine";
-import StarIcon from "@/components/shared/icons/StarIcon";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
+import SilverBadge from "@/components/shared/decor/SilverBadge";
 import { ADDRESS_URL } from "@/constants/constants";
 
 export default async function About() {
@@ -26,12 +26,7 @@ export default async function About() {
           })}
           className="absolute -z-30 bottom-[-65px] lg:bottom-[-50px] right-0 lg:right-auto lg:left-[-66px] -z-10"
         >
-          <Image
-            src="/images/homePage/about/decor.webp"
-            alt="Decor"
-            width={270}
-            height={116}
-          />
+          <SilverBadge />
         </motion.div>
         <motion.div
           initial="hidden"
@@ -77,20 +72,6 @@ export default async function About() {
         </motion.div>
 
         <div className="relative flex flex-col xs:flex-row xs:flex-wrap gap-5 xs:gap-6 lg:w-[calc(65%-12px)] xl:w-[calc(50%-12px)]">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            exit="exit"
-            viewport={{ once: true, amount: 0.1 }}
-            variants={fadeInAnimation({
-              delay: 1.2,
-              scale: 0.6,
-              duration: 1,
-            })}
-            className="hidden sm:block  absolute xs:top-[calc(50%-40px)] xs:left-[calc(50%-40px)] xl:top-[calc(50%-32px)]"
-          >
-            <StarIcon className=" size-[81px] rotate-45" />
-          </motion.div>
 
           <motion.div
             initial="hidden"

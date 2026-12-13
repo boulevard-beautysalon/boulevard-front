@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import ThinStarIcon from "@/components/shared/icons/ThinStarIcon";
+import PlusIcon from "@/components/shared/icons/PlusIcon";
 
 interface FaqItemProps {
   faqItem: { question: string; answer: string };
@@ -34,7 +34,7 @@ export default function FaqItem({ faqItem }: FaqItemProps) {
         <h3 className={`text-[16px] lg:text-[20px] font-light leading-[120%]`}>
           {question}
         </h3>
-        <ThinStarIcon
+        <PlusIcon
           className={`size-5 lg:size-8 shrink-0 text-purple transition duration-300 ease-in-out will-change-transform ${
             isShownMore ? "rotate-45" : "rotate-0"
           }`}

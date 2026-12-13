@@ -24,7 +24,7 @@ export default function DecorativeEllipsis({
         exit="exit"
         viewport={{ once: true, amount: 0.1 }}
         variants={fadeInAnimation({ scale: 0.85, delay: delay })}
-        className="size-3 lg:size-4 rounded-full bg-brown"
+        className="size-3 lg:size-4 rounded-full metal-silver"
       />
       <motion.span
         key={`${uniqueKey}-2`}
@@ -36,7 +36,7 @@ export default function DecorativeEllipsis({
           scale: 0.85,
           delay: delay + staggerDelay,
         })}
-        className="size-3 lg:size-4 rounded-full bg-[linear-gradient(167.47deg,_var(--color-brown)_9.09%,_var(--color-black)_105.68%)]"
+        className="size-3 lg:size-4 rounded-full bg-silver"
       />
       <motion.span
         key={`${uniqueKey}-3`}

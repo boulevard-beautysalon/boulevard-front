@@ -145,7 +145,7 @@ export default function MobileNavMenu({
         <li className="pt-4">
           <LanguageSwitcher
             onNavigate={closeBurger}
-            className="w-fit border-black/30 [&_a:not([aria-current])]:text-black [&_a[aria-current]]:bg-black [&_a[aria-current]]:text-beige"
+            className="w-fit [&_a:not([aria-current])]:text-black/50 [&_a[aria-current]]:text-black"
           />
         </li>
       </ul>

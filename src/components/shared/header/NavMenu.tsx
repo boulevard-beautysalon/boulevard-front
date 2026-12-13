@@ -95,14 +95,6 @@ export function getActiveIndex(
   return -1;
 }
 
-const BORDER_MASK_STYLE = {
-  background: "linear-gradient(270.67deg, #F2F2F2 -9.58%, #C7C7C7 103.45%)",
-  padding: "1px",
-  WebkitMask:
-    "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-  WebkitMaskComposite: "xor",
-  maskComposite: "exclude",
-} as const;
 
 export default function NavMenu() {
   const pathname = usePathname();
@@ -170,18 +162,15 @@ export default function NavMenu() {
     };
   }, [servicesOpen]);
 
+  /* Plain text links in the continuous header bar; the active one gets a taupe underline. */
   const linkClass = (active: boolean) =>
-    `relative z-10 px-4.5 py-3 rounded-full font-montserrat text-[14px] font-normal leading-[120%] outline-none border border-transparent transition-[color,border,background-color] duration-300 ease-out focus:outline-none focus-visible:border-beige xl:hover:border-beige ${active ? "bg-beige text-black" : "bg-transparent text-beige xl:hover:brightness-125"}`;
+    `relative z-10 px-2 xl:px-3 py-3 font-montserrat text-[13px] xl:text-[14px] font-normal uppercase tracking-[0.06em] leading-[120%] outline-none transition-colors duration-300 ease-out focus-visible:text-black after:absolute after:left-2 after:right-2 xl:after:left-3 xl:after:right-3 after:bottom-1 after:h-px after:bg-brown after:origin-left after:transition-transform after:duration-300 ${active ? "text-black after:scale-x-100" : "text-black/65 xl:hover:text-black after:scale-x-0 xl:hover:after:scale-x-100"}`;
 
   return (
     <nav
       aria-label={t.nav.mainMenu}
-      className="hidden lg:flex relative my-2 p-2 rounded-full bg-[linear-gradient(270.67deg,_#F2F2F2_-9.58%,_#C7C7C7_103.45%)_1] backdrop-blur-[10px]"
+      className="hidden lg:flex relative"
     >
-      <div
-        className="absolute inset-0 rounded-full pointer-events-none"
-        style={BORDER_MASK_STYLE}
-      />
 
       <ul
         ref={listRef}

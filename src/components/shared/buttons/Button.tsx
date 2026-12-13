@@ -46,24 +46,19 @@ export default function Button({
 
   /* :enabled у CSS не застосовується до <a>, тому для Link — hover/focus без префікса enabled: */
   const stateClasses = asLink
-    ? "cursor-pointer active:scale-[98%] focus-visible:before:w-full xl:hover:before:w-full"
-    : "enabled:cursor-pointer disabled:opacity-60 enabled:active:scale-[98%] enabled:focus-visible:before:w-full xl:enabled:hover:before:w-full";
+    ? "cursor-pointer active:scale-[98%] focus-visible:ring-2 focus-visible:ring-silver"
+    : "enabled:cursor-pointer disabled:opacity-60 enabled:active:scale-[98%] focus-visible:ring-2 focus-visible:ring-silver";
 
+  /* Frosted glass buttons with a sweeping light streak (zuhvala-style). */
   const variantClasses =
     variant === "black"
-      ? asLink
-        ? "border-black bg-black text-beige before:bg-beige focus-visible:text-black xl:hover:text-black"
-        : "border-black bg-black text-beige before:bg-beige enabled:focus-visible:text-black xl:enabled:hover:text-black"
+      ? "border-white/40 bg-brown/90 text-white xl:hover:bg-brown"
       : variant === "beige"
-        ? asLink
-          ? "border-beige bg-beige text-black before:bg-black focus-visible:text-beige xl:hover:text-beige"
-          : "border-beige bg-beige text-black before:bg-black enabled:focus-visible:text-beige xl:enabled:hover:text-beige"
-        : asLink
-          ? "border-brown bg-brown text-white before:bg-beige focus-visible:text-black xl:hover:text-black"
-          : "border-brown bg-brown text-white before:bg-beige enabled:focus-visible:text-black xl:enabled:hover:text-black";
+        ? "border-white/70 bg-white/60 text-black xl:hover:bg-white/80"
+        : "border-white/70 metal-silver text-black xl:hover:brightness-105";
 
   const mergedClassName = twMerge(
-    "group relative flex w-full h-12 lg:h-[57px] p-[5px] items-center justify-center overflow-hidden outline-none rounded-full border text-[12px] lg:text-[14px] font-normal leading-[120%] uppercase will-change-transform transition-[color,transform] duration-300 ease-in-out before:content-[''] before:absolute before:z-0 before:top-0 before:left-0 before:h-full before:w-0 before:rounded-full before:transition-[width] before:duration-700 before:ease-in-out",
+    "glass-shimmer group relative flex w-full h-12 lg:h-[57px] p-[5px] items-center justify-center overflow-hidden outline-none rounded-full border text-[12px] lg:text-[14px] font-normal leading-[120%] uppercase tracking-[0.04em] will-change-transform transition-[color,background-color,filter,transform] duration-300 ease-in-out",
     stateClasses,
     variantClasses,
     className,

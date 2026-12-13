@@ -2,7 +2,6 @@ import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
 import Image from "next/image";
 import Button from "@/components/shared/buttons/Button";
-import StarIcon from "@/components/shared/icons/StarIcon";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import { localizePath } from "@/i18n/config";
@@ -54,9 +53,7 @@ export default async function Prices({ from, to }: WorkingHours) {
             </motion.div>
 
             <div className="relative">
-              <StarIcon className="hidden lg:block absolute -z-10 top-[-25px] right-[-22px] lg:size-[67px] text-beige" />
               <div className="relative pt-9 pb-6 px-6 rounded-[28px] bg-white/10 shadow-[inset_0px_4px_12.6px_0px_rgba(255,255,255,0.25)] backdrop-blur-[10px]">
-                <StarIcon className="hidden lg:block absolute z-10 bottom-[-30px] left-[-30px] lg:size-[67px] text-beige" />
                 <div
                   className="absolute inset-0 rounded-[28px] pointer-events-none"
                   style={{

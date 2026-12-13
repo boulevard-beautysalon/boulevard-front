@@ -1,7 +1,6 @@
 import { getT } from "@/i18n/server";
 import Button from "@/components/shared/buttons/Button";
 import Container from "@/components/shared/container/Container";
-import StarIcon from "@/components/shared/icons/StarIcon";
 import Image from "next/image";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
@@ -25,7 +24,6 @@ export default async function Course() {
           className="flex flex-col gap-8 sm:gap-5 sm:flex-row-reverse mb-9 lg:mb-[54px]"
         >
           <div className="sm:w-[267px] relative">
-            <StarIcon className="absolute -top-[15px] -right-[15px] -z-10 size-[53px] text-brown" />
             <div className="relative rounded-t-[20px] rounded-b-[40px] bg-white/10 shadow-[inset_0px_4px_12.6px_rgba(255,255,255,0.12)] backdrop-blur-[2px]">
               <div
                 className="absolute inset-0 rounded-t-[20px] rounded-b-[40px] pointer-events-none"
@@ -82,7 +80,7 @@ export default async function Course() {
           className="flex flex-col gap-8 sm:gap-5 sm:flex-row"
         >
           <div className="relative sm:w-[267px]">
-            <div className="absolute top-6 right-6 z-10 size-4.5 bg-black rounded-full shrink-0" />
+            <div className="absolute top-6 right-6 z-10 size-4.5 metal-silver rounded-full shrink-0" />
             <div className="relative rounded-t-[20px] rounded-b-[40px] bg-white/10 shadow-[inset_0px_4px_12.6px_rgba(255,255,255,0.12)] backdrop-blur-[2px]">
               <div
                 className="absolute inset-0 rounded-t-[20px] rounded-b-[40px] pointer-events-none"

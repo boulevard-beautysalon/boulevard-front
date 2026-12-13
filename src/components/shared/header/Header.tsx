@@ -2,9 +2,7 @@
 
 import { useState } from "react";
 import { useScroll, useMotionValueEvent } from "motion/react";
-import Container from "../container/Container";
 import NavMenu from "./NavMenu";
-import StarIcon from "../icons/StarIcon";
 import Button from "../buttons/Button";
 import BurgerMenu from "./burgerMenu/BurgerMenu";
 import Link from "next/link";
@@ -38,54 +36,35 @@ export default function Header({ servicePages = [] }: HeaderProps) {
 
   return (
     <ServiceNavProvider value={servicePages}>
-      <header className="fixed z-50 left-0 right-0 top-0 z-50 py-6 lg:py-8">
-        <Container className="relative z-10 flex items-center justify-between rounded-full">
-          <div
-            className={`pointer-events-none absolute inset-0 -z-10 transition-opacity duration-300 ease-in-out ${
-              scrollPosition > 20 ? "opacity-100" : "opacity-0"
-            }`}
-            aria-hidden
+      <header className="fixed z-50 left-0 right-0 top-0">
+        {/* One continuous frosted-glass bar across the full width */}
+        <div
+          className={`absolute inset-0 -z-10 border-b border-black/10 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-300 ease-in-out ${
+            scrollPosition > 20 ? "bg-white/85 shadow-[0_6px_30px_rgba(60,50,40,0.08)]" : "bg-white/70"
+          }`}
+          aria-hidden
+        />
+        <div className="relative z-10 mx-auto flex h-[72px] lg:h-[84px] max-w-[1680px] items-center justify-between gap-4 px-5 lg:px-10">
+          <Link
+            href={href("/#hero")}
+            className="relative z-50 shrink-0 px-3 py-1.5 outline-none font-evolenta text-[20px] lg:text-[28px] leading-none font-normal uppercase tracking-[0.06em]"
           >
-            <div
-              className="absolute w-[calc(100%-8px)] h-[calc(100%+8px)] -top-1 left-1 px-4 -z-10 rounded-full bg-black/60 shadow-[inset_0px_4px_12.6px_0px_rgba(255,255,255,0.25)] backdrop-blur-[10px]"
-              aria-hidden
-            />
-            <div
-              className="absolute w-[calc(100%-8px)] h-[calc(100%+8px)] -top-1 left-1 -z-10 rounded-full pointer-events-none"
-              style={{
-                background:
-                  "linear-gradient(270.67deg, #F2F2F2 -9.58%, #C7C7C7 103.45%)",
-                padding: "1px",
-                opacity: 0.5,
-                WebkitMask:
-                  "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                WebkitMaskComposite: "xor",
-                maskComposite: "exclude",
-              }}
-              aria-hidden
-            />
-          </div>
-          <div className={`relative z-50 py-2`}>
-            <Link
-              href={href("/#hero")}
-              className={`relative z-50 ${isOpenBurgerMenu ? "text-black" : "text-beige"} outline-none transition duration-300 ease-in-out font-evolenta text-[18px] lg:text-[24px] leading-[120%] font-normal uppercase`}
-            >
-              Boulevard
-            </Link>
-          </div>
+            {/* corner brackets like the BOULEVARD sign on the salon mirror */}
+            <span aria-hidden className="absolute left-0 top-0 size-2.5 border-l border-t border-taupe" />
+            <span aria-hidden className="absolute right-0 bottom-0 size-2.5 border-r border-b border-taupe" />
+            <span className="text-pewter">Boulevard</span>
+          </Link>
 
           <div className="flex items-center gap-1.5">
-            <div className="reltive z-50 flex items-center gap-4 lg:gap-8 xl:gap-[78px]">
+            <div className="relative z-50 flex items-center gap-3 lg:gap-6 xl:gap-10">
               <NavMenu />
               <LanguageSwitcher className="hidden lg:flex" />
-              <HeaderSearch className="!bg-beige !text-black size-10 lg:size-11" />
-              <StarIcon
-                className={`${isOpenBurgerMenu ? "text-black" : "text-beige"} hidden sm:block transition duration-300 ease-in-out size-[21px] lg:size-[37px] `}
-              />
+              <HeaderSearch className="size-10 lg:size-11" />
               <Button
                 href={bookingHref}
                 linkType={isExternalBooking ? "external" : "internal"}
-                className="w-[119px] h-12 lg:w-[200px] lg:h-[57px] shrink-0"
+                variant="brown"
+                className="w-[119px] h-10 lg:w-[180px] lg:h-11 shrink-0 rounded-none"
                 onClick={() => setIsOpenBurgerMenu(false)}
               >
                 {t.nav.book}
@@ -97,7 +76,7 @@ export default function Header({ servicePages = [] }: HeaderProps) {
               onContactClick={() => setIsContactModalOpen(true)}
             />
           </div>
-        </Container>
+        </div>
         <ContactFormModal
           isModalShown={isContactModalOpen}
           setIsModalShown={setIsContactModalOpen}

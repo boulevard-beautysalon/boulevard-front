@@ -20,7 +20,7 @@ export default function BurgerMenuButton({
       <div className="w-full h-full relative">
         {/* Верхня лінія */}
         <motion.span
-          className={`absolute w-full h-[1.8px] rounded-md ${isHeaderMenuOpened ? "bg-black" : "bg-beige"}`}
+          className={`absolute w-full h-[1.8px] rounded-md bg-black`}
           initial={{
             top: "0px",
             left: "0",
@@ -44,7 +44,7 @@ export default function BurgerMenuButton({
 
         {/* Середня лінія */}
         <motion.span
-          className={`absolute w-full h-[1.8px] rounded-md ${isHeaderMenuOpened ? "bg-black" : "bg-beige"}`}
+          className={`absolute w-full h-[1.8px] rounded-md bg-black`}
           initial={{
             top: "10px",
             left: "0",
@@ -57,7 +57,7 @@ export default function BurgerMenuButton({
 
         {/* Нижня лінія */}
         <motion.span
-          className={`absolute w-full h-[1.9px] rounded-md ${isHeaderMenuOpened ? "bg-black" : "bg-beige"}`}
+          className={`absolute w-full h-[1.9px] rounded-md bg-black`}
           initial={{
             top: "19px",
             left: "0",

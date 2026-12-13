@@ -55,7 +55,7 @@ export default function LanguageSwitcher({
     <div
       role="group"
       aria-label={t.nav.language}
-      className={`flex items-center rounded-full border border-beige/40 p-0.5 text-[12px] lg:text-[13px] uppercase ${className}`}
+      className={`flex items-center gap-1 text-[12px] lg:text-[13px] uppercase tracking-[0.06em] ${className}`}
     >
       {LOCALES.map((code) => {
         const active = code === lang;
@@ -68,7 +68,7 @@ export default function LanguageSwitcher({
             lang={code}
             onClick={onNavigate}
             aria-current={active ? "true" : undefined}
-            className={`rounded-full px-2.5 py-1.5 leading-none transition-colors ${active ? "bg-beige text-black" : "text-beige hover:bg-beige/15"}`}
+            className={`px-1.5 py-1.5 leading-none border-b transition-colors ${active ? "border-current text-black" : "border-transparent text-black/45 hover:text-black"}`}
           >
             {code}
           </Link>

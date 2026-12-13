@@ -4,7 +4,6 @@ import Image from "next/image";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import ReviewsSlider from "./ReviewsSlider";
-import StarIcon from "@/components/shared/icons/StarIcon";
 import type { Review } from "@/types/review";
 
 interface ReviewsProps {
@@ -49,7 +48,7 @@ export default async function Reviews({ reviews }: ReviewsProps) {
             viewport={{ once: true, amount: 0.1 }}
             variants={fadeInAnimation({ delay: 0.4, duration: 1, x: 30 })}
           >
-            <div className="size-4.5 rounded-full bg-black shrink-0" />
+            <div className="size-4.5 rounded-full metal-silver shrink-0" />
             <p className="text-[14px] leading-[120%] font-light text-black">
               {t.home.reviewsTitle}
             </p>
@@ -67,7 +66,6 @@ export default async function Reviews({ reviews }: ReviewsProps) {
           className="relative w-screen"
         >
           <ReviewsSlider reviews={reviews} uniqueKey="home-reviews" />
-          <StarIcon className="hidden lg:block absolute z-10 bottom-[54px] left-[338px] size-[67px] rotate-45" />
         </motion.div>
       </Container>
     </section>

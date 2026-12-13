@@ -2,6 +2,7 @@ import Container from "@/components/shared/container/Container";
 import FaqList from "@/components/shared/faq/FaqList";
 import type { FaqSection } from "@/types/faq";
 import Image from "next/image";
+import SilverBadge from "@/components/shared/decor/SilverBadge";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
@@ -71,15 +72,9 @@ export default function Faq({ faq }: FaqProps) {
             x: 40,
             duration: 1,
           })}
-          className="absolute top-[-19px] lg:top-[-24px] right-[-39px] lg:right-[-28px] w-[189px] lg:w-[270px] h-auto aspect-[270/116]"
+          className="absolute top-[-19px] lg:top-[-24px] right-[-39px] lg:right-[-28px] w-[189px] lg:w-[270px] h-auto"
         >
-          <Image
-            src="/images/homePage/faq/decor.webp"
-            alt="Decor"
-            width={270}
-            height={116}
-            className="w-[189px] lg:w-[270px] h-auto"
-          />
+          <SilverBadge className="ml-auto" />
         </motion.div>
         <motion.div
           initial="hidden"
@@ -98,7 +93,7 @@ export default function Faq({ faq }: FaqProps) {
           </h2>
           {description && (
             <div className="flex items-center gap-6 lg:gap-[55px] max-w-[280px] md:max-w-[340px] lg:max-w-[460px]">
-              <div className="size-4.5 rounded-full bg-black shrink-0" />
+              <div className="size-4.5 rounded-full metal-silver shrink-0" />
               <p>{description}</p>
             </div>
           )}

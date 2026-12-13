@@ -25,7 +25,7 @@ export default function HeaderSearch({ className = "" }: { className?: string })
         onClick={() => setOpen(true)}
         aria-label={`${t.search.open} / ${t.search.voice}`}
         title={t.search.voice}
-        className={`grid place-items-center size-11 shrink-0 rounded-[10px] bg-black text-white xl:hover:opacity-80 transition-opacity ${className}`}
+        className={`grid place-items-center size-11 shrink-0 glass-shimmer metal-silver text-black border border-white/50 xl:hover:brightness-105 transition ${className}`}
       >
         <MicIcon className="size-5" />
       </button>
@@ -35,10 +35,10 @@ export default function HeaderSearch({ className = "" }: { className?: string })
             role="dialog"
             aria-modal="true"
             aria-label={t.search.title}
-            className="fixed inset-0 z-[100] flex items-start justify-center bg-black/70 backdrop-blur-sm px-4 pt-[18vh]"
+            className="fixed inset-0 z-[100] flex items-start justify-center bg-black/35 backdrop-blur-sm px-4 pt-[18vh]"
             onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}
           >
-            <div className="w-full max-w-[720px] rounded-[24px] bg-black p-5 sm:p-8 text-white shadow-2xl">
+            <div className="w-full max-w-[720px] rounded-[24px] bg-beige p-5 sm:p-8 text-black shadow-2xl">
               <div className="mb-5 flex items-center justify-between">
                 <p className="font-evolenta text-[22px] uppercase">{t.search.title}</p>
                 <button

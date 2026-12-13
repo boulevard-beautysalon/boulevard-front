@@ -1,6 +1,5 @@
 import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
-import Image from "next/image";
 import { Suspense } from "react";
 import Loader from "@/components/shared/loader/Loader";
 import { fetchSanityData } from "@/utils/fetchSanityData";
@@ -34,13 +33,6 @@ export default async function Blog() {
           <h2 className="max-w-[472px] lg:max-w-[562px] xl:max-w-[762px] font-evolenta text-[24px] lg:text-[48px] leading-[120%] font-normal uppercase">
             {t.home.blogTitle}
           </h2>
-          <Image
-            src="/images/homePage/blog/decorations.svg"
-            alt="decorations"
-            width={288}
-            height={68}
-            className="hidden lg:block w-[288px] h-[68px]"
-          />
         </motion.div>
         <Suspense fallback={<Loader />}>
           <BlogList postsList={postsList} />

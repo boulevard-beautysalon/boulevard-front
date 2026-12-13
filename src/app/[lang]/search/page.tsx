@@ -49,7 +49,7 @@ export default async function SearchPage({
 
   return (
     <>
-      <section className="rounded-b-[18px] bg-black text-beige">
+      <section className="bg-greige text-black">
         <Container className="pt-[147px] lg:pt-[179px] pb-10 lg:pb-16">
           <h1 className="mb-6 lg:mb-9 font-evolenta text-[36px] lg:text-[64px] leading-[120%] uppercase">
             {q ? t.search.resultsFor(q) : t.search.title}

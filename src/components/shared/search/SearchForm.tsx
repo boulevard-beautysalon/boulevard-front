@@ -79,17 +79,17 @@ export default function SearchForm({
           aria-pressed={speech.listening}
           title={speech.supported ? t.search.voice : t.search.noVoice}
           className={`relative grid place-items-center size-[52px] shrink-0 rounded-full transition-colors disabled:opacity-40 ${
-            speech.listening ? "bg-white text-black" : "bg-black text-white border border-white/30"
+            speech.listening ? "bg-brown text-white" : "metal-silver text-black border border-white/70"
           }`}
         >
           {speech.listening && (
-            <span className="absolute inset-0 rounded-full animate-ping bg-white/40" />
+            <span className="absolute inset-0 rounded-full animate-ping bg-brown/30" />
           )}
           <MicIcon className="relative size-5" />
         </button>
         <button
           type="submit"
-          className="hidden sm:block h-[52px] shrink-0 rounded-full bg-white px-6 text-[14px] font-medium uppercase text-black xl:hover:opacity-80"
+          className="hidden sm:block h-[52px] shrink-0 rounded-full bg-brown px-6 text-[14px] font-medium uppercase text-white xl:hover:opacity-90"
         >
           {t.search.submit}
         </button>

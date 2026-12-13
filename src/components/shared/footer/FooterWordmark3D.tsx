@@ -17,9 +17,9 @@ interface FooterWordmark3DProps {
   className?: string;
 }
 
-/** Brushed-silver fill, like the wordmark on zuhvala.com. */
+/** Brushed silver, like the BOULEVARD letters on the salon mirror. */
 const SILVER =
-  "linear-gradient(100deg, #ffffff 0%, #d9d9d9 18%, #8f8f8f 34%, #f4f4f4 48%, #a6a6a6 62%, #ececec 78%, #9b9b9b 100%)";
+  "linear-gradient(100deg, #ffffff 0%, #f1f0ee 18%, #c9c5c0 34%, #ffffff 48%, #d8d4cf 62%, #fbfaf9 78%, #cdc8c2 100%)";
 
 /**
  * The big silver BOULEVARD wordmark on the black footer band.
@@ -36,11 +36,11 @@ export default function FooterWordmark3D({
 
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start end", "end end"],
+    offset: ["start end", "start 60%"],
   });
   const flip = useTransform(scrollYProgress, [0, 1], [55, 0]);
   const lift = useTransform(scrollYProgress, [0, 1], [40, 0]);
-  const fade = useTransform(scrollYProgress, [0, 0.6], [0.25, 1]);
+  const fade = useTransform(scrollYProgress, [0, 0.7], [0.35, 1]);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -83,7 +83,11 @@ export default function FooterWordmark3D({
   const word = (
     <span
       className="block font-evolenta uppercase leading-none pt-[0.04em] whitespace-nowrap text-center bg-clip-text text-transparent [-webkit-background-clip:text]"
-      style={{ backgroundImage: SILVER, fontSize: "17cqw" }}
+      style={{
+        backgroundImage: SILVER,
+        fontSize: "17cqw",
+        filter: "drop-shadow(0 2px 1px rgba(90,75,60,0.35)) drop-shadow(0 10px 24px rgba(90,75,60,0.18))",
+      }}
     >
       {text}
     </span>
@@ -119,7 +123,7 @@ export default function FooterWordmark3D({
         </motion.div>
       )}
       {/* soft floor reflection under the letters */}
-      <div className="pointer-events-none mx-auto mt-2 h-6 w-[90%] rounded-[50%] bg-white/10 blur-xl" />
+      <div className="pointer-events-none mx-auto mt-2 h-6 w-[90%] rounded-[50%] bg-black/10 blur-xl" />
     </div>
   );
 }

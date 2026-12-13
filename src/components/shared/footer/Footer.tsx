@@ -17,6 +17,8 @@ import FooterWordmark3D from "./FooterWordmark3D";
 import Button from "../buttons/Button";
 import WebBondIcon from "../icons/WebbondIcon";
 import InstagramIcon from "../icons/InstagramIcon";
+import WebbondGlobe from "../icons/WebbondGlobe";
+import Image from "next/image";
 import { getT } from "@/i18n/server";
 import { localizePath } from "@/i18n/config";
 
@@ -36,9 +38,27 @@ export default async function Footer() {
     <footer className="relative overflow-hidden">
       <MarqueeLine />
 
-      {/* Info */}
+      {/* Info, with the cut-out hand + silver pen photo on the left */}
       <Container className="relative">
-        <div className="grid gap-[54px] sm:grid-cols-2 lg:grid-cols-[auto_auto_auto_1fr] lg:gap-x-16 xl:gap-x-24 pt-20 lg:pt-[96px] pb-16 lg:pb-20">
+        <div className="lg:hidden absolute -z-10 bottom-0 right-0 w-[220px] h-[270px] pointer-events-none">
+          <Image
+            src="/images/footer/hand-mob.webp"
+            alt=""
+            fill
+            sizes="220px"
+            className="object-contain object-bottom"
+          />
+        </div>
+        <div className="hidden lg:block absolute -z-10 left-[-16px] xl:left-0 bottom-0 w-[520px] xl:w-[600px] aspect-[666/522] pointer-events-none">
+          <Image
+            src="/images/footer/hand.webp"
+            alt=""
+            fill
+            sizes="600px"
+            className="object-contain object-bottom"
+          />
+        </div>
+        <div className="lg:ml-[44%] grid gap-[54px] sm:grid-cols-2 lg:gap-x-14 pt-20 lg:pt-[96px] pb-16 lg:pb-20">
           <div>
             <h2 className={headingClass}>{t.footer.hours}</h2>
             <p className={valueClass}>{hoursLine}</p>
@@ -73,7 +93,7 @@ export default async function Footer() {
           </div>
 
           {/* Sister waxing studio: cross-link to push waxing */}
-          <div className="lg:justify-self-end max-w-[320px]">
+          <div className="max-w-[320px]">
             <h2 className={headingClass}>{t.footer.waxStudio}</h2>
             <p className="mb-4 text-[13px] leading-[140%] font-light">
               {t.footer.waxStudioText}
@@ -100,7 +120,7 @@ export default async function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8 pb-12 lg:pb-16">
+        <div className="lg:ml-[44%] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8 pb-[240px] sm:pb-16 lg:pb-[120px]">
           <SocialsGroup />
           <Button
             href={localizePath("/blog", lang)}
@@ -112,12 +132,12 @@ export default async function Footer() {
       </Container>
 
       {/* Black band with the silver wordmark (zuhvala-style) */}
-      <div className="bg-black text-white">
+      <div className="bg-[linear-gradient(180deg,#e2dbd3_0%,#cfc6bc_100%)] text-black">
         <Container className="pt-10 lg:pt-14">
           <FooterWordmark3D text="Boulevard" />
 
-          <div className="mt-6 lg:mt-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between border-t border-white/15 py-6 lg:py-8 text-[11px] lg:text-[12px] font-medium uppercase tracking-[0.08em]">
-            <p className="text-white/80">
+          <div className="mt-6 lg:mt-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between border-t border-black/10 py-6 lg:py-8 text-[11px] lg:text-[12px] font-medium uppercase tracking-[0.08em]">
+            <p className="text-black/70">
               © {year} · Boulevard {t.footer.salon}, Horsens
             </p>
 
@@ -148,8 +168,11 @@ export default async function Footer() {
               rel="noopener noreferrer"
               className={`flex items-center gap-3 ${linkClass}`}
             >
-              <span className="text-white/80">{t.footer.createdBy}</span>
-              <WebBondIcon className="h-[14px] w-auto text-white" />
+              <span className="text-black/70">{t.footer.createdBy}</span>
+              <span className="flex items-center gap-1.5">
+                <WebbondGlobe className="size-[26px]" />
+                <WebBondIcon className="h-[15px] w-auto text-black" />
+              </span>
             </a>
           </div>
         </Container>
