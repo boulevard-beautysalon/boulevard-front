@@ -140,9 +140,9 @@ export default async function Footer() {
             </div>
 
             {/* credits + legal: one line on desktop; legal links small, the WEBBOND credit prominent */}
-            <div className="relative z-30 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-x-6 border-t border-white/10 mt-4 py-5 uppercase tracking-[0.08em]">
-              <p className="whitespace-nowrap text-[9px] lg:text-[10px] font-medium text-white/50">© {year} · Boulevard {t.footer.salon} · CVR {CVR_NUMBER}</p>
-              <nav aria-label={t.footer.legal} className="flex flex-wrap gap-x-4 gap-y-1.5 text-[8.5px] lg:text-[9px] font-medium text-white/55">
+            <div className="relative z-30 flex flex-col gap-4 md:flex-row md:flex-nowrap md:items-center md:justify-between md:gap-x-4 lg:gap-x-6 border-t border-white/10 mt-4 py-5 uppercase tracking-[0.08em]">
+              <p className="shrink-0 whitespace-nowrap text-[8.5px] lg:text-[10px] font-medium text-white/50">© {year} · Boulevard {t.footer.salon} · CVR {CVR_NUMBER}</p>
+              <nav aria-label={t.footer.legal} className="flex flex-wrap md:flex-nowrap md:min-w-0 gap-x-3 lg:gap-x-4 gap-y-1.5 text-[8px] lg:text-[9px] font-medium text-white/55">
                 {LEGAL_PAGES.map((page) => (
                   <a key={page.key} href={localizePath(`/${page.slug}`, lang)} className={`whitespace-nowrap ${link}`}>
                     {page.title[lang]}
@@ -152,7 +152,7 @@ export default async function Footer() {
               </nav>
               <a href={CREDIT_URL} target="_blank" rel="noopener noreferrer" className={`flex shrink-0 items-center gap-3 whitespace-nowrap text-[10px] font-medium text-white/60 ${link}`}>
                 <span>Created by</span>
-                <Image src="/images/footer/webbond-planet.webp" alt="" width={96} height={94} className="size-10 lg:size-11 shrink-0 spin-slow" />
+                <Image src="/images/footer/webbond-planet.webp" alt="" width={96} height={94} className="size-9 lg:size-11 shrink-0 spin-slow" />
                 <Image src="/images/footer/webbond-wordmark.webp" alt="WEBBOND" width={407} height={48} className="block h-[15px] lg:h-[17px] w-auto shrink-0" />
               </a>
             </div>
