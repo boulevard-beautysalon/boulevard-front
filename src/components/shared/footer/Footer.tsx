@@ -139,21 +139,21 @@ export default async function Footer() {
               <FooterWordmark3D text="Boulevard" className="relative z-10" />
             </div>
 
-            {/* credits + legal: one line on desktop */}
-            <div className="relative z-30 flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-8 border-t border-white/10 mt-4 py-5 text-[10px] lg:text-[11px] font-medium uppercase tracking-[0.08em] text-white/60">
-              <p className="whitespace-nowrap">© {year} · Boulevard {t.footer.salon} · CVR {CVR_NUMBER}</p>
-              <nav aria-label={t.footer.legal} className="flex flex-wrap gap-x-5 gap-y-2">
+            {/* credits + legal: one line on desktop; legal links small, the WEBBOND credit prominent */}
+            <div className="relative z-30 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-x-6 border-t border-white/10 mt-4 py-5 uppercase tracking-[0.08em]">
+              <p className="whitespace-nowrap text-[9px] lg:text-[10px] font-medium text-white/50">© {year} · Boulevard {t.footer.salon} · CVR {CVR_NUMBER}</p>
+              <nav aria-label={t.footer.legal} className="flex flex-wrap gap-x-4 gap-y-1.5 text-[8.5px] lg:text-[9px] font-medium text-white/55">
                 {LEGAL_PAGES.map((page) => (
-                  <a key={page.key} href={localizePath(`/${page.slug}`, lang)} className={`whitespace-nowrap text-white/80 ${link}`}>
+                  <a key={page.key} href={localizePath(`/${page.slug}`, lang)} className={`whitespace-nowrap ${link}`}>
                     {page.title[lang]}
                   </a>
                 ))}
-                <CookieSettingsLink className={`whitespace-nowrap text-white/80 uppercase ${link}`} />
+                <CookieSettingsLink className={`whitespace-nowrap uppercase ${link}`} />
               </nav>
-              <a href={CREDIT_URL} target="_blank" rel="noopener noreferrer" className={`flex shrink-0 items-center gap-2 whitespace-nowrap ${link}`}>
+              <a href={CREDIT_URL} target="_blank" rel="noopener noreferrer" className={`flex shrink-0 items-center gap-3 whitespace-nowrap text-[10px] font-medium text-white/60 ${link}`}>
                 <span>Created by</span>
-                <Image src="/images/footer/webbond-planet.webp" alt="" width={22} height={22} className="size-[22px] shrink-0 spin-slow" />
-                <Image src="/images/footer/webbond-wordmark.webp" alt="WEBBOND" width={76} height={9} className="block h-[9px] w-[76px] shrink-0" />
+                <Image src="/images/footer/webbond-planet.webp" alt="" width={96} height={94} className="size-10 lg:size-11 shrink-0 spin-slow" />
+                <Image src="/images/footer/webbond-wordmark.webp" alt="WEBBOND" width={407} height={48} className="block h-[15px] lg:h-[17px] w-auto shrink-0" />
               </a>
             </div>
           </Container>

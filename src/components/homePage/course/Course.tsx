@@ -9,7 +9,7 @@ import { fadeInAnimation } from "@/utils/animationVariants";
 export default async function Course() {
   const { t } = await getT();
   return (
-    <section className="pb-25 lg:pb-[116px]">
+    <section className="pb-14 lg:pb-20">
       <Container>
         <motion.div
           initial="hidden"
@@ -22,7 +22,7 @@ export default async function Course() {
 
             duration: 1.5,
           })}
-          className="flex flex-col gap-8 sm:gap-5 sm:flex-row-reverse mb-9 lg:mb-[54px]"
+          className="flex flex-col gap-8 sm:gap-5 sm:flex-row-reverse mb-6 lg:mb-9"
         >
           <div className="sm:w-[267px] relative">
             <div className="relative rounded-t-[20px] rounded-b-[40px] bg-white/10 shadow-[inset_0px_4px_12.6px_rgba(255,255,255,0.12)] backdrop-blur-[2px]">

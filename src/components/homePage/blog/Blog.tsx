@@ -30,7 +30,7 @@ export default async function Blog() {
           })}
           className="lg:flex justify-between items-center mb-10 lg:mb-8"
         >
-          <h2 className="max-w-[472px] lg:max-w-[562px] xl:max-w-[762px] font-evolenta text-[24px] lg:text-[48px] leading-[120%] font-normal uppercase">
+          <h2 className="max-w-[472px] lg:max-w-[562px] xl:max-w-[762px] font-evolenta text-[24px] lg:text-[40px] xl:text-[44px] leading-[115%] font-normal uppercase">
             {t.home.blogTitle}
           </h2>
         </motion.div>

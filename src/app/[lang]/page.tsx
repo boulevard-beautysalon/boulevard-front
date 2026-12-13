@@ -88,7 +88,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Suspense fallback={<Loader className="h-[425px]" />}>
         <Reviews reviews={googleReviews} />
       </Suspense>
-      <MarqueeLine variant="black" className="mb-9 lg:mb-[116px]" />
+      <MarqueeLine variant="black" className="mb-9 lg:mb-16" />
       <FaqSchema faqItems={homeFaq?.faq?.items} id="home-faq-schema" />
       <Suspense fallback={<Loader className="h-[425px]" />}>
         <Faq faq={homeFaq?.faq} />

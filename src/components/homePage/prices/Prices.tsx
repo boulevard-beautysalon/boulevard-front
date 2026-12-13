@@ -13,7 +13,7 @@ export default async function Prices({ from, to }: WorkingHours) {
   const workingHours = formatWorkingHoursDisplay({ from, to });
 
   return (
-    <section id="opening-hours" className="pb-20 lg:pb-[116px] scroll-mt-30">
+    <section id="opening-hours" className="pb-14 lg:pb-20 scroll-mt-30">
       <Container className="relative rounded-[36px] overflow-hidden">
         <Image
           src="/images/homePage/price/image-mob.webp"

@@ -16,7 +16,7 @@ export default function Faq({ faq }: FaqProps) {
   const { description, items } = faq;
 
   return (
-    <section id="faq" className="scroll-mt-32 pb-30 lg:pb-[150px]">
+    <section id="faq" className="scroll-mt-32 pb-16 lg:pb-24">
       <Container className="relative">
         <motion.div
           initial="hidden"

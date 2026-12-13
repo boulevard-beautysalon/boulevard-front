@@ -11,7 +11,7 @@ import { ADDRESS_URL } from "@/constants/constants";
 export default async function About() {
   const { t } = await getT();
   return (
-    <section id="about" className="pb-20 lg:pb-30 scroll-mt-30">
+    <section id="about" className="pb-14 lg:pb-20 scroll-mt-30">
       <Container className="relative lg:flex lg:flex-row-reverse lg:gap-6">
         <motion.div
           initial="hidden"

@@ -28,16 +28,16 @@ export default async function Services({ services }: ServicesProps) {
     }));
 
   return (
-    <section id="services" className="pb-20 lg:pb-[116px] scroll-mt-30">
+    <section id="services" className="pb-14 lg:pb-20 scroll-mt-30">
       <Container>
-        <div className="flex flex-col gap-6 md:flex-row md:justify-between md:items-start mb-9 lg:mb-[65px]">
+        <div className="flex flex-col gap-6 md:flex-row md:justify-between md:items-start mb-6 lg:mb-9">
           <motion.h2
             initial="hidden"
             whileInView="visible"
             exit="exit"
             viewport={{ once: true, amount: 0.1 }}
             variants={fadeInAnimation({ scale: 0.95, delay: 0.3, x: -70 })}
-            className="md:max-w-[400px] lg:max-w-[600px] xl:max-w-[787px] font-evolenta text-[28px] lg:text-[48px] leading-[120%] font-normal uppercase text-black"
+            className="md:max-w-[400px] lg:max-w-[600px] xl:max-w-[787px] font-evolenta text-[28px] lg:text-[40px] xl:text-[44px] leading-[115%] font-normal uppercase text-black"
           >
             {t.home.servicesTitle}
           </motion.h2>

@@ -26,7 +26,7 @@ export default async function Results({ data }: ResultsProps) {
           className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between mb-8 lg:mb-[50px]"
         >
           <SilverBadge text={`${t.home.before} | ${t.home.after}`} />
-          <h2 className="md:max-w-[380px] lg:max-w-[600px] xl:max-w-[825px] font-evolenta text-[26px] lg:text-[48px] leading-[120%] font-light text-right uppercase text-black">
+          <h2 className="md:max-w-[380px] lg:max-w-[600px] xl:max-w-[825px] font-evolenta text-[26px] lg:text-[40px] xl:text-[44px] leading-[115%] font-light text-right uppercase text-black">
             {t.home.resultsTitle}
           </h2>
         </motion.div>

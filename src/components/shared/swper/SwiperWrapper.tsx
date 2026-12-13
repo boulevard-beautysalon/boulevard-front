@@ -1,5 +1,4 @@
 "use client";
-import WaxBead from "@/components/shared/decor/WaxBead";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 
@@ -108,7 +107,7 @@ export default function SwiperWrapper({
   }, [sideArrows]);
 
   const sideArrowClass =
-    "absolute top-1/2 z-[30] size-12 lg:size-[58px] flex items-center justify-center pointer-events-auto cursor-pointer transition duration-300 xl:hover:scale-105 active:scale-95 disabled:opacity-0 disabled:pointer-events-none";
+    "side-arrow absolute top-1/2 z-[30] size-11 lg:size-[52px] rounded-full flex items-center justify-center pointer-events-auto cursor-pointer transition duration-300 xl:hover:scale-105 active:scale-95 disabled:opacity-0 disabled:pointer-events-none";
 
   const syncSlideState = (swiper: SwiperType) => {
     setIsBeginning(swiper.isBeginning);
@@ -197,8 +196,7 @@ export default function SwiperWrapper({
             className={`${sideArrowClass} left-3 -translate-y-1/2`}
             onClick={handlePrevClick}
           >
-            <WaxBead shape={1} className="absolute inset-0 size-full" />
-            <ShevronIcon className="relative -rotate-90 mr-0.5 text-black/75" />
+            <ShevronIcon className="-rotate-90 mr-0.5 text-black" />
           </button>
           <button
             type="button"
@@ -208,8 +206,7 @@ export default function SwiperWrapper({
             style={nextLeft === null ? undefined : { left: nextLeft }}
             onClick={handleNextClick}
           >
-            <WaxBead shape={2} className="absolute inset-0 size-full" />
-            <ShevronIcon className="relative rotate-90 ml-0.5 text-black/75" />
+            <ShevronIcon className="rotate-90 ml-0.5 text-black" />
           </button>
         </>
       )}
@@ -238,12 +235,11 @@ export default function SwiperWrapper({
               }
               aria-label="Forrige slide"
               className={twMerge(
-                `custom-prev relative z-[30] group flex items-center justify-center pointer-events-auto size-[54px] disabled:opacity-40 disabled:cursor-default enabled:cursor-pointer transition duration-300 xl:enabled:hover:scale-105 enabled:active:scale-95`,
+                `custom-prev side-arrow relative z-[30] group flex items-center justify-center rounded-full pointer-events-auto size-[54px] disabled:opacity-40 disabled:cursor-default enabled:cursor-pointer transition duration-300 xl:enabled:hover:scale-105 enabled:active:scale-95`,
                 buttonsPosition === "onSlides" ? "size-10" : "",
               )}
               onClick={handlePrevClick}
             >
-              <WaxBead shape={1} className="absolute inset-0 size-full" />
               <ShevronIcon className="relative z-[30] -rotate-90 text-black/75 mr-1 pointer-events-auto" />
             </button>
             <button
@@ -251,12 +247,11 @@ export default function SwiperWrapper({
               disabled={infiniteSlideBuffer ? false : isEnd && !loop && !rewind}
               aria-label="Næste slide"
               className={twMerge(
-                `custom-next relative z-[30] group flex items-center justify-center pointer-events-auto size-[54px] disabled:opacity-40 disabled:cursor-default enabled:cursor-pointer transition duration-300 xl:enabled:hover:scale-105 enabled:active:scale-95`,
+                `custom-next side-arrow relative z-[30] group flex items-center justify-center rounded-full pointer-events-auto size-[54px] disabled:opacity-40 disabled:cursor-default enabled:cursor-pointer transition duration-300 xl:enabled:hover:scale-105 enabled:active:scale-95`,
                 buttonsPosition === "onSlides" ? "size-10" : "",
               )}
               onClick={handleNextClick}
             >
-              <WaxBead shape={2} className="absolute inset-0 size-full" />
               <ShevronIcon className="relative rotate-90 text-black/75 ml-1 pointer-events-auto" />
             </button>
           </div>
