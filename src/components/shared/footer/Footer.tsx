@@ -48,7 +48,7 @@ export default async function Footer() {
       <div className="relative">
         {/* Light top */}
         <Container className="relative z-20">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-8 xl:gap-x-14 lg:pl-[38%] pt-10 lg:pt-14 pb-[30vw] sm:pb-[26vw] lg:pb-14">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-8 xl:gap-x-14 lg:pl-[38%] pt-10 lg:pt-14 pb-[12vw] sm:pb-[14vw] lg:pb-14">
             <div className="flex flex-col gap-6">
               <div>
                 <h2 className={heading}>{t.footer.hours}</h2>

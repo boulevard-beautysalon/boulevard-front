@@ -52,7 +52,7 @@ export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
   /* Same look as the site's slider buttons (SwiperWrapper): black circle, white chevron, white when disabled. */
   /* Translucent silver arrows on the left/right of the photos. */
   const arrow =
-    "side-arrow group absolute top-1/2 -translate-y-1/2 z-10 size-11 lg:size-[52px] rounded-full flex items-center justify-center cursor-pointer transition duration-300 xl:hover:scale-105 disabled:opacity-0 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brown";
+    "side-arrow group absolute top-1/2 -translate-y-1/2 max-sm:top-auto max-sm:bottom-3 max-sm:translate-y-0 z-10 size-8 sm:size-11 lg:size-[52px] [&_svg]:max-sm:scale-75 rounded-full flex items-center justify-center cursor-pointer transition duration-300 xl:hover:scale-105 disabled:opacity-0 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brown";
   const chevron = "pointer-events-none text-black";
 
   return (

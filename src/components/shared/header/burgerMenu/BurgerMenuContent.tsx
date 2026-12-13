@@ -14,10 +14,7 @@ import Button from "../../buttons/Button";
 import InstagramIcon from "../../icons/InstagramIcon";
 import FacebookIcon from "../../icons/FacebookIcon";
 import {
-  ADDRESS,
-  ADDRESS_URL,
   BODYCARE_INSTAGRAM_URL,
-  EMAIL,
   FACEBOOK_URL,
   INSTAGRAM_URL,
 } from "@/constants/constants";
@@ -45,6 +42,8 @@ export default function BurgerMenuContent({
           exit="exit"
           variants={burgerMenuVariants}
         >
+          {/* keep the bar behind logo / mic / book button dark, as on the page */}
+          <div aria-hidden className="absolute inset-x-0 top-0 h-[72px] bg-[#1d1a18]" />
           <Container
             className="flex flex-col justify-between gap-10 h-full pt-6 pb-[max(20px,env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain scrollbar scrollbar-w-[2px] scrollbar-thumb-rounded-full 
           scrollbar-track-rounded-full scrollbar-thumb-brown/60 scrollbar-track-transparent"
@@ -63,6 +62,7 @@ export default function BurgerMenuContent({
               initial="hidden"
               animate="visible"
               exit="exit"
+              className="-mx-5 sm:-mx-8 -mb-[max(20px,env(safe-area-inset-bottom))] px-5 sm:px-8 pt-5 pb-[max(20px,env(safe-area-inset-bottom))] rounded-t-[24px] bg-[#1d1a18] text-white"
             >
               <Button
                 type="button"
@@ -76,7 +76,7 @@ export default function BurgerMenuContent({
                 {t.nav.contact}
               </Button>
               <InstallAppButton className="mt-3" />
-              <div className="mt-6 grid grid-cols-3 gap-2 text-[10px] uppercase tracking-[0.04em]">
+              <div className="mt-4 grid grid-cols-3 gap-2 text-[10px] uppercase tracking-[0.04em]">
                 {[
                   { href: INSTAGRAM_URL, label: "Salon", Icon: InstagramIcon },
                   { href: BODYCARE_INSTAGRAM_URL, label: t.footer.waxStudio, Icon: InstagramIcon },
@@ -87,20 +87,12 @@ export default function BurgerMenuContent({
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[64px] flex-col items-center justify-center gap-1.5 rounded-[14px] border border-black/10 bg-white/70 px-2 py-2.5 text-center leading-[120%] active:scale-[98%] transition-transform"
+                    className="flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-[14px] border border-white/15 bg-white/5 text-white/85 px-2 py-2.5 text-center leading-[120%] active:scale-[98%] transition-transform"
                   >
                     <Icon className="size-5" />
                     <span>{label}</span>
                   </a>
                 ))}
-              </div>
-              <div className="mt-5 flex flex-col gap-1 text-center text-[12px] leading-[150%] text-black/70">
-                <a href={ADDRESS_URL} target="_blank" rel="noopener noreferrer" className="underline-offset-2 active:underline">
-                  {ADDRESS}
-                </a>
-                <a href={`mailto:${EMAIL}`} className="underline-offset-2 active:underline">
-                  {EMAIL}
-                </a>
               </div>
             </motion.div>
           </Container>
