@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs/Breadcrumbs";
 import Faq from "@/components/shared/faq/Faq";
 import { FaqSchema } from "@/components/shared/faq/FaqSchema";
+import ServicePageHero from "@/components/servicePage/ServicePageHero";
 import ServicePageContent from "@/components/servicePage/ServicePageContent";
 import { ServicePageSchema } from "@/components/servicePage/ServicePageSchema";
 import StickyBookingButton from "@/components/servicePage/StickyBookingButton";
@@ -75,6 +76,7 @@ export default async function ServiceLandingPage({ params }: ServicePageProps) {
     <>
       <ServicePageSchema page={page} />
       <FaqSchema faqItems={page.faq?.items} id="service-page-faq-schema" />
+      <ServicePageHero page={page} />
       <Breadcrumbs steps={breadcrumbSteps} currentPath={`/${page.slug}`} />
       <ServicePageContent page={page} hoursLine={hoursLine} />
       <Faq faq={page.faq} />

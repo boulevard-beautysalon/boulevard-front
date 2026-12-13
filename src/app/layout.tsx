@@ -3,7 +3,7 @@ export const revalidate = 21600; // 6 h fallback (Hobby ISR-writes quota: never 
 import { Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
-import Header from "@/components/shared/header/Header";
+import HeaderWithNav from "@/components/shared/header/HeaderWithNav";
 import Footer from "@/components/shared/footer/Footer";
 import Script from "next/script";
 import { GoogleTagManager } from "@next/third-parties/google";
@@ -55,7 +55,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-dvh flex-col text-[14px] lg:text-[16px] font-light leading-[120%]">
         <WebPageSchema />
-        <Header />
+        <HeaderWithNav />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

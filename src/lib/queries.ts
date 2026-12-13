@@ -344,7 +344,8 @@ export const SERVICE_PAGE_SLUGS_QUERY = `*[_type == "servicePage" && defined(slu
 export const SERVICE_PAGES_NAV_QUERY = `*[_type == "servicePage" && defined(slug.current)] | order(coalesce(order, 9999) asc, title asc){
   title,
   navLabel,
-  "slug": slug.current
+  "slug": slug.current,
+  "bookingUrl": bookingButton.url
 }`;
 
 export const SERVICE_PAGE_BY_SLUG_QUERY = `*[_type == "servicePage" && slug.current == $slug][0]{

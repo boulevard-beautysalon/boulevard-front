@@ -1,13 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import Container from "@/components/shared/container/Container";
-import PageTitle from "@/components/shared/titles/PageTitle";
 import Button from "@/components/shared/buttons/Button";
 import { ADDRESS, ADDRESS_URL } from "@/constants/constants";
 import type { ServicePage } from "@/types/servicePage";
 import { formatServicePrice } from "@/utils/formatServicePrice";
-import { urlForSanityImage } from "@/utils/getUrlForSanityImage";
 
 interface ServicePageContentProps {
   page: ServicePage;
@@ -59,37 +56,7 @@ export default function ServicePageContent({
   ) : null;
 
   return (
-    <article className="pb-20 lg:pb-30">
-      {/* 1. H1 + direct answer + booking (above the fold) */}
-      <Container className="pt-6 lg:pt-10 pb-12 lg:pb-20">
-        <div className="lg:flex lg:items-start lg:gap-12">
-          <div className="lg:flex-1">
-            <PageTitle className="mb-6 lg:mb-8">{page.title}</PageTitle>
-            <p className="text-[16px] lg:text-[18px] leading-[150%] font-normal mb-8 max-w-[720px]">
-              {page.intro}
-            </p>
-            {bookingCta}
-          </div>
-          {page.heroImage?.asset && (
-            <div className="mt-10 lg:mt-0 lg:w-[460px] shrink-0 overflow-hidden rounded-[24px]">
-              <Image
-                src={urlForSanityImage(page.heroImage)
-                  .width(920)
-                  .height(1040)
-                  .fit("crop")
-                  .url()}
-                alt={page.heroImage.alt || page.title}
-                width={920}
-                height={1040}
-                priority
-                sizes="(min-width: 1024px) 460px, 100vw"
-                className="h-auto w-full object-cover"
-              />
-            </div>
-          )}
-        </div>
-      </Container>
-
+    <article className="pt-6 lg:pt-10 pb-20 lg:pb-30">
       <Container className="flex flex-col gap-14 lg:gap-20 max-w-[960px]">
         {/* 2. Prices */}
         {hasPrices && (
@@ -102,18 +69,27 @@ export default function ServicePageContent({
                 <thead>
                   <tr className="border-b border-black">
                     <th className="py-3 pr-4 font-semibold">Behandling</th>
-                    <th className="py-3 pr-4 font-semibold whitespace-nowrap">Pris</th>
-                    <th className="py-3 font-semibold whitespace-nowrap">Tid</th>
+                    <th className="py-3 pr-4 font-semibold whitespace-nowrap">
+                      Pris
+                    </th>
+                    <th className="py-3 font-semibold whitespace-nowrap">
+                      Tid
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {page.priceTable!.map((row, index) => (
-                    <tr key={row._key || index} className="border-b border-black/15">
+                    <tr
+                      key={row._key || index}
+                      className="border-b border-black/15"
+                    >
                       <td className="py-3 pr-4">{row.name}</td>
                       <td className="py-3 pr-4 whitespace-nowrap">
                         {formatServicePrice(row)}
                       </td>
-                      <td className="py-3 whitespace-nowrap">{row.duration || "–"}</td>
+                      <td className="py-3 whitespace-nowrap">
+                        {row.duration || "–"}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

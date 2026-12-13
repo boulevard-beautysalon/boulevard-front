@@ -14,6 +14,7 @@ export interface ServicePageLink {
   title: string;
   navLabel?: string;
   slug: string;
+  bookingUrl?: string | null;
 }
 
 export interface ServicePage {

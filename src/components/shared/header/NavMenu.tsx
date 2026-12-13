@@ -5,6 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { handleHomeHashAnchorClick } from "@/utils/homeHashLink";
+import {
+  findServicePage,
+  useServicePages,
+  useTreatmentPages,
+} from "./ServiceNavContext";
 
 /**
  * Next.js інколи змінює hash без події hashchange. Додатково слухаємо popstate
@@ -37,15 +42,9 @@ function getHashSnapshot() {
   return typeof window !== "undefined" ? window.location.hash : "";
 }
 
-export type NavSubmenuItem = {
-  title: string;
-  slug: string;
-};
-
 export type NavMenuItem = {
   title: string;
-  slug?: string;
-  submenu?: NavSubmenuItem[];
+  slug: string;
 };
 
 export const navMenuList: NavMenuItem[] = [
@@ -59,10 +58,24 @@ export const navMenuList: NavMenuItem[] = [
   { title: "Om os", slug: "/#about" },
 ];
 
-/** Визначає активний пункт десктоп-меню за pathname і hash (якорі як у `navMenuList` і `id` секцій). */
-export function getActiveIndex(pathname: string, hash: string): number {
-  if (pathname === "/services" || pathname.startsWith("/services/")) {
-    return 1;
+/** Index of "Services" in `navMenuList`: it gets the dropdown with service pages. */
+export const SERVICES_NAV_INDEX = 1;
+
+/**
+ * Визначає активний пункт десктоп-меню за pathname і hash (якорі як у `navMenuList` і `id` секцій).
+ * `isServicePage` — поточний шлях є сторінкою послуги (/{slug}), тоді активний пункт "Services".
+ */
+export function getActiveIndex(
+  pathname: string,
+  hash: string,
+  isServicePage = false,
+): number {
+  if (
+    isServicePage ||
+    pathname === "/services" ||
+    pathname.startsWith("/services/")
+  ) {
+    return SERVICES_NAV_INDEX;
   }
   if (pathname === "/gavekort" || pathname.startsWith("/gavekort/")) {
     return 2;
@@ -74,11 +87,22 @@ export function getActiveIndex(pathname: string, hash: string): number {
     if (h === "#about") return 4;
     return 0;
   }
-  return 0;
+  return -1;
 }
+
+const BORDER_MASK_STYLE = {
+  background: "linear-gradient(270.67deg, #F2F2F2 -9.58%, #C7C7C7 103.45%)",
+  padding: "1px",
+  WebkitMask:
+    "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+  WebkitMaskComposite: "xor",
+  maskComposite: "exclude",
+} as const;
 
 export default function NavMenu() {
   const pathname = usePathname();
+  const servicePages = useServicePages();
+  const treatmentPages = useTreatmentPages();
   const [isHashReady, setIsHashReady] = useState(false);
   const urlHash = useSyncExternalStore(
     subscribeToHash,
@@ -91,31 +115,24 @@ export default function NavMenu() {
   const activeIndex = getActiveIndex(
     pathname,
     isHashReady ? urlHash : "__PENDING_HASH__",
+    Boolean(findServicePage(servicePages, pathname)),
   );
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const pillActiveIndex = activeIndex;
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const servicesRef = useRef<HTMLLIElement>(null);
 
   const prevPathname = useRef(pathname);
   useEffect(() => {
     if (prevPathname.current === pathname) return;
     prevPathname.current = pathname;
-    queueMicrotask(() => setSolutionsOpen(false));
+    queueMicrotask(() => setServicesOpen(false));
   }, [pathname]);
 
   useEffect(() => {
-    if (!solutionsOpen) return;
-    const close = () => setSolutionsOpen(false);
+    if (!servicesOpen) return;
+    const close = () => setServicesOpen(false);
     const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && close();
     const onMouseDown = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (
-        navRef.current?.contains(target) ||
-        dropdownRef.current?.contains(target)
-      )
-        return;
+      if (servicesRef.current?.contains(e.target as Node)) return;
       close();
     };
     window.addEventListener("keydown", onKeyDown);
@@ -124,104 +141,122 @@ export default function NavMenu() {
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("mousedown", onMouseDown);
     };
-  }, [solutionsOpen]);
+  }, [servicesOpen]);
 
-  const solutionsItem = navMenuList[2];
-  const isSolutionsActive = pillActiveIndex === 2;
+  const linkClass = (active: boolean) =>
+    `relative z-10 px-4.5 py-3 rounded-full font-montserrat text-[14px] font-normal leading-[120%] outline-none border border-transparent transition-[color,border,background-color] duration-300 ease-out focus:outline-none focus-visible:border-beige xl:hover:border-beige ${active ? "bg-beige text-black" : "bg-transparent text-beige xl:hover:brightness-125"}`;
 
   return (
     <nav
-      ref={navRef}
+      aria-label="Hovedmenu"
       className="hidden lg:flex relative my-2 p-2 rounded-full bg-[linear-gradient(270.67deg,_#F2F2F2_-9.58%,_#C7C7C7_103.45%)_1] backdrop-blur-[10px]"
     >
       <div
         className="absolute inset-0 rounded-full pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(270.67deg, #F2F2F2 -9.58%, #C7C7C7 103.45%)",
-          padding: "1px",
-          WebkitMask:
-            "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-          WebkitMaskComposite: "xor",
-          maskComposite: "exclude",
-        }}
+        style={BORDER_MASK_STYLE}
       />
 
       <ul className="relative z-10 flex items-center xl:gap-3 list-none">
-        {navMenuList.map((item, i) => (
-          <li
-            key={item.title}
-            className={`flex ${item.slug ? "relative z-20" : "relative z-10"}`}
-          >
-            {item.slug ? (
-              <Link
-                href={item.slug}
-                onClick={(e) => {
-                  setSolutionsOpen(false);
-                  handleHomeHashAnchorClick(e, pathname);
-                }}
-                aria-current={pillActiveIndex === i ? "page" : undefined}
-                className={`relative z-10 px-4.5 py-3 rounded-full font-montserrat text-[14px] font-normal leading-[120%] outline-none border border-transparent transition-[color,border,background-color] duration-300 ease-out focus:outline-none focus-visible:border-beige xl:hover:border-beige ${pillActiveIndex === i ? "bg-beige text-black" : "bg-transparent text-beige xl:hover:brightness-125"}`}
-              >
-                {item.title}
-              </Link>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setSolutionsOpen((prev) => !prev)}
-                  className={`cursor-pointer relative z-10 flex items-center px-4.5 py-3 rounded-full text-[14px] font-medium leading-[120%] border border-transparent transition-[color,border,background-color] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:ring-offset-transparent xl:hover:border-black text-black ${isSolutionsActive ? "bg-beige" : "bg-transparent"} ${!isSolutionsActive ? "xl:hover:brightness-125" : ""}`}
-                  aria-expanded={solutionsOpen}
-                  aria-haspopup="true"
+        {navMenuList.map((item, i) => {
+          const isActive = activeIndex === i;
+          const hasDropdown =
+            i === SERVICES_NAV_INDEX && treatmentPages.length > 0;
+
+          if (!hasDropdown) {
+            return (
+              <li key={item.title} className="flex relative z-20">
+                <Link
+                  href={item.slug}
+                  onClick={(e) => handleHomeHashAnchorClick(e, pathname)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={linkClass(isActive)}
                 >
                   {item.title}
-                </button>
-                {/* Solutions dropdown */}
-                <div
-                  ref={dropdownRef}
-                  className="absolute left-0 top-full mt-4 min-w-[220px] rounded-[18px] bg-[linear-gradient(90.95deg,rgba(231,231,231,0.8)_52.25%,rgba(255,255,255,0.8)_99.18%)] shadow-[inset_0px_4px_12.6px_0px_rgba(255,255,255,0.25)] backdrop-blur-[10px] transition duration-200 ease-out z-50"
-                  style={{
-                    opacity: solutionsOpen ? 1 : 0,
-                    transform: solutionsOpen
-                      ? "translateY(0) scale(1)"
-                      : "translateY(-8px) scale(0.98)",
-                    pointerEvents: solutionsOpen ? "auto" : "none",
-                    visibility: solutionsOpen ? "visible" : "hidden",
-                  }}
+                </Link>
+              </li>
+            );
+          }
+
+          return (
+            <li
+              key={item.title}
+              ref={servicesRef}
+              className="flex relative z-30"
+              onMouseEnter={() => setServicesOpen(true)}
+              onMouseLeave={() => setServicesOpen(false)}
+            >
+              <Link
+                href={item.slug}
+                aria-current={pathname === item.slug ? "page" : undefined}
+                className={`${linkClass(isActive)} flex items-center gap-1.5`}
+              >
+                {item.title}
+                <span
+                  aria-hidden
+                  className={`inline-block text-[10px] transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
                 >
-                  <div
-                    className="absolute inset-0 rounded-[18px] pointer-events-none"
-                    style={{
-                      background:
-                        "linear-gradient(270.67deg, #F2F2F2 -9.58%, #C7C7C7 103.45%)",
-                      padding: "1px",
-                      WebkitMask:
-                        "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                      WebkitMaskComposite: "xor",
-                      maskComposite: "exclude",
-                    }}
-                  />
-                  <ul className="py-2">
-                    {solutionsItem.submenu?.map((sub) => (
-                      <li key={sub.slug}>
+                  ▾
+                </span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setServicesOpen((prev) => !prev)}
+                aria-expanded={servicesOpen}
+                aria-controls="services-dropdown"
+                aria-label="Vis alle behandlinger"
+                className="sr-only focus:not-sr-only focus:absolute focus:-right-2 focus:top-1 focus:z-20 focus:rounded-full focus:bg-beige focus:px-2 focus:text-black"
+              >
+                ▾
+              </button>
+              {/* Невидимий місток, щоб hover не зникав між пунктом і меню */}
+              <div className="absolute left-0 top-full h-4 w-full" />
+              <div
+                id="services-dropdown"
+                className="absolute left-0 top-full mt-4 w-[280px] rounded-[18px] bg-[linear-gradient(90.95deg,rgba(231,231,231,0.92)_52.25%,rgba(255,255,255,0.92)_99.18%)] shadow-[0_12px_32px_rgba(0,0,0,0.25)] backdrop-blur-[10px] transition duration-200 ease-out z-50"
+                style={{
+                  opacity: servicesOpen ? 1 : 0,
+                  transform: servicesOpen
+                    ? "translateY(0) scale(1)"
+                    : "translateY(-8px) scale(0.98)",
+                  pointerEvents: servicesOpen ? "auto" : "none",
+                  visibility: servicesOpen ? "visible" : "hidden",
+                }}
+              >
+                <div
+                  className="absolute inset-0 rounded-[18px] pointer-events-none"
+                  style={BORDER_MASK_STYLE}
+                />
+                <ul className="relative py-2 max-h-[70vh] overflow-y-auto">
+                  <li>
+                    <Link
+                      href="/services"
+                      onClick={() => setServicesOpen(false)}
+                      className="block px-5 py-2.5 font-montserrat text-[14px] font-medium text-black transition-colors hover:bg-black/5"
+                    >
+                      Alle behandlinger
+                    </Link>
+                  </li>
+                  {treatmentPages.map((page) => {
+                    const href = `/${page.slug}`;
+                    const current = pathname === href;
+                    return (
+                      <li key={page.slug}>
                         <Link
-                          href={sub.slug}
-                          onClick={(e) => {
-                            setSolutionsOpen(false);
-                            handleHomeHashAnchorClick(e, pathname);
-                          }}
-                          className="block px-5 py-2.5 text-sm font-medium transition-colors xl:hover:brightness-125 xl:hover:bg-black/5"
+                          href={href}
+                          onClick={() => setServicesOpen(false)}
+                          aria-current={current ? "page" : undefined}
+                          className={`block px-5 py-2.5 font-montserrat text-[14px] text-black transition-colors hover:bg-black/5 ${current ? "font-semibold" : "font-normal"}`}
                         >
-                          {sub.title}
+                          {page.navLabel || page.title}
                         </Link>
                       </li>
-                    ))}
-                  </ul>
-                </div>
-              </>
-            )}
-          </li>
-        ))}
+                    );
+                  })}
+                </ul>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

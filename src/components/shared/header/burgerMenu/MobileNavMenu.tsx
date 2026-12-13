@@ -4,27 +4,110 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dispatch, SetStateAction, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { navMenuList } from "../NavMenu";
+import { navMenuList, SERVICES_NAV_INDEX } from "../NavMenu";
+import { useTreatmentPages } from "../ServiceNavContext";
 import { handleHomeHashAnchorClick } from "@/utils/homeHashLink";
 
 interface MobileNavMenuProps {
   setIsOpenBurgerMenu: Dispatch<SetStateAction<boolean>>;
 }
 
+const LINK_CLASS =
+  "block py-[18px] text-[16px] font-light leading-[120%] uppercase hover:opacity-80 transition-opacity";
+const DIVIDER = (
+  <div className="h-[1.5px] bg-[linear-gradient(90deg,_#906059_23.92%,_#15100D_99.51%)]" />
+);
+
 export default function MobileNavMenu({
   setIsOpenBurgerMenu,
 }: MobileNavMenuProps) {
   const pathname = usePathname();
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
-  const solutionsItem = navMenuList[2];
+  const treatmentPages = useTreatmentPages();
+  const isOnServicePage = treatmentPages.some(
+    (page) => pathname === `/${page.slug}`,
+  );
+  const [servicesOpen, setServicesOpen] = useState(isOnServicePage);
 
   const closeBurger = () => setIsOpenBurgerMenu(false);
 
   return (
     <nav aria-label="Mobile menu">
       <ul className="flex flex-col gap-2">
-        {navMenuList.map((item) =>
-          item.slug ? (
+        {navMenuList.map((item, i) =>
+          i === SERVICES_NAV_INDEX && treatmentPages.length > 0 ? (
+            <li key={item.title}>
+              <div className="flex items-center justify-between gap-4">
+                <Link
+                  href={item.slug}
+                  onClick={closeBurger}
+                  className={`${LINK_CLASS} flex-1`}
+                >
+                  {item.title}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setServicesOpen((prev) => !prev)}
+                  aria-expanded={servicesOpen}
+                  aria-controls="mobile-services-list"
+                  aria-label="Vis alle behandlinger"
+                  className="p-3 text-[16px] leading-none hover:opacity-80 transition-opacity"
+                >
+                  <span
+                    aria-hidden
+                    className={`inline-block transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
+                  >
+                    ▾
+                  </span>
+                </button>
+              </div>
+              <AnimatePresence initial={false}>
+                {servicesOpen && (
+                  <motion.div
+                    id="mobile-services-list"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{
+                      height: "auto",
+                      opacity: 1,
+                      transition: {
+                        height: { duration: 0.25, ease: [0.25, 0.1, 0.25, 1] },
+                        opacity: { duration: 0.2, delay: 0.05 },
+                      },
+                    }}
+                    exit={{
+                      height: 0,
+                      opacity: 0,
+                      transition: {
+                        height: { duration: 0.2, ease: [0.42, 0, 1, 1] },
+                        opacity: { duration: 0.15 },
+                      },
+                    }}
+                    className="overflow-hidden"
+                  >
+                    <ul className="flex flex-col gap-4 pl-4 pb-5">
+                      {treatmentPages.map((page) => {
+                        const href = `/${page.slug}`;
+                        return (
+                          <li key={page.slug}>
+                            <Link
+                              href={href}
+                              onClick={closeBurger}
+                              aria-current={
+                                pathname === href ? "page" : undefined
+                              }
+                              className={`block text-[14px] leading-[120%] hover:opacity-80 transition-opacity ${pathname === href ? "font-medium" : "font-light"}`}
+                            >
+                              {page.navLabel || page.title}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              {DIVIDER}
+            </li>
+          ) : (
             <li key={item.title}>
               <Link
                 href={item.slug}
@@ -32,85 +115,19 @@ export default function MobileNavMenu({
                   closeBurger();
                   handleHomeHashAnchorClick(e, pathname);
                 }}
-                className="block py-[18px] text-[16px] font-light leading-[120%] uppercase hover:opacity-80 transition-opacity"
+                className={LINK_CLASS}
               >
                 {item.title}
               </Link>
-              <div className="h-[1.5px] bg-[linear-gradient(90deg,_#906059_23.92%,_#15100D_99.51%)]" />
-            </li>
-          ) : (
-            <li key={item.title} className="flex flex-col">
-              <button
-                type="button"
-                onClick={() => setSolutionsOpen((prev) => !prev)}
-                className="flex items-center gap-3 w-full text-[24px] font-medium leading-[120%] uppercase hover:opacity-80 transition-opacity"
-                aria-expanded={solutionsOpen}
-                aria-haspopup="true"
-              >
-                {item.title}
-              </button>
-              <AnimatePresence initial={false}>
-                {solutionsOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{
-                      height: "auto",
-                      opacity: 1,
-                      transition: {
-                        height: {
-                          duration: 0.25,
-                          ease: [0.25, 0.1, 0.25, 1],
-                        },
-                        opacity: {
-                          duration: 0.2,
-                          delay: 0.05,
-                        },
-                      },
-                    }}
-                    exit={{
-                      height: 0,
-                      opacity: 0,
-                      transition: {
-                        height: {
-                          duration: 0.2,
-                          ease: [0.42, 0, 1, 1],
-                        },
-                        opacity: { duration: 0.15 },
-                      },
-                    }}
-                    className="overflow-hidden"
-                  >
-                    <ul className="flex flex-col gap-6 pl-6 pt-6">
-                      {solutionsItem.submenu?.map((sub) => (
-                        <li key={sub.slug}>
-                          <Link
-                            href={sub.slug}
-                            onClick={(e) => {
-                              closeBurger();
-                              handleHomeHashAnchorClick(e, pathname);
-                            }}
-                            className="block text-[20px] font-medium leading-[120%] uppercase hover:opacity-80 transition-opacity"
-                          >
-                            {sub.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {DIVIDER}
             </li>
           ),
         )}
         <li>
-          <Link
-            href="/blog"
-            onClick={closeBurger}
-            className="block py-[18px] text-[16px] font-light leading-[120%] uppercase hover:opacity-80 transition-opacity"
-          >
+          <Link href="/blog" onClick={closeBurger} className={LINK_CLASS}>
             Blog
           </Link>
-          <div className="h-[1.5px] bg-[linear-gradient(90deg,_#906059_23.92%,_#15100D_99.51%)]" />
+          {DIVIDER}
         </li>
       </ul>
     </nav>
