@@ -6,15 +6,18 @@ interface SectionTitleProps {
   children: string;
   className?: string;
   uniqueKey?: string;
+  id?: string;
 }
 
 export default function SectionTitle({
   children,
   className = "",
   uniqueKey,
+  id,
 }: SectionTitleProps) {
   return (
     <motion.h2
+      id={id}
       key={uniqueKey ? `${uniqueKey}-section-title` : undefined}
       initial="hidden"
       whileInView="visible"

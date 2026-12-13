@@ -1,3 +1,4 @@
+import { headingId } from "@/utils/headingId";
 import type { PortableTextComponents } from "@portabletext/react";
 import SectionTitle from "@/components/shared/titles/SectionTitle";
 import Image from "next/image";
@@ -101,7 +102,8 @@ export const getBlogPortableTextComponents = (
         <SectionTitle
           key={key}
           uniqueKey={key}
-          className="not-last:mb-8 not-first:mt-20 text-[24px] lg:text-[32px] font-light leading-[120%]"
+          id={headingId(titleText)}
+          className="scroll-mt-32 not-last:mb-8 not-first:mt-20 text-[24px] lg:text-[32px] font-light leading-[120%]"
         >
           {titleText}
         </SectionTitle>
@@ -288,7 +290,7 @@ export const getBlogPortableTextComponents = (
                 width={width}
                 height={height}
                 sizes={sizes}
-                alt={img.alt || `Photo ${index + 1}`}
+                alt={img.alt || `Boulevard Beauty Salon Horsens, billede ${index + 1}`}
                 className="block w-full h-auto rounded-[12px] mb-3 lg:mb-4 last:mb-0 break-inside-avoid"
               />
             );

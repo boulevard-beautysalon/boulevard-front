@@ -1,9 +1,13 @@
+import { getT } from "@/i18n/server";
 import Link from "next/link";
+import { localizePath } from "@/i18n/config";
 import Button from "@/components/shared/buttons/Button";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
-export default function AllArticles() {
+export default async function AllArticles() {
+  const { t, lang } = await getT();
+  const blogHref = localizePath("/blog", lang);
   return (
     <motion.div
       initial="hidden"
@@ -14,17 +18,17 @@ export default function AllArticles() {
     >
       <div className="flex gap-5 justify-between items-center px-4 py-5 mb-3 xl:mb-0 rounded-[20px] bg-black text-beige">
         <p className="max-w-[240px] xl:max-w-[205px] text-[14px] leading-[120%] font-light">
-          Læs vores blog om hudpleje og behandlinger i Horsens
+          {t.home.blogAll}
         </p>
-        <Link href="/blog" className="hidden xl:block">
+        <Link href={blogHref} className="hidden xl:block">
           <Button variant="beige" className="w-[223px] h-[56px]">
-            Til alle materialer
+            {t.home.toAllArticles}
           </Button>
         </Link>
       </div>
 
-      <Button href="/blog" variant="brown" className="xl:hidden w-full h-14">
-        Til alle materialer
+      <Button href={blogHref} variant="brown" className="xl:hidden w-full h-14">
+        {t.home.toAllArticles}
       </Button>
     </motion.div>
   );

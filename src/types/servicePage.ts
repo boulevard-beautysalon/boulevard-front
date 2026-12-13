@@ -14,10 +14,40 @@ export interface ServicePageLink {
   title: string;
   navLabel?: string;
   slug: string;
+  /** Full link when it is not /{lang}/{slug} (EN menu falling back to Danish pages). */
+  path?: string;
+  bookingUrl?: string | null;
+  /** Danish slug of the page (its own slug for Danish pages); used to group the menu. */
+  groupKey?: string;
+  heroImage?: SanityImage | null;
+  intro?: string;
+}
+
+export type ServicePageGalleryImage = SanityImage & {
+  _key: string;
+  alt?: string;
+  caption?: string;
+  dimensions?: { width: number; height: number } | null;
+};
+
+export interface ServicePageRelatedPost {
+  heroTitle: string;
+  heroDescription?: string;
+  category?: string | null;
+  slug: string;
+  heroDesktopImage?: SanityImage | null;
+  heroMobileImage?: SanityImage | null;
+}
+
+export interface TranslationLink {
+  slug: string;
+  language: "da" | "en";
 }
 
 export interface ServicePage {
   _id: string;
+  language?: "da" | "en";
+  translation?: TranslationLink | null;
   _updatedAt?: string;
   title: string;
   slug: string;
@@ -26,6 +56,7 @@ export interface ServicePage {
   bookingButton?: { label?: string; url?: string };
   heroImage?: SanityImage | null;
   priceTable?: ServicePagePriceRow[];
+  gallery?: ServicePageGalleryImage[] | null;
   whatIsTitle?: string;
   whatIs?: string;
   steps?: string[];
@@ -34,7 +65,7 @@ export interface ServicePage {
   body?: PortableTextBlock[];
   faq?: FaqSection;
   relatedServices?: ServicePageLink[];
-  relatedPosts?: { heroTitle: string; slug: string }[];
+  relatedPosts?: ServicePageRelatedPost[];
   updatedAt?: string;
   seo?: PageSeo | null;
 }

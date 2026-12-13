@@ -11,6 +11,7 @@ import type { FaqItem } from "@/types/faq";
 import type { Metadata } from "next";
 import { getCanonicalUrl } from "@/utils/getCanonicalUrl";
 import { getRobotsMetadata } from "@/utils/getRobotsMetadata";
+import { permanentRedirect } from "next/navigation";
 
 const GAVEKORT_FAQ_ITEMS: FaqItem[] = [
   {
@@ -64,7 +65,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function GavekortPage() {
+export default async function GavekortPage({
+  params,
+}: PageProps<"/[lang]/gavekort">) {
+  // Gift cards are sold in Danish only for now; /en/gavekort goes to the Danish page.
+  if ((await params).lang === "en") permanentRedirect("/gavekort");
+
   const breadcrumbSteps = [
     { label: "Hjem", href: "/" },
     { label: "Gavekort" },

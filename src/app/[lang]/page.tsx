@@ -30,10 +30,16 @@ import { getGoogleReviews } from "@/utils/getGoogleReviews";
 import type { Metadata } from "next";
 import { getMetadataFromSanity } from "@/utils/getMetadataFromSanity";
 import type { PageSeo } from "@/types/page";
+import { toLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]">): Promise<Metadata> {
+  const lang = toLocale((await params).lang);
   const pageData = await fetchSanityData<{ seo: PageSeo | null }>(
     HOME_PAGE_SEO_QUERY,
+    { lang },
   ).catch((error) => {
     console.error("Failed to fetch home page metadata:", error);
     return null;
@@ -41,16 +47,20 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return getMetadataFromSanity({
     seo: pageData?.seo ?? null,
-    path: "/",
+    path: lang === "en" ? "/en" : "/",
+    lang,
   });
 }
 
-export default async function HomePage() {
-  const breadcrumbSteps = [{ label: "Forside", href: "/" }];
-  const services = await fetchSanityData<Service[]>(SERVICES_HOME_QUERY);
+export default async function HomePage({ params }: PageProps<"/[lang]">) {
+  const lang = toLocale((await params).lang);
+  const t = getDictionary(lang);
+  const homePath = lang === "en" ? "/en" : "/";
+  const breadcrumbSteps = [{ label: t.breadcrumbs.home, href: homePath }];
+  const services = await fetchSanityData<Service[]>(SERVICES_HOME_QUERY, { lang });
   const workingHours = await getWorkingHours();
-  const teamMembers = await fetchSanityData<TeamMember[]>(TEAM_MEMBERS_QUERY);
-  const homeFaq = await fetchSanityData<HomeFaq>(HOME_FAQ_QUERY);
+  const teamMembers = await fetchSanityData<TeamMember[]>(TEAM_MEMBERS_QUERY, { lang });
+  const homeFaq = await fetchSanityData<HomeFaq>(HOME_FAQ_QUERY, { lang });
   const results = await fetchSanityData<ResultsData | null>(RESULTS_QUERY);
   const googleReviews = await getGoogleReviews();
 
@@ -58,7 +68,7 @@ export default async function HomePage() {
     <>
       <Breadcrumbs
         steps={breadcrumbSteps}
-        currentPath="/"
+        currentPath={homePath}
         showNav={false}
       />
       <Hero />
@@ -78,7 +88,7 @@ export default async function HomePage() {
       <Suspense fallback={<Loader className="h-[425px]" />}>
         <Reviews reviews={googleReviews} />
       </Suspense>
-      <MarqueeLine variant="black" className="mb-9 lg:mb-[116px]" />
+      <MarqueeLine variant="black" className="mb-9 lg:mb-16" />
       <FaqSchema faqItems={homeFaq?.faq?.items} id="home-faq-schema" />
       <Suspense fallback={<Loader className="h-[425px]" />}>
         <Faq faq={homeFaq?.faq} />

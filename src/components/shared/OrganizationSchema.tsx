@@ -64,7 +64,8 @@ export async function OrganizationSchema() {
         sameAs: [
           GOOGLE_MAPS_URL,
           "https://www.facebook.com/share/17Fr2f9xsW/?mibextid=wwXIfr",
-          "https://www.instagram.com/boulevard.beauty_salon_?igsh=MWE3MDh1YTExaXAwZg==",
+          "https://www.instagram.com/boulevard.beauty_salon_/",
+          "https://www.instagram.com/bodycareroom_horsens/",
         ],
       },
       {
@@ -122,7 +123,8 @@ export async function OrganizationSchema() {
         sameAs: [
           GOOGLE_MAPS_URL,
           "https://www.facebook.com/share/17Fr2f9xsW/?mibextid=wwXIfr",
-          "https://www.instagram.com/boulevard.beauty_salon_?igsh=MWE3MDh1YTExaXAwZg==",
+          "https://www.instagram.com/boulevard.beauty_salon_/",
+          "https://www.instagram.com/bodycareroom_horsens/",
         ],
       },
     ],

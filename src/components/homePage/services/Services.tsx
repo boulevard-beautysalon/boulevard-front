@@ -1,5 +1,8 @@
+import { WaxBeadCluster } from "@/components/shared/decor/WaxBead";
+import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
 import TextRevealCardsSlider from "@/components/homePage/services/TextRevealCardsSlider";
+import { localizePath } from "@/i18n/config";
 import type { Service } from "@/types/service";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
@@ -8,7 +11,8 @@ interface ServicesProps {
   services: Service[];
 }
 
-export default function Services({ services }: ServicesProps) {
+export default async function Services({ services }: ServicesProps) {
+  const { t, lang } = await getT();
   const slides = services
     ?.filter((service) => {
       if (service.hideOnHome === true) return false;
@@ -20,22 +24,22 @@ export default function Services({ services }: ServicesProps) {
       title: service.title,
       description: service.homePageDescription?.trim() ?? "",
       image: service.homePageImage!,
-      link: `/services#${service.slug}`,
+      link: localizePath(`/services#${service.slug}`, lang),
     }));
 
   return (
-    <section id="services" className="pb-20 lg:pb-[116px] scroll-mt-30">
+    <section id="services" className="pb-14 lg:pb-20 scroll-mt-30">
       <Container>
-        <div className="flex flex-col gap-6 md:flex-row md:justify-between md:items-start mb-9 lg:mb-[65px]">
+        <div className="flex flex-col gap-6 md:flex-row md:justify-between md:items-start mb-6 lg:mb-9">
           <motion.h2
             initial="hidden"
             whileInView="visible"
             exit="exit"
             viewport={{ once: true, amount: 0.1 }}
             variants={fadeInAnimation({ scale: 0.95, delay: 0.3, x: -70 })}
-            className="md:max-w-[400px] lg:max-w-[600px] xl:max-w-[787px] font-evolenta text-[28px] lg:text-[48px] leading-[120%] font-normal uppercase text-black"
+            className="md:max-w-[400px] lg:max-w-[600px] xl:max-w-[787px] font-evolenta text-[28px] lg:text-[40px] xl:text-[44px] leading-[115%] font-normal uppercase text-black"
           >
-            Ansigtsbehandling, manicure, lash lift, bryn og voks
+            {t.home.servicesTitle}
           </motion.h2>
           <motion.div
             initial="hidden"
@@ -45,9 +49,9 @@ export default function Services({ services }: ServicesProps) {
             variants={fadeInAnimation({ scale: 0.95, delay: 0.3, x: 70 })}
             className="flex items-center gap-6 max-w-[199px]"
           >
-            <div className="size-4.5 bg-black rounded-full shrink-0" />{" "}
+            <WaxBeadCluster />{" "}
             <p className="text-[14px] lg:text-[14px] leading-[120%] font-normal text-black">
-              Vælg den behandling, der passer til dig
+              {t.home.servicesSubtitle}
             </p>
           </motion.div>
         </div>

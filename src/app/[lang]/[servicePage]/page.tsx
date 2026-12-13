@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs/Breadcrumbs";
 import Faq from "@/components/shared/faq/Faq";
 import { FaqSchema } from "@/components/shared/faq/FaqSchema";
+import ServicePageHero from "@/components/servicePage/ServicePageHero";
 import ServicePageContent from "@/components/servicePage/ServicePageContent";
 import { ServicePageSchema } from "@/components/servicePage/ServicePageSchema";
 import StickyBookingButton from "@/components/servicePage/StickyBookingButton";
@@ -15,47 +16,67 @@ import { fetchSanityData } from "@/utils/fetchSanityData";
 import { formatWorkingHoursDisplay } from "@/utils/formatWorkingHoursDisplay";
 import { getMetadataFromSanity } from "@/utils/getMetadataFromSanity";
 import { getWorkingHours } from "@/utils/getWorkingHours";
+import { localizePath, toLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
 
-interface ServicePageProps {
-  params: Promise<{ servicePage: string }>;
-}
+type ServicePageProps = PageProps<"/[lang]/[servicePage]">;
 
 // Pages created later in Sanity render on first request and are then cached.
 export const dynamicParams = true;
 
-export async function generateStaticParams() {
-  const pages = await fetchSanityData<{ slug: string }[]>(
+export async function generateStaticParams({
+  params,
+}: {
+  params: { lang: string };
+}) {
+  const pages = await fetchSanityData<{ slug: string; language: string }[]>(
     SERVICE_PAGE_SLUGS_QUERY,
   ).catch(() => []);
-  return (pages || []).map((page) => ({ servicePage: page.slug }));
+  return (pages || [])
+    .filter((page) => page.language === params.lang)
+    .map((page) => ({ servicePage: page.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ServicePageProps): Promise<Metadata> {
-  const { servicePage } = await params;
+  const { servicePage, lang: rawLang } = await params;
+  const lang = toLocale(rawLang);
   const page = await fetchSanityData<ServicePage | null>(
     SERVICE_PAGE_BY_SLUG_QUERY,
-    { slug: servicePage },
+    { slug: servicePage, lang },
   ).catch(() => null);
 
   if (!page) return { robots: { index: false, follow: true } };
 
+  const path = localizePath(`/${page.slug}`, lang);
+  const languagePaths: Partial<Record<"da" | "en", string>> = { [lang]: path };
+  if (page.translation?.slug) {
+    languagePaths[page.translation.language] = localizePath(
+      `/${page.translation.slug}`,
+      page.translation.language,
+    );
+  }
+
   // Fall back to the page's own H1/intro, never the homepage title.
   return getMetadataFromSanity({
     seo: page.seo,
-    path: `/${page.slug}`,
+    path,
+    lang,
+    languagePaths,
     defaultTitle: `${page.title} | Boulevard Beauty Salon`,
     defaultDescription: page.intro.slice(0, 160),
   });
 }
 
 export default async function ServiceLandingPage({ params }: ServicePageProps) {
-  const { servicePage } = await params;
+  const { servicePage, lang: rawLang } = await params;
+  const lang = toLocale(rawLang);
+  const t = getDictionary(lang);
 
   const page = await fetchSanityData<ServicePage | null>(
     SERVICE_PAGE_BY_SLUG_QUERY,
-    { slug: servicePage },
+    { slug: servicePage, lang },
   ).catch(() => null);
 
   if (!page) notFound();
@@ -66,22 +87,30 @@ export default async function ServiceLandingPage({ params }: ServicePageProps) {
     : undefined;
 
   const breadcrumbSteps = [
-    { label: "Hjem", href: "/" },
-    { label: "Services", href: "/services" },
-    { label: page.navLabel || page.title, href: `/${page.slug}` },
+    { label: t.breadcrumbs.home, href: localizePath("/", lang) },
+    { label: t.breadcrumbs.services, href: localizePath("/services", lang) },
+    {
+      label: page.navLabel || page.title,
+      href: localizePath(`/${page.slug}`, lang),
+    },
   ];
 
   return (
     <>
       <ServicePageSchema page={page} />
       <FaqSchema faqItems={page.faq?.items} id="service-page-faq-schema" />
-      <Breadcrumbs steps={breadcrumbSteps} currentPath={`/${page.slug}`} />
+      <ServicePageHero page={page} />
+      <Breadcrumbs
+        steps={breadcrumbSteps}
+        currentPath={localizePath(`/${page.slug}`, lang)}
+        className="pb-6 lg:pb-8"
+      />
       <ServicePageContent page={page} hoursLine={hoursLine} />
       <Faq faq={page.faq} />
       {page.bookingButton?.url && (
         <StickyBookingButton
           href={page.bookingButton.url}
-          label={page.bookingButton.label || "Book tid"}
+          label={page.bookingButton.label || t.nav.book}
         />
       )}
     </>

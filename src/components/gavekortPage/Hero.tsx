@@ -8,7 +8,7 @@ export default function Hero() {
   return (
     <section
       id="gavekort-hero"
-      className="relative w-full pt-[160px] lg:pt-[184px] pb-12 lg:pb-20 min-h-[600px] lg:min-h-[720px]"
+      className="relative w-full pt-[140px] lg:pt-[150px] pb-12 lg:pb-20 min-h-[600px] lg:min-h-[720px]"
     >
       <div
         className="absolute -z-10 inset-0 w-full h-full rounded-b-[36px]"
@@ -66,7 +66,7 @@ export default function Hero() {
               opacity: 0.01,
               duration: 1.5,
             })}
-            className="mb-6 lg:mb-8 font-evolenta text-[36px] sm:text-[48px] lg:text-[64px] leading-[110%] font-normal uppercase text-beige"
+            className="mb-6 lg:mb-8 font-evolenta text-[36px] sm:text-[44px] lg:text-[56px] leading-[110%] font-normal uppercase text-beige"
           >
             Gavekort til skønheds&shy;behandlinger i Horsens
           </motion.h1>

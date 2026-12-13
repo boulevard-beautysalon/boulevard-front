@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Container from "../container/Container";
 import { SITE_URL } from "@/lib/siteUrl";
+import { twMerge } from "tailwind-merge";
 
 export interface BreadcrumbStep {
   label: string;
@@ -96,7 +97,10 @@ function Breadcrumbs({
   const current = steps[steps.length - 1]!;
   const breadcrumbSchema = buildBreadcrumbSchema(steps, currentPath);
 
-  const navClass = `relative z-10 pt-5 lg:pt-10 pb-25 lg:pb-[127px] font-montserrat font-light leading-[120%] text-[12px] lg:text-[16px] ${className}`;
+  const navClass = twMerge(
+    "relative z-10 pt-5 lg:pt-10 pb-25 lg:pb-[127px] font-montserrat font-light leading-[120%] text-[12px] lg:text-[16px]",
+    className,
+  );
   const sep = (
     <span className="mx-2 shrink-0 select-none" aria-hidden="true">
       /

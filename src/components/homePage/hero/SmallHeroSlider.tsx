@@ -1,5 +1,6 @@
 "use client";
 
+import { WaxBeadCluster } from "@/components/shared/decor/WaxBead";
 import { useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import Image from "next/image";
@@ -62,12 +63,12 @@ export default function SmallHeroSlider({
         duration: 1.5,
       })}
       className={twMerge(
-        "absolute bottom-[-360px] left-5 xs:left-auto sm:bottom-[-127px] xs:right-5 lg:right-6 z-20 w-[calc(100%-40px)] xs:w-[222px] min-h-[326px] rounded-[18px] overflow-visible",
+        "absolute bottom-[-360px] left-5 xs:left-auto sm:bottom-[-60px] lg:bottom-[-68px] xs:right-5 sm:right-8 lg:right-10 2xl:right-14 z-20 w-[calc(100%-40px)] xs:w-[260px] sm:w-[300px] lg:w-[400px] xl:w-[460px] 2xl:w-[520px] min-h-[326px] rounded-[18px] overflow-visible",
         lightboxOpen && "no-doc-scroll",
       )}
     >
-      <div className="max-w-[168px] mb-11 flex items-center gap-6">
-        <div className="size-4.5 bg-beige rounded-full shrink-0" />{" "}
+      <div className="max-w-[260px] mb-8 lg:mb-10 flex items-center gap-4">
+        <WaxBeadCluster />{" "}
         <p className="text-beige text-[12px] leading-[120%] font-light">
           Professionelle behandlinger med fokus på kvalitet, naturlige
           resultater og individuel tilgang
@@ -78,7 +79,7 @@ export default function SmallHeroSlider({
         <SwiperWrapper
           loop
           breakpoints={HERO_SWIPER_BREAKPOINTS}
-          swiperClassName="h-[222px] w-full xs:w-[222px] rounded-[18px] overflow-hidden"
+          swiperClassName="h-[222px] xs:h-[260px] sm:h-[320px] lg:h-[460px] xl:h-[540px] 2xl:h-[600px] w-full rounded-[18px] overflow-hidden"
           showNavigation
           buttonsPosition="onSlides"
           additionalOptions={HERO_SWIPER_OPTIONS}
@@ -102,7 +103,7 @@ export default function SmallHeroSlider({
                   alt={image.alt}
                   fill
                   className="object-cover rounded-[18px]"
-                  sizes="100vw"
+                  sizes="(max-width: 640px) 100vw, 520px"
                   priority
                   fetchPriority="high"
                   placeholder="blur"

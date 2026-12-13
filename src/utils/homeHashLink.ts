@@ -25,8 +25,10 @@ export function handleHomeHashAnchorClick(
   const hash = url.hash;
   if (!hash) return;
 
-  const isHome = currentPathname === "/" || currentPathname === "";
-  const targetsHome = targetPath === "/";
+  // Home is "/" (Danish) or "/en" (English).
+  const current = currentPathname === "" ? "/" : currentPathname.replace(/\/+$/, "") || "/";
+  const isHome = current === "/" || current === "/en";
+  const targetsHome = targetPath.replace(/\/+$/, "") === (current === "/" ? "" : current) || (current === "/" && targetPath === "/");
   if (!isHome || !targetsHome) return;
 
   e.preventDefault();

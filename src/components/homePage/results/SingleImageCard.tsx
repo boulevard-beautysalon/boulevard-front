@@ -45,7 +45,7 @@ export default function SingleImageCard({
     >
       <Image
         src={src}
-        alt={card.image.alt ?? "Result"}
+        alt={card.image.alt ?? "Resultat fra Boulevard Beauty Salon i Horsens"}
         width={widthPx}
         height={heightPx}
         className="h-full w-full object-cover"

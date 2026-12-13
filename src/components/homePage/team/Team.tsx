@@ -10,7 +10,7 @@ interface TeamProps {
 
 export default function Team({ teamMembers }: TeamProps) {
   return (
-    <section className="pb-25 lg:pb-[88px]">
+    <section className="pb-14 lg:pb-16">
       <Container>
         <motion.div
           key={`home-page-sevices-text-reveal-card-slider}`}
