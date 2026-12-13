@@ -28,7 +28,7 @@ export default function MobileNavMenu({
   const navMenuList = getNavMenuList(t);
   const treatmentPages = useTreatmentPages();
   const isOnServicePage = treatmentPages.some(
-    (page) => pathname === href(`/${page.slug}`),
+    (page) => pathname === (page.path ?? href(`/${page.slug}`)),
   );
   const [servicesOpen, setServicesOpen] = useState(isOnServicePage);
 
@@ -99,7 +99,7 @@ export default function MobileNavMenu({
                           </p>
                           <ul className="flex flex-col gap-3">
                             {group.pages.map((page) => {
-                              const pageHref = href(`/${page.slug}`);
+                              const pageHref = page.path ?? href(`/${page.slug}`);
                               return (
                                 <li key={page.slug}>
                                   <Link

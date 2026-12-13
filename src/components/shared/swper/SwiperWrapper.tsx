@@ -1,4 +1,5 @@
 "use client";
+import WaxBead from "@/components/shared/decor/WaxBead";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 
@@ -107,7 +108,7 @@ export default function SwiperWrapper({
   }, [sideArrows]);
 
   const sideArrowClass =
-    "side-arrow absolute top-1/2 z-[30] size-11 lg:size-[52px] rounded-full flex items-center justify-center pointer-events-auto cursor-pointer transition duration-300 xl:hover:scale-105 disabled:opacity-0 disabled:pointer-events-none";
+    "absolute top-1/2 z-[30] size-12 lg:size-[58px] flex items-center justify-center pointer-events-auto cursor-pointer transition duration-300 xl:hover:scale-105 active:scale-95 disabled:opacity-0 disabled:pointer-events-none";
 
   const syncSlideState = (swiper: SwiperType) => {
     setIsBeginning(swiper.isBeginning);
@@ -144,7 +145,7 @@ export default function SwiperWrapper({
 
   return (
     <>
-      <div ref={wrapRef} className="relative">
+      <div ref={wrapRef} className="relative h-full">
       <Swiper
         key={`${uniqueKey}-swiper`}
         onSwiper={(swiper) => {
@@ -196,7 +197,8 @@ export default function SwiperWrapper({
             className={`${sideArrowClass} left-3 -translate-y-1/2`}
             onClick={handlePrevClick}
           >
-            <ShevronIcon className="-rotate-90 mr-0.5 text-black" />
+            <WaxBead shape={1} className="absolute inset-0 size-full" />
+            <ShevronIcon className="relative -rotate-90 mr-0.5 text-black/75" />
           </button>
           <button
             type="button"
@@ -206,7 +208,8 @@ export default function SwiperWrapper({
             style={nextLeft === null ? undefined : { left: nextLeft }}
             onClick={handleNextClick}
           >
-            <ShevronIcon className="rotate-90 ml-0.5 text-black" />
+            <WaxBead shape={2} className="absolute inset-0 size-full" />
+            <ShevronIcon className="relative rotate-90 ml-0.5 text-black/75" />
           </button>
         </>
       )}
@@ -235,58 +238,26 @@ export default function SwiperWrapper({
               }
               aria-label="Forrige slide"
               className={twMerge(
-                `custom-prev relative z-[30] group size-[54px] rounded-full flex items-center justify-center pointer-events-auto border border-black
-             bg-white disabled:bg-white enabled:bg-black disabled:cursor-default enabled:cursor-pointer transition duration-300 xl:enabled:hover:opacity-80`,
-                buttonsPosition === "onSlides"
-                  ? "scale-60 border-transparent enabled:bg-white/10 enabled:shadow-[inset_0px_4px_12.6px_0px_rgba(255,255,255,0.25)] backdrop-blur-[10px]"
-                  : "",
+                `custom-prev relative z-[30] group flex items-center justify-center pointer-events-auto size-[54px] disabled:opacity-40 disabled:cursor-default enabled:cursor-pointer transition duration-300 xl:enabled:hover:scale-105 enabled:active:scale-95`,
+                buttonsPosition === "onSlides" ? "size-10" : "",
               )}
               onClick={handlePrevClick}
             >
-              {buttonsPosition === "onSlides" ? (
-                <div
-                  className="absolute inset-0 rounded-full pointer-events-none"
-                  style={{
-                    background:
-                      "linear-gradient(270.67deg, #F2F2F2 -9.58%, #C7C7C7 103.45%)",
-                    padding: "1px",
-                    WebkitMask:
-                      "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                    WebkitMaskComposite: "xor",
-                    maskComposite: "exclude",
-                  }}
-                />
-              ) : null}
-              <ShevronIcon className="relative z-[30] -rotate-90 group-enabled:text-white group-disabled:text-black mr-1 pointer-events-auto" />
+              <WaxBead shape={1} className="absolute inset-0 size-full" />
+              <ShevronIcon className="relative z-[30] -rotate-90 text-black/75 mr-1 pointer-events-auto" />
             </button>
             <button
               type="button"
               disabled={infiniteSlideBuffer ? false : isEnd && !loop && !rewind}
               aria-label="Næste slide"
               className={twMerge(
-                `custom-next relative z-[30] group size-[54px] rounded-full flex items-center justify-center pointer-events-auto border border-black
-             bg-white disabled:bg-white enabled:bg-black disabled:cursor-default enabled:cursor-pointer transition duration-300 xl:enabled:hover:opacity-80`,
-                buttonsPosition === "onSlides"
-                  ? "scale-60 border-transparent enabled:bg-white/10 enabled:shadow-[inset_0px_4px_12.6px_0px_rgba(255,255,255,0.25)] backdrop-blur-[10px]"
-                  : "",
+                `custom-next relative z-[30] group flex items-center justify-center pointer-events-auto size-[54px] disabled:opacity-40 disabled:cursor-default enabled:cursor-pointer transition duration-300 xl:enabled:hover:scale-105 enabled:active:scale-95`,
+                buttonsPosition === "onSlides" ? "size-10" : "",
               )}
               onClick={handleNextClick}
             >
-              {buttonsPosition === "onSlides" ? (
-                <div
-                  className="absolute inset-0 rounded-full pointer-events-none"
-                  style={{
-                    background:
-                      "linear-gradient(270.67deg, #F2F2F2 -9.58%, #C7C7C7 103.45%)",
-                    padding: "1px",
-                    WebkitMask:
-                      "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-                    WebkitMaskComposite: "xor",
-                    maskComposite: "exclude",
-                  }}
-                />
-              ) : null}
-              <ShevronIcon className="rotate-90 group-enabled:text-white group-disabled:text-black ml-1 pointer-events-auto" />
+              <WaxBead shape={2} className="absolute inset-0 size-full" />
+              <ShevronIcon className="relative rotate-90 text-black/75 ml-1 pointer-events-auto" />
             </button>
           </div>
         </div>

@@ -12,5 +12,11 @@ export default async function HeaderWithNav() {
     { lang },
   ).catch(() => []);
 
+  // No English service pages yet: show the Danish ones in the EN menu, linking to the Danish URLs.
+  if (lang !== "da" && !servicePages?.length) {
+    const danish = await fetchSanityData<ServicePageLink[]>(SERVICE_PAGES_NAV_QUERY, { lang: "da" }).catch(() => []);
+    return <Header servicePages={(danish || []).map((p) => ({ ...p, path: `/${p.slug}` }))} />;
+  }
+
   return <Header servicePages={servicePages || []} />;
 }

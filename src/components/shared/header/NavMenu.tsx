@@ -253,7 +253,7 @@ export default function NavMenu() {
                         </p>
                         <ul className="flex flex-col gap-1">
                           {group.pages.map((page) => {
-                            const pageHref = href(`/${page.slug}`);
+                            const pageHref = page.path ?? href(`/${page.slug}`);
                             const current = pathname === pageHref;
                             return (
                               <li key={page.slug}>

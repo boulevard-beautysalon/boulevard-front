@@ -53,13 +53,7 @@ export default function WaxBead({
   );
 }
 
-/** Three beads in a small pile, used as a decorative accent. */
+/** One wax bead as a decorative accent next to section intros. */
 export function WaxBeadCluster({ className = "" }: { className?: string }) {
-  return (
-    <span aria-hidden className={twMerge("relative inline-block w-9 h-7 shrink-0", className)}>
-      <WaxBead shape={1} tone="pearl" className="absolute left-0 bottom-0 size-[55%]" />
-      <WaxBead shape={0} className="absolute right-0 bottom-0 size-[62%]" />
-      <WaxBead shape={2} tone="honey" className="absolute left-[24%] top-0 size-[50%]" />
-    </span>
-  );
+  return <WaxBead className={twMerge("size-7 lg:size-8", className)} />;
 }

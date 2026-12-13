@@ -14,6 +14,8 @@ export interface ServicePageLink {
   title: string;
   navLabel?: string;
   slug: string;
+  /** Full link when it is not /{lang}/{slug} (EN menu falling back to Danish pages). */
+  path?: string;
   bookingUrl?: string | null;
   /** Danish slug of the page (its own slug for Danish pages); used to group the menu. */
   groupKey?: string;
