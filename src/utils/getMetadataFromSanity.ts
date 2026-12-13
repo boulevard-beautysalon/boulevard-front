@@ -44,17 +44,17 @@ interface GetMetadataFromSanityParams {
 export function getMetadataFromSanity({
   seo,
   path,
-  defaultTitle = "Boulevard Beauty Salon i Horsens | Hudpleje, manicure, pedicure & bryn",
+  defaultTitle = "Voksbehandling og kosmetolog i Horsens | Boulevard",
   defaultDescription,
   lang = DEFAULT_LOCALE,
   languagePaths,
 }: GetMetadataFromSanityParams): Metadata {
   defaultDescription ??=
     lang === "en"
-      ? "Boulevard Beauty Salon in Horsens offers professional beauty treatments: waxing, facials, manicure, pedicure, lash lift and brows. Book online today."
-      : "Boulevard Beauty Salon i Horsens tilbyder professionelle skønhedsbehandlinger: hudpleje, manicure, pedicure, lash lamination og bryn. Book din tid i dag.";
-  if (lang === "en" && defaultTitle.startsWith("Boulevard Beauty Salon i Horsens |")) {
-    defaultTitle = "Boulevard Beauty Salon Horsens | Waxing, nails, brows & facials";
+      ? "Waxing and facials in Horsens: full body wax, deep cleansing, peels and HydraFacial. Also manicure, brows and lashes. Book online at Boulevard."
+      : "Voks og kosmetolog i Horsens: voksbehandling af hele kroppen, ansigtsrens, peeling og hydrafacial. Også negle, bryn og vipper. Book online.";
+  if (lang === "en" && defaultTitle === "Voksbehandling og kosmetolog i Horsens | Boulevard") {
+    defaultTitle = "Waxing and facials in Horsens | Boulevard Beauty Salon";
   }
   const canonicalUrl = getCanonicalUrl(path);
   const metaTitle = seo?.metaTitle || defaultTitle;

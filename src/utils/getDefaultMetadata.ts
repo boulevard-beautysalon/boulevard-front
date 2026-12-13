@@ -9,9 +9,9 @@ export function getDefaultMetadata(path: string = "/"): Metadata {
 
   return {
     title:
-      "Boulevard Beauty Salon i Horsens | Hudpleje, manicure, pedicure & bryn",
+      "Voksbehandling og kosmetolog i Horsens | Boulevard",
     description:
-      "Boulevard Beauty Salon i Horsens tilbyder professionelle skønhedsbehandlinger: hudpleje, manicure, pedicure, lash lamination og bryn. Book din tid i dag.",
+      "Voks og kosmetolog i Horsens: voksbehandling af hele kroppen, ansigtsrens, peeling og hydrafacial. Også negle, bryn og vipper. Book online.",
     robots: getRobotsMetadata(path),
     alternates: {
       canonical: canonicalUrl,
@@ -19,9 +19,9 @@ export function getDefaultMetadata(path: string = "/"): Metadata {
     },
     openGraph: {
       title:
-        "Boulevard Beauty Salon i Horsens | Hudpleje, manicure, pedicure & bryn",
+        "Voksbehandling og kosmetolog i Horsens | Boulevard",
       description:
-        "Boulevard Beauty Salon i Horsens tilbyder professionelle skønhedsbehandlinger: hudpleje, manicure, pedicure, lash lamination og bryn. Book din tid i dag.",
+        "Voks og kosmetolog i Horsens: voksbehandling af hele kroppen, ansigtsrens, peeling og hydrafacial. Også negle, bryn og vipper. Book online.",
       images: [
         {
           url: `${SITE_URL}/opengraph-image.jpg`,

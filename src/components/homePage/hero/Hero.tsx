@@ -54,7 +54,7 @@ export default function Hero() {
             opacity: 0.01,
             duration: 1.5,
           })}
-          className="max-w-[430px] sm:max-w-[517px] mb-9 font-evolenta text-[40px] lg:text-[72px] leading-[120%] font-normal uppercase text-beige"
+          className="max-w-[430px] sm:max-w-[560px] lg:max-w-[640px] mb-9 font-evolenta text-[40px] lg:text-[72px] leading-[120%] font-normal uppercase text-beige"
         >
           {t.home.heroTitle}
         </motion.h1>
