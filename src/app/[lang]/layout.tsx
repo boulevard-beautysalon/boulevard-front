@@ -58,8 +58,9 @@ export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
 
-/** Only /da (rewritten from "/") and /en exist. */
-export const dynamicParams = false;
+// Only /da (rewritten from "/") and /en exist: the layout calls notFound() for any
+// other value. Do NOT set `dynamicParams = false` here: it is inherited by child
+// routes and made every service page that was not prerendered return 404.
 
 const GTM_ID = "GTM-5TTTZH5S";
 

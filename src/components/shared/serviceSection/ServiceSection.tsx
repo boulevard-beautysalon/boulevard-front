@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { SanityImageSource } from "@sanity/image-url";
 import * as motion from "motion/react-client";
 import Button from "@/components/shared/buttons/Button";
@@ -29,11 +30,16 @@ export interface ServiceSectionProps {
   service: Service;
   /** Перша секція в списку services — без додаткового margin-top; для інших — відступ між блоками */
   isFirst?: boolean;
+  /** Treatment page for this service ("Læs mere"), if there is one. */
+  pageHref?: string | null;
+  pageLabel?: string;
 }
 
 export default function ServiceSection({
   service,
   isFirst = false,
+  pageHref,
+  pageLabel,
 }: ServiceSectionProps) {
   const side = service.desktopImageSide ?? "left";
 
@@ -121,6 +127,23 @@ export default function ServiceSection({
                 <Button href={btn.url} variant="black" className="w-full">
                   {btn.label}
                 </Button>
+              </motion.div>
+            ) : null}
+            {pageHref ? (
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                exit="exit"
+                viewport={VIEWPORT}
+                variants={fadeInAnimation({ y: 12, delay: 0.26 })}
+                className="mt-3"
+              >
+                <Link
+                  href={pageHref}
+                  className="glass-shimmer flex w-full items-center justify-center rounded-full border border-[#1d1a18]/20 bg-white/70 px-6 py-4 text-[12px] uppercase tracking-[0.06em] text-[#1d1a18] transition-colors hover:bg-white"
+                >
+                  {pageLabel ?? "Læs mere"} →
+                </Link>
               </motion.div>
             ) : null}
           </div>
