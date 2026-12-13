@@ -19,9 +19,9 @@ interface FooterWordmark3DProps {
   vertical?: boolean;
 }
 
-/** Dark brushed graphite: the silver gradient Christina liked, in dark tones for the light footer. */
+/** Shimmering silver-white (the version Christina liked), on the dark band. */
 const SILVER =
-  "linear-gradient(100deg, #4a4542 0%, #1f1c1a 18%, #77716c 34%, #2a2624 48%, #5e5853 62%, #1d1a18 78%, #6a645f 100%)";
+  "linear-gradient(100deg, #ffffff 0%, #f1f0ee 18%, #c9c5c0 34%, #ffffff 48%, #d8d4cf 62%, #fbfaf9 78%, #cdc8c2 100%)";
 
 /**
  * The big silver BOULEVARD wordmark on the black footer band.
@@ -89,7 +89,7 @@ export default function FooterWordmark3D({
       style={{
         backgroundImage: SILVER,
         fontSize: "17cqw",
-        filter: "drop-shadow(0 1px 0 rgba(255,255,255,0.6)) drop-shadow(0 10px 22px rgba(30,25,20,0.18))",
+        filter: "drop-shadow(0 2px 1px rgba(0,0,0,0.45)) drop-shadow(0 12px 28px rgba(0,0,0,0.35))",
       }}
     >
       {text}

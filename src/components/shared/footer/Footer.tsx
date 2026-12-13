@@ -20,9 +20,10 @@ import { getT } from "@/i18n/server";
 import { localizePath } from "@/i18n/config";
 
 /**
- * Light footer in the original layout (info, socials + blog button, spatulas,
- * the hand with the device crossing the big word at the letter O, credits).
- * Only the big BOULEVARD is new: dark brushed-graphite gradient text.
+ * Footer in two parts, in the original layout:
+ * - light top: info columns, socials + blog button, spatulas photo;
+ * - dark band: the big shimmering silver BOULEVARD across the full width,
+ *   with the gloved hand + device crossing it at the letter O, and the credits.
  */
 export default async function Footer() {
   const { t, lang } = await getT();
@@ -32,56 +33,17 @@ export default async function Footer() {
   return (
     <footer className="relative overflow-hidden">
       <MarqueeLine className="" />
+
+      {/* Light top */}
       <Container className="relative">
-        <FooterWordmark3D
-          text="Boulevard"
-          vertical
-          className="lg:hidden absolute -z-20 top-[21px] right-0 w-[73px] h-[559px] pointer-events-none"
-        />
-
-        <FooterWordmark3D
-          text="Boulevard"
-          className="hidden lg:block absolute -z-20 bottom-[-6px] left-[-3px] xl:left-[-11px] lg:w-[1024px] xl:w-[1291px] pointer-events-none"
-        />
-
         <div className="lg:hidden absolute -z-10 top-[-71px] right-[68px] w-[186px] h-[259px] pointer-events-none">
-          <Image
-            src="/images/footer/spatulas.webp"
-            alt=""
-            fill
-            className="object-cover"
-          />
+          <Image src="/images/footer/spatulas.webp" alt="" fill className="object-cover" />
         </div>
-
         <div className="hidden lg:block absolute top-[-71px] right-[-188px] w-[354px] h-[313px] pointer-events-none">
-          <Image
-            src="/images/footer/spatulas-desk.webp"
-            alt=""
-            fill
-            className="-z-10 object-cover"
-          />
+          <Image src="/images/footer/spatulas-desk.webp" alt="" fill className="-z-10 object-cover" />
         </div>
 
-        <div className="lg:hidden absolute -z-10 bottom-0 right-0 w-[341px] h-[418px] pointer-events-none">
-          <Image
-            src="/images/footer/hand-mob.webp"
-            alt=""
-            fill
-            className="object-cover"
-          />
-        </div>
-
-        {/* The hand crosses in front of the word, at the letter O */}
-        <div className="hidden lg:block absolute -z-10 left-[-16px] bottom-3 xl:bottom-0 xl:left-[0px] w-[666px] h-[522px] pointer-events-none">
-          <Image
-            src="/images/footer/hand.webp"
-            alt=""
-            fill
-            className="object-cover"
-          />
-        </div>
-
-        <div className="flex flex-col lg:flex-row-reverse lg:justify-end gap-[54px] pt-25 lg:pt-[116px] pb-[127px] lg:pb-[227px]">
+        <div className="flex flex-col lg:flex-row-reverse lg:justify-end gap-[54px] pt-25 lg:pt-[116px] pb-[150px] sm:pb-[180px] lg:pb-[230px]">
           <div className="flex flex-col gap-[54px] lg:flex-row ">
             <div className="lg:w-[118px]">
               <h2 className="text-[14px] leading-[120%] font-light font-evolenta mb-3.5">
@@ -150,37 +112,65 @@ export default async function Footer() {
             </Button>
           </div>
         </div>
-
-        <div className="absolute bottom-8 lg:bottom-13 xl:bottom-18 left-5 lg:left-auto lg:right-4 xl:right-7 lg:scale-85 xl:scale-100">
-          <p className="mb-3 text-[8px] leading-[120%] font-medium uppercase">
-            Created by:
-          </p>
-          <a
-            href={CREDIT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 mb-1"
-          >
-            <Image
-              src="/images/footer/webbond-planet.webp"
-              alt=""
-              width={22}
-              height={22}
-              className="size-[22px]"
-            />
-            <Image
-              src="/images/footer/webbond-wordmark-dark.webp"
-              alt="WEBBOND"
-              width={76}
-              height={9}
-              className="h-[9px] w-auto"
-            />
-          </a>
-          <a href={CODE_SITE_URL} target="_blank" rel="noopener noreferrer">
-            <CodeSiteIcon />
-          </a>
-        </div>
       </Container>
+
+      {/* Dark band with the word; the hand rises from it into the light part */}
+      <div className="relative bg-[#1d1a18] text-white">
+        <Container className="relative pt-8 lg:pt-10 pb-24 lg:pb-16">
+          <FooterWordmark3D text="Boulevard" className="relative z-20" />
+
+          {/* soft light behind the black glove */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute z-0 left-[-4%] bottom-0 w-[55%] lg:w-[48%] aspect-[2/1] rounded-t-full bg-[radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.14),rgba(255,255,255,0)_70%)]"
+          />
+          {/* hand at the letter O: the pen rises into the light part, the letters run over the glove */}
+          <div className="pointer-events-none absolute z-10 left-[-8%] lg:left-[-30px] xl:left-[-40px] bottom-[-18px] lg:bottom-[-30px] w-[62%] sm:w-[48%] lg:w-[520px] xl:w-[666px] aspect-[666/522]">
+            <Image
+              src="/images/footer/hand.webp"
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 60vw, 666px"
+              className="object-contain object-bottom"
+            />
+          </div>
+
+          <div className="absolute z-30 bottom-6 lg:bottom-6 right-5 lg:right-6 text-right">
+            <p className="mb-2 text-[8px] leading-[120%] font-medium uppercase text-white/60">
+              Created by:
+            </p>
+            <a
+              href={CREDIT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-end gap-1.5 mb-1"
+            >
+              <Image
+                src="/images/footer/webbond-planet.webp"
+                alt=""
+                width={22}
+                height={22}
+                className="size-[22px]"
+              />
+              <Image
+                src="/images/footer/webbond-wordmark.webp"
+                alt="WEBBOND"
+                width={76}
+                height={9}
+                className="h-[9px] w-auto"
+              />
+            </a>
+            <a
+              href={CODE_SITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block invert"
+            >
+              <CodeSiteIcon />
+            </a>
+          </div>
+        </Container>
+      </div>
     </footer>
   );
 }
