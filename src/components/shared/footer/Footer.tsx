@@ -48,7 +48,7 @@ export default async function Footer() {
       <div className="relative">
         {/* Light top */}
         <Container className="relative z-20">
-          <div className="grid gap-8 sm:gap-10 sm:grid-cols-2 lg:pl-[34%] xl:grid-cols-3 lg:gap-x-10 pt-10 lg:pt-14 pb-[26vw] sm:pb-[24vw] lg:pb-12 lg:min-h-[min(27vw,440px)]">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-8 xl:gap-x-14 lg:pl-[38%] pt-10 lg:pt-14 pb-[30vw] sm:pb-[26vw] lg:pb-14">
             <div className="flex flex-col gap-6">
               <div>
                 <h2 className={heading}>{t.footer.hours}</h2>
@@ -110,9 +110,9 @@ export default async function Footer() {
               </ul>
             </div>
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
               <h2 className={heading}>{t.footer.blog}</h2>
-              <Button href={localizePath("/blog", lang)} className="w-full sm:w-[200px] h-[48px]">
+              <Button href={localizePath("/blog", lang)} className="w-full sm:w-[220px] lg:w-full max-w-[260px] h-[48px] text-[11px] lg:text-[12px] whitespace-nowrap">
                 {t.footer.readBlog} →
               </Button>
             </div>
@@ -122,20 +122,23 @@ export default async function Footer() {
         {/* Dark band with the word */}
         <div className="relative bg-[#1d1a18] text-white">
           <Container className="relative pt-6 lg:pt-8">
-            {/* Word + hand: the hand stands at the left like in the original design
-                (52% of the word's width, bottom on the word's bottom), the pen
-                rising over the letter O into the light part above. */}
+            {/* Word + hand, as in the original design: the gloved hand with the
+                pen stands BEHIND the word at the left, so it peeks out above
+                the letter O like a little cap and fills the empty left side. */}
             <div className="relative">
-              <FooterWordmark3D text="Boulevard" className="relative z-0" />
-              <div aria-hidden className="pointer-events-none absolute left-0 bottom-0 z-10 w-[52%] aspect-[1332/1044]">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute left-[1%] bottom-[18%] z-0 w-[52%] aspect-[1332/1044] [mask-image:linear-gradient(to_top,transparent_10%,#000_32%)] [-webkit-mask-image:linear-gradient(to_top,transparent_10%,#000_32%)]"
+              >
                 <Image
                   src="/images/footer/hand.webp"
                   alt=""
                   fill
-                  sizes="(max-width: 1024px) 52vw, 830px"
+                  sizes="(max-width: 1024px) 52vw, 940px"
                   className="object-contain object-bottom"
                 />
               </div>
+              <FooterWordmark3D text="Boulevard" className="relative z-10" />
             </div>
 
             {/* credits + legal */}
@@ -149,13 +152,13 @@ export default async function Footer() {
                 ))}
                 <CookieSettingsLink className={`text-white/80 uppercase ${link}`} />
               </nav>
-              <div className="flex items-center gap-4">
-                <a href={CREDIT_URL} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2 ${link}`}>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a href={CREDIT_URL} target="_blank" rel="noopener noreferrer" className={`flex shrink-0 items-center gap-2 whitespace-nowrap ${link}`}>
                   <span>Created by</span>
-                  <Image src="/images/footer/webbond-planet.webp" alt="" width={22} height={22} className="size-[22px]" />
-                  <Image src="/images/footer/webbond-wordmark.webp" alt="WEBBOND" width={76} height={9} className="h-[9px] w-auto" />
+                  <Image src="/images/footer/webbond-planet.webp" alt="" width={22} height={22} className="size-[22px] shrink-0" />
+                  <Image src="/images/footer/webbond-wordmark.webp" alt="WEBBOND" width={76} height={9} className="block h-[9px] w-[76px] shrink-0" />
                 </a>
-                <a href={CODE_SITE_URL} target="_blank" rel="noopener noreferrer" className={`inline-block invert ${link}`}>
+                <a href={CODE_SITE_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex shrink-0 invert ${link}`}>
                   <CodeSiteIcon />
                 </a>
               </div>

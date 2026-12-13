@@ -1,3 +1,4 @@
+import { WaxBeadCluster } from "@/components/shared/decor/WaxBead";
 import Container from "@/components/shared/container/Container";
 import FaqList from "@/components/shared/faq/FaqList";
 import type { FaqSection } from "@/types/faq";
@@ -93,7 +94,7 @@ export default function Faq({ faq }: FaqProps) {
           </h2>
           {description && (
             <div className="flex items-center gap-6 lg:gap-[55px] max-w-[280px] md:max-w-[340px] lg:max-w-[460px]">
-              <div className="size-4.5 rounded-full metal-silver shrink-0" />
+              <WaxBeadCluster />
               <p>{description}</p>
             </div>
           )}

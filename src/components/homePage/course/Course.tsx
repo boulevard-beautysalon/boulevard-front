@@ -1,3 +1,4 @@
+import { WaxBeadCluster } from "@/components/shared/decor/WaxBead";
 import { getT } from "@/i18n/server";
 import Button from "@/components/shared/buttons/Button";
 import Container from "@/components/shared/container/Container";
@@ -80,7 +81,7 @@ export default async function Course() {
           className="flex flex-col gap-8 sm:gap-5 sm:flex-row"
         >
           <div className="relative sm:w-[267px]">
-            <div className="absolute top-6 right-6 z-10 size-4.5 metal-silver rounded-full shrink-0" />
+            <WaxBeadCluster className="absolute top-5 right-5 z-10" />
             <div className="relative rounded-t-[20px] rounded-b-[40px] bg-white/10 shadow-[inset_0px_4px_12.6px_rgba(255,255,255,0.12)] backdrop-blur-[2px]">
               <div
                 className="absolute inset-0 rounded-t-[20px] rounded-b-[40px] pointer-events-none"

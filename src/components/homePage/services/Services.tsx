@@ -1,3 +1,4 @@
+import { WaxBeadCluster } from "@/components/shared/decor/WaxBead";
 import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
 import TextRevealCardsSlider from "@/components/homePage/services/TextRevealCardsSlider";
@@ -48,7 +49,7 @@ export default async function Services({ services }: ServicesProps) {
             variants={fadeInAnimation({ scale: 0.95, delay: 0.3, x: 70 })}
             className="flex items-center gap-6 max-w-[199px]"
           >
-            <div className="size-4.5 metal-silver rounded-full shrink-0" />{" "}
+            <WaxBeadCluster />{" "}
             <p className="text-[14px] lg:text-[14px] leading-[120%] font-normal text-black">
               {t.home.servicesSubtitle}
             </p>

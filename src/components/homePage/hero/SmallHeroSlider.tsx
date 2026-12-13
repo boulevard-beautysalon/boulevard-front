@@ -1,5 +1,6 @@
 "use client";
 
+import { WaxBeadCluster } from "@/components/shared/decor/WaxBead";
 import { useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import Image from "next/image";
@@ -67,7 +68,7 @@ export default function SmallHeroSlider({
       )}
     >
       <div className="max-w-[168px] mb-11 flex items-center gap-6">
-        <div className="size-4.5 metal-silver rounded-full shrink-0" />{" "}
+        <WaxBeadCluster />{" "}
         <p className="text-beige text-[12px] leading-[120%] font-light">
           Professionelle behandlinger med fokus på kvalitet, naturlige
           resultater og individuel tilgang

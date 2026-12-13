@@ -1,3 +1,4 @@
+import { WaxBeadCluster } from "@/components/shared/decor/WaxBead";
 import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
 import Image from "next/image";
@@ -48,7 +49,7 @@ export default async function Reviews({ reviews }: ReviewsProps) {
             viewport={{ once: true, amount: 0.1 }}
             variants={fadeInAnimation({ delay: 0.4, duration: 1, x: 30 })}
           >
-            <div className="size-4.5 rounded-full metal-silver shrink-0" />
+            <WaxBeadCluster />
             <p className="text-[14px] leading-[120%] font-light text-black">
               {t.home.reviewsTitle}
             </p>

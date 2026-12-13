@@ -44,7 +44,7 @@ export default function Header({ servicePages = [] }: HeaderProps) {
           }`}
           aria-hidden
         />
-        <div className="relative z-10 mx-auto flex h-[72px] lg:h-[84px] max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-5 lg:px-10">
+        <div className="relative z-10 mx-auto flex h-[72px] lg:h-[84px] max-w-[1800px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-10 2xl:px-14">
           <Link
             href={href("/#hero")}
             className="relative z-50 shrink-0 px-2.5 sm:px-3 py-1.5 outline-none font-evolenta text-[18px] min-[400px]:text-[20px] lg:text-[28px] leading-none font-normal uppercase tracking-[0.06em]"
