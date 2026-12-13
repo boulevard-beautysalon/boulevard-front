@@ -9,7 +9,7 @@ import { BOT_UA, classifyChannel, deviceOf } from "@/lib/analytics/channels";
  */
 export const dynamic = "force-dynamic";
 
-const KINDS = new Set(["booking", "course", "gift", "instagram", "email", "phone", "maps"]);
+const KINDS = new Set(["booking", "booked", "course", "gift", "instagram", "email", "phone", "maps"]);
 const s = (v: unknown, max = 300): string | null =>
   typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null;
 

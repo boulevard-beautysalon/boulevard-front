@@ -4,33 +4,36 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { localeFromPathname, stripLocale } from "@/i18n/config";
 import { onConsentChange, readConsent } from "@/components/shared/consent/consentStore";
+import { ANALYTICS } from "@/lib/analytics/config";
 
 /**
  * First-party, cookieless stats for the /admin dashboard:
  * - one "visit" per tab with its source (referrer, UTM tags, ad click id),
  * - page count per visit (soft navigations),
- * - clicks on booking (Planway), course, gift card, Instagram, email and map links.
+ * - clicks on booking, course, gift card, Instagram, email and map links,
+ * - confirmed bookings: the booking system sends the client to /tak, which asks the
+ *   site's other open tabs (BroadcastChannel, no storage) which visit the booking
+ *   came from,
+ * - gift card sales: the visit id is passed to Stripe as client_reference_id and the
+ *   Stripe webhook records the sale with its channel.
  *
  * Nothing identifying is stored: the visit id is random and kept in memory, so a
  * visit ends with the tab. Only if the visitor allowed statistics cookies is the id
  * kept in sessionStorage, so a reload or a new tab keeps the original source.
- * Booking clicks are also pushed to the GTM dataLayer (event "book_click") for GA4/Ads.
+ * Booking clicks and bookings are also pushed to the GTM dataLayer
+ * ("book_click", "booking_confirmed") for GA4 / Ads conversions.
  */
 const ENDPOINT = "/api/t";
 const SS_KEY = "bv-visit";
+const CHANNEL = "bv-stats";
 const VISIT_TIMEOUT_MS = 30 * 60 * 1000;
+const BOOKING_MATCH_MS = 3 * 60 * 60 * 1000;
 const CLICK_IDS = ["gclid", "gbraid", "wbraid", "fbclid", "ttclid", "msclkid"];
-const NON_SERVICE_ROOTS = new Set(["", "services", "blog", "gavekort", "search", "privatlivspolitik", "cookiepolitik", "handelsbetingelser"]);
-
-/** Planway subdomain → service group, for booking links outside a service page. */
-const PLANWAY_GROUPS: Record<string, string> = {
-  "body-care": "Voks / ansigt / krop (Body Care)",
-  manicure: "Negle (Ionela)",
-  "lume-nails": "Negle (Anna)",
-  "katia-breslavets": "Bryn & vipper (Katya)",
-};
+const NON_SERVICE_ROOTS = new Set(ANALYTICS.nonServiceRoots);
 
 let visitId: string | null = null;
+let lastBooking: { service: string | null; at: number } | null = null;
+let bookingRecorded = false; // one booking per thank-you page load
 
 function send(payload: Record<string, unknown>) {
   const body = JSON.stringify(payload);
@@ -42,15 +45,18 @@ function send(payload: Record<string, unknown>) {
   fetch(ENDPOINT, { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(() => {});
 }
 
+function pushDataLayer(event: Record<string, unknown>) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(event);
+}
+
 function randomId() {
   const a = new Uint8Array(12);
   crypto.getRandomValues(a);
   return Array.from(a, (b) => b.toString(36).padStart(2, "0")).join("").slice(0, 20);
 }
 
-function canPersist() {
-  return !!readConsent()?.statistics;
-}
+const canPersist = () => !!readConsent()?.statistics;
 
 function storedVisit(): string | null {
   if (!canPersist()) return null;
@@ -77,9 +83,9 @@ function linkKind(url: URL): string | null {
   const host = url.hostname.replace(/^www\./, "");
   if (url.protocol === "mailto:") return "email";
   if (url.protocol === "tel:") return "phone";
-  if (host.endsWith("planway.com")) return "booking";
-  if (host.endsWith("learnwax.eu")) return "course";
-  if (host === "buy.stripe.com" || host === "checkout.stripe.com") return "gift";
+  if (ANALYTICS.bookingHost.test(host)) return "booking";
+  if (ANALYTICS.courseHost.test(host)) return "course";
+  if (ANALYTICS.paymentHosts.includes(host)) return "gift";
   if (host.endsWith("instagram.com")) return "instagram";
   if (host === "maps.app.goo.gl" || host.startsWith("maps.google.") || (/^google\./.test(host) && url.pathname.startsWith("/maps")))
     return "maps";
@@ -91,19 +97,56 @@ function serviceFor(a: Element, url: URL, path: string): string | null {
   if (tagged) return tagged;
   const root = stripLocale(path).split("/")[1] ?? "";
   if (!NON_SERVICE_ROOTS.has(root)) return `/${root}`; // a service page
-  const sub = url.hostname.split(".")[0];
-  if (url.hostname.endsWith("planway.com")) return PLANWAY_GROUPS[sub] ?? sub;
+  if (ANALYTICS.bookingHost.test(url.hostname)) {
+    const sub = url.hostname.split(".")[0];
+    return ANALYTICS.bookingGroups[sub] ?? sub;
+  }
   return null;
+}
+
+const isThankYou = (path: string) => stripLocale(path) === ANALYTICS.thankYouPath;
+
+/** On the thank-you page: find the visit that the booking came from, then record the booking. */
+function recordBooking() {
+  if (bookingRecorded) return;
+  bookingRecorded = true;
+  const q = new URLSearchParams(window.location.search);
+  const group = q.get("m");
+  const fallbackService = group ? (ANALYTICS.bookingGroups[group] ?? group) : null;
+  const finish = (id: string | null, service: string | null) => {
+    const sv = service ?? fallbackService;
+    send({ t: "click", id: id ?? randomId(), k: "booked", sv, h: group ?? "", p: window.location.pathname });
+    pushDataLayer({ event: "booking_confirmed", service: sv ?? "" });
+  };
+  const stored = storedVisit();
+  if (typeof BroadcastChannel === "undefined") return finish(stored, null);
+  const bc = new BroadcastChannel(CHANNEL);
+  let best: { id: string; service: string | null; at: number } | null = null;
+  bc.onmessage = (e) => {
+    const d = e.data as { type?: string; id?: string; service?: string | null; at?: number };
+    if (d?.type === "here" && d.id && typeof d.at === "number" && (!best || d.at > best.at)) {
+      best = { id: d.id, service: d.service ?? null, at: d.at };
+    }
+  };
+  bc.postMessage({ type: "who" });
+  window.setTimeout(() => {
+    bc.close();
+    const found = best as { id: string; service: string | null } | null;
+    finish(found?.id ?? stored, found?.service ?? null);
+  }, 600);
 }
 
 export default function Tracker() {
   const pathname = usePathname();
   const lastPath = useRef<string | null>(null);
 
-  // Start (or resume) the visit once per tab.
   useEffect(() => {
     if (navigator.webdriver) return;
-    if (!visitId) {
+    const thankYou = isThankYou(window.location.pathname);
+
+    // Start (or resume) the visit once per tab. The thank-you page is reached from the
+    // booking system, so it never starts a visit of its own.
+    if (!visitId && !thankYou) {
       const resumed = storedVisit();
       if (resumed) {
         visitId = resumed;
@@ -132,6 +175,18 @@ export default function Tracker() {
       }
       touchVisit();
     }
+    if (thankYou) recordBooking();
+
+    // Answer the thank-you page in another tab: "this visit clicked Book recently".
+    let bc: BroadcastChannel | null = null;
+    if (!thankYou && typeof BroadcastChannel !== "undefined") {
+      bc = new BroadcastChannel(CHANNEL);
+      bc.onmessage = (e) => {
+        if ((e.data as { type?: string })?.type !== "who" || !visitId || !lastBooking) return;
+        if (Date.now() - lastBooking.at > BOOKING_MATCH_MS) return;
+        bc?.postMessage({ type: "here", id: visitId, service: lastBooking.service, at: lastBooking.at });
+      };
+    }
     const off = onConsentChange(() => touchVisit());
 
     const onClick = (e: MouseEvent) => {
@@ -150,14 +205,20 @@ export default function Tracker() {
       send({ t: "click", id: visitId, k: kind, sv: service, h: url.hostname + url.pathname, p: window.location.pathname });
       touchVisit();
       if (kind === "booking") {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: "book_click", service: service ?? "", booking_host: url.hostname });
+        lastBooking = { service, at: Date.now() };
+        pushDataLayer({ event: "book_click", service: service ?? "", booking_host: url.hostname });
+      }
+      if (kind === "gift" && url.hostname === "buy.stripe.com" && !url.searchParams.has("client_reference_id")) {
+        // Lets the Stripe webhook attribute the sale to this visit's channel.
+        url.searchParams.set("client_reference_id", visitId);
+        a.href = url.toString();
       }
     };
     document.addEventListener("click", onClick, true);
     document.addEventListener("auxclick", onClick, true);
     return () => {
       off();
+      bc?.close();
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("auxclick", onClick, true);
     };

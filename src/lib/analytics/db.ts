@@ -88,6 +88,22 @@ export function ensureSchema(): Promise<void> {
         created_at timestamptz not null default now()
       );
 
+      create table if not exists bv_sales (
+        id text primary key,
+        at timestamptz not null default now(),
+        visit_id text,
+        kind text not null,
+        amount numeric(12,2) not null,
+        currency text,
+        channel text
+      );
+      create index if not exists bv_sales_at_idx on bv_sales (at);
+
+      create table if not exists bv_settings (
+        key text primary key,
+        value text
+      );
+
       create table if not exists bv_results (
         id bigserial primary key,
         month date not null,

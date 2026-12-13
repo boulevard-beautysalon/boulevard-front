@@ -4,7 +4,8 @@ import { adminPassword, isAdmin } from "@/lib/analytics/auth";
 import { databaseUrl } from "@/lib/analytics/db";
 import { PERIODS, demoReport, loadReport, rangeFor, type Report } from "@/lib/analytics/report";
 import BarChart from "./BarChart";
-import { addResult, addSpend, deleteResult, deleteSpend, login, logout } from "./actions";
+import { addResult, addSpend, deleteResult, deleteSpend, login, logout, setAvgTicket } from "./actions";
+import { ANALYTICS } from "@/lib/analytics/config";
 
 export const dynamic = "force-dynamic";
 
@@ -13,11 +14,12 @@ const nf1 = new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 1 });
 const kr = (v: number) => `${nf.format(Math.round(v))} kr`;
 const pct = (a: number, b: number) => (b > 0 ? `${nf1.format((a / b) * 100)}%` : "—");
 const per = (spend: number, count: number) => (spend > 0 && count > 0 ? kr(spend / count) : "—");
+const roas = (revenue: number, spend: number) => (spend > 0 ? `${nf1.format(revenue / spend)}×` : "—");
 
 const KIND_LABELS: Record<string, string> = {
   instagram: "Instagram",
   course: "Курс воскової депіляції (learnwax.eu)",
-  gift: "Оплата подарункового сертифіката",
+  gift: "Клік «Купити сертифікат»",
   email: "Email",
   phone: "Телефон",
   maps: "Маршрут на карті",
@@ -32,7 +34,7 @@ function serviceLabel(s: string) {
 
 const card = "rounded-[16px] border border-[#e3e3df] bg-white p-5";
 const th = "px-3 py-2 text-left text-[11px] font-medium uppercase tracking-[0.05em] text-[#666]";
-const td = "px-3 py-2 align-top tabular-nums";
+const td = "px-3 py-2 align-top tabular-nums whitespace-nowrap";
 const input = "h-10 rounded-[10px] border border-[#d6d6d1] bg-white px-3 text-[14px] outline-none focus:border-[#1d1a18]";
 const button = "h-10 cursor-pointer rounded-full bg-[#1d1a18] px-5 text-[13px] text-white hover:bg-black";
 
@@ -60,14 +62,15 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   }
   const demo = !hasDb || !!loadError;
   const t = report.totals;
+  const bookings = t.booked + t.manualBookings;
   const monthNow = new Date().toISOString().slice(0, 7);
 
   return (
     <div className="mx-auto max-w-[1180px] px-4 py-6 sm:px-6 lg:py-10">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[12px] uppercase tracking-[0.08em] text-[#666]">Boulevard Beauty Salon</p>
-          <h1 className="mt-1 text-[26px] font-semibold leading-tight">Трафік і записи</h1>
+          <p className="text-[12px] uppercase tracking-[0.08em] text-[#666]">{ANALYTICS.siteName}</p>
+          <h1 className="mt-1 text-[26px] font-semibold leading-tight">Маркетинг: трафік, записи, CAC</h1>
           <p className="mt-1 text-[13px] text-[#666]">
             {fmtDate(report.range.from)} – {fmtDate(addDays(report.range.to, -1))}
           </p>
@@ -100,95 +103,92 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       )}
 
       {/* KPIs */}
-      <section className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+      <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Kpi label="Візити" value={nf.format(t.visits)} hint={`${nf1.format(t.visits ? t.pages / t.visits : 0)} стор. за візит`} />
-        <Kpi label="Кліки «Записатись»" value={nf.format(t.bookingClicks)} hint="перехід у Planway" />
-        <Kpi label="Конверсія в клік" value={pct(t.bookingClicks, t.visits)} hint="кліки / візити" />
+        <Kpi label="Кліки «Записатись»" value={nf.format(t.bookingClicks)} hint={`${pct(t.bookingClicks, t.visits)} візитів`} />
+        <Kpi label="Записи" value={nf.format(bookings)} hint={`${nf.format(t.booked)} онлайн · ${nf.format(Math.round(t.manualBookings))} вручну`} />
+        <Kpi label="Конверсія в запис" value={pct(bookings, t.visits)} hint="записи / візити" />
         <Kpi label="Витрати" value={kr(t.spend)} hint="реклама + просування" />
-        <Kpi label="Ціна кліку на запис" value={per(t.spend, t.bookingClicks)} hint="витрати / кліки" />
-        <Kpi
-          label="Ціна клієнта"
-          value={per(t.spend, t.bookings)}
-          hint={t.bookings ? `${nf1.format(t.bookings)} записів${t.revenue ? ` · дохід ${kr(t.revenue)}` : ""}` : "внесіть фактичні записи нижче"}
-        />
+        <Kpi label="CAC" value={per(t.spend, bookings)} hint="ціна одного клієнта" />
+        <Kpi label="Виручка" value={kr(t.revenue)} hint={t.sales ? `з них сертифікати ${kr(t.salesRevenue)}` : report.avgTicket ? `середній чек ${kr(report.avgTicket)}` : "вкажіть середній чек"} />
+        <Kpi label="ROAS" value={roas(t.revenue, t.spend)} hint="виручка / витрати" />
       </section>
 
       {/* Daily */}
       <section className={`${card} mt-4 grid gap-6 md:grid-cols-2`}>
         <BarChart label="Візити по днях" color="#257de0" data={report.daily.map((d) => ({ day: d.day, value: d.visits }))} />
-        <BarChart label="Кліки «Записатись» по днях" color="#f47230" data={report.daily.map((d) => ({ day: d.day, value: d.clicks }))} />
+        <BarChart label="Записи по днях (онлайн)" color="#f47230" data={report.daily.map((d) => ({ day: d.day, value: d.booked }))} />
       </section>
 
       {/* Channels */}
       <section className={`${card} mt-4`}>
-        <h2 className="text-[18px] font-semibold">Звідки приходять клієнти</h2>
+        <h2 className="text-[18px] font-semibold">Канали: витрати, нові клієнти, CAC, ROAS</h2>
         <p className="mt-1 text-[13px] text-[#666]">
-          Канал визначається за UTM-мітками, рекламними click-id (gclid, fbclid…) і сайтом, з якого прийшла людина. Витрати й записи за місяць
-          розподіляються пропорційно днями обраного періоду.
+          Канал визначається за UTM-мітками, рекламними click-id (gclid, fbclid…) і сайтом, з якого прийшла людина. Записи — це підтверджені
+          онлайн-записи з Planway плюс внесені вручну. CAC — скільки коштує один клієнт каналу. Виручка — продані сертифікати плюс записи × середній
+          чек (або внесена сума). Витрати й ручні записи за місяць розподіляються по днях обраного періоду.
         </p>
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[820px] border-collapse text-[14px]">
+          <table className="w-full min-w-[960px] border-collapse text-[14px]">
             <thead className="border-b border-[#e3e3df]">
               <tr>
                 <th className={th}>Канал</th>
                 <th className={`${th} text-right`}>Візити</th>
                 <th className={`${th} text-right`}>Кліки «Записатись»</th>
+                <th className={`${th} text-right`}>Записи</th>
                 <th className={`${th} text-right`}>Конверсія</th>
                 <th className={`${th} text-right`}>Витрати</th>
-                <th className={`${th} text-right`}>Ціна кліку</th>
-                <th className={`${th} text-right`}>Записи (факт)</th>
-                <th className={`${th} text-right`}>Ціна клієнта</th>
-                <th className={`${th} text-right`}>Дохід</th>
+                <th className={`${th} text-right`}>CAC</th>
+                <th className={`${th} text-right`}>ROAS</th>
+                <th className={`${th} text-right`}>Виручка</th>
+                <th className={`${th} text-right`}>Частка виручки</th>
               </tr>
             </thead>
             <tbody>
-              {report.byChannel.length === 0 && (
-                <tr>
-                  <td className={td} colSpan={9}>
-                    Ще немає даних за цей період.
-                  </td>
-                </tr>
-              )}
-              {report.byChannel.map((r) => (
-                <tr key={r.channel} className="border-b border-[#f0f0ec] last:border-0">
-                  <td className={`${td} font-medium`}>{channelLabel(r.channel)}</td>
-                  <td className={`${td} text-right`}>{nf.format(r.visits)}</td>
-                  <td className={`${td} text-right`}>
-                    <ShareBar value={r.bookingClicks} max={Math.max(...report.byChannel.map((x) => x.bookingClicks), 1)} />
-                  </td>
-                  <td className={`${td} text-right`}>{pct(r.bookingClicks, r.visits)}</td>
-                  <td className={`${td} text-right`}>{r.spend ? kr(r.spend) : "—"}</td>
-                  <td className={`${td} text-right`}>{per(r.spend, r.bookingClicks)}</td>
-                  <td className={`${td} text-right`}>{r.bookings ? nf1.format(r.bookings) : "—"}</td>
-                  <td className={`${td} text-right font-medium`}>{per(r.spend, r.bookings)}</td>
-                  <td className={`${td} text-right`}>{r.revenue ? kr(r.revenue) : "—"}</td>
-                </tr>
-              ))}
+              {report.byChannel.map((r) => {
+                const b = r.booked + r.manualBookings;
+                const empty = !r.visits && !r.bookingClicks && !b && !r.spend && !r.revenue;
+                return (
+                  <tr key={r.channel} className={`border-b border-[#f0f0ec] last:border-0 ${empty ? "text-[#aaa]" : ""}`}>
+                    <td className={`${td} font-medium`}>{channelLabel(r.channel)}</td>
+                    <td className={`${td} text-right`}>{nf.format(r.visits)}</td>
+                    <td className={`${td} text-right`}>{nf.format(r.bookingClicks)}</td>
+                    <td className={`${td} text-right`}>
+                      <ShareBar value={b} max={Math.max(...report.byChannel.map((x) => x.booked + x.manualBookings), 1)} />
+                    </td>
+                    <td className={`${td} text-right`}>{pct(b, r.visits)}</td>
+                    <td className={`${td} text-right`}>{kr(r.spend)}</td>
+                    <td className={`${td} text-right font-medium`}>{r.spend > 0 ? per(r.spend, b) : b ? kr(0) : "—"}</td>
+                    <td className={`${td} text-right`}>{roas(r.revenue, r.spend)}</td>
+                    <td className={`${td} text-right`}>{kr(r.revenue)}</td>
+                    <td className={`${td} text-right`}>{pct(r.revenue, t.revenue)}</td>
+                  </tr>
+                );
+              })}
             </tbody>
-            {report.byChannel.length > 0 && (
-              <tfoot className="border-t border-[#e3e3df] font-semibold">
-                <tr>
-                  <td className={td}>Разом</td>
-                  <td className={`${td} text-right`}>{nf.format(t.visits)}</td>
-                  <td className={`${td} text-right`}>{nf.format(t.bookingClicks)}</td>
-                  <td className={`${td} text-right`}>{pct(t.bookingClicks, t.visits)}</td>
-                  <td className={`${td} text-right`}>{t.spend ? kr(t.spend) : "—"}</td>
-                  <td className={`${td} text-right`}>{per(t.spend, t.bookingClicks)}</td>
-                  <td className={`${td} text-right`}>{t.bookings ? nf1.format(t.bookings) : "—"}</td>
-                  <td className={`${td} text-right`}>{per(t.spend, t.bookings)}</td>
-                  <td className={`${td} text-right`}>{t.revenue ? kr(t.revenue) : "—"}</td>
-                </tr>
-              </tfoot>
-            )}
+            <tfoot className="border-t border-[#e3e3df] font-semibold">
+              <tr>
+                <td className={td}>Разом</td>
+                <td className={`${td} text-right`}>{nf.format(t.visits)}</td>
+                <td className={`${td} text-right`}>{nf.format(t.bookingClicks)}</td>
+                <td className={`${td} text-right`}>{nf.format(bookings)}</td>
+                <td className={`${td} text-right`}>{pct(bookings, t.visits)}</td>
+                <td className={`${td} text-right`}>{kr(t.spend)}</td>
+                <td className={`${td} text-right`}>{per(t.spend, bookings)}</td>
+                <td className={`${td} text-right`}>{roas(t.revenue, t.spend)}</td>
+                <td className={`${td} text-right`}>{kr(t.revenue)}</td>
+                <td className={`${td} text-right`}>{t.revenue ? "100%" : "—"}</td>
+              </tr>
+            </tfoot>
           </table>
         </div>
       </section>
 
       {/* Services */}
       <section className={`${card} mt-4`}>
-        <h2 className="text-[18px] font-semibold">Кліки «Записатись» по послугах</h2>
+        <h2 className="text-[18px] font-semibold">Послуги: кліки і записи</h2>
         <p className="mt-1 text-[13px] text-[#666]">
-          Послуга — це сторінка послуги, з якої клікнули, або блок послуги на /services. Кліки з головної та блогу групуються за майстром у Planway.
+          Послуга — це сторінка послуги, з якої клікнули, або блок послуги на /services. Кліки з головної та блогу групуються за майстром у Planway. Записи — підтверджені онлайн-записи.
         </p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-[14px]">
@@ -196,13 +196,14 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
               <tr>
                 <th className={th}>Послуга</th>
                 <th className={`${th} text-right`}>Кліки</th>
+                <th className={`${th} text-right`}>Записи</th>
                 <th className={th}>Звідки ці люди</th>
               </tr>
             </thead>
             <tbody>
               {report.byService.length === 0 && (
                 <tr>
-                  <td className={td} colSpan={3}>
+                  <td className={td} colSpan={4}>
                     Ще немає кліків за цей період.
                   </td>
                 </tr>
@@ -213,7 +214,8 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                   <td className={`${td} text-right`}>
                     <ShareBar value={s.clicks} max={Math.max(...report.byService.map((x) => x.clicks), 1)} />
                   </td>
-                  <td className={`${td} text-[13px] text-[#555]`}>
+                  <td className={`${td} text-right font-medium`}>{s.booked ? nf.format(s.booked) : "—"}</td>
+                  <td className={`${td} whitespace-normal text-[13px] text-[#555]`}>
                     {s.channels
                       .slice(0, 3)
                       .map((c) => `${channelLabel(c.channel)} ${c.clicks}`)
@@ -288,10 +290,10 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         </section>
 
         <section className={card}>
-          <h2 className="text-[18px] font-semibold">Фактичні записи (з Planway)</h2>
+          <h2 className="text-[18px] font-semibold">Записи поза сайтом</h2>
           <p className="mt-1 text-[13px] text-[#666]">
-            Клік — це ще не запис. Раз на місяць внесіть, скільки клієнтів реально записалося з кожного каналу (з Planway або спитавши клієнта), і
-            дохід — тоді дашборд порахує точну ціну клієнта і окупність.
+            Онлайн-записи через Planway рахуються автоматично. Сюди вносьте записи, що прийшли інакше: телефон, Direct в Instagram, повторні
+            клієнти з реклами. Дохід можна не вказувати — тоді рахується середній чек.
           </p>
           <form action={addResult} className="mt-4 grid grid-cols-2 gap-2">
             <input type="hidden" name="p" value={report.range.key} />
@@ -317,6 +319,24 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           />
         </section>
       </div>
+
+      <section className={`${card} mt-4 flex flex-wrap items-end gap-4`}>
+        <div className="min-w-[240px] flex-1">
+          <h2 className="text-[16px] font-semibold">Середній чек запису</h2>
+          <p className="mt-1 text-[12px] text-[#666]">
+            Planway не передає суму запису, тому виручка від записів = записи × середній чек. Поточне значення: {report.avgTicket ? kr(report.avgTicket) : "не вказано"}.
+          </p>
+        </div>
+        <form action={setAvgTicket} className="flex gap-2">
+          <input type="hidden" name="p" value={report.range.key} />
+          <input className={input} name="avg" inputMode="decimal" placeholder="напр. 550" defaultValue={report.avgTicket || ""} aria-label="Середній чек" required />
+          <button className={button} disabled={demo}>
+            Зберегти
+          </button>
+        </form>
+      </section>
+
+      <SetupHelp />
 
       <UtmHelp />
     </div>
@@ -370,7 +390,7 @@ function SimpleTable({ title, hint, head, rows }: { title: string; hint: string;
           {rows.map((r, i) => (
             <tr key={i} className="border-b border-[#f0f0ec] last:border-0">
               {r.map((c, j) => (
-                <td key={j} className={`${td} ${j ? "text-right whitespace-nowrap" : "break-all"}`}>
+                <td key={j} className={`${td} ${j ? "text-right" : "whitespace-normal break-all"}`}>
                   {c}
                 </td>
               ))}
@@ -428,8 +448,31 @@ function EntryList({
   );
 }
 
+function SetupHelp() {
+  const base = `${ANALYTICS.siteUrl}${ANALYTICS.thankYouPath}`;
+  return (
+    <section className={`${card} mt-4`}>
+      <h2 className="text-[18px] font-semibold">Як рахуються записи з Planway</h2>
+      <p className="mt-1 text-[13px] text-[#666]">
+        У кожному акаунті Planway: Indstillinger → Online booking → «Ekstern bekræftelsesside» — вставити своє посилання. Після запису клієнт потрапляє на
+        сторінку «Tak for din booking», і дашборд записує запис з каналом, з якого людина прийшла.
+      </p>
+      <ul className="mt-3 divide-y divide-[#f0f0ec] text-[13px]">
+        {Object.entries(ANALYTICS.bookingGroups).map(([sub, label]) => (
+          <li key={sub} className="py-2">
+            <p className="font-medium">
+              {sub}.planway.com — {label}
+            </p>
+            <code className="mt-1 block break-all rounded-[8px] bg-[#f4f4f2] px-2 py-1 text-[12px]">{`${base}?m=${sub}`}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function UtmHelp() {
-  const site = "https://www.boulevardsalon.dk/";
+  const site = `${ANALYTICS.siteUrl}/`;
   const links: [string, string][] = [
     ["Google Business Profile (салон), поле «Сайт»", `${site}?utm_source=google&utm_medium=organic&utm_campaign=gbp`],
     ["Google Business Profile (воскова депіляція / курси)", `${site}voksbehandling-horsens?utm_source=google&utm_medium=organic&utm_campaign=gbp_wax`],
@@ -442,7 +485,7 @@ function UtmHelp() {
     <section className={`${card} mt-4`}>
       <h2 className="text-[18px] font-semibold">Посилання з мітками</h2>
       <p className="mt-1 text-[13px] text-[#666]">
-        Щоб дашборд точно розрізняв джерела, ставте ці посилання там, де людина переходить на сайт. AI-чати (ChatGPT, Perplexity, Gemini) і Google
+        Щоб дашборд точно розрізняв джерела, ставте ці посилання там, де людина переходить на сайт. ChatGPT, Gemini, Perplexity, Copilot і Google
         пошук розпізнаються автоматично.
       </p>
       <ul className="mt-3 divide-y divide-[#f0f0ec] text-[13px]">
@@ -461,7 +504,7 @@ function Login({ error }: { error: boolean }) {
   return (
     <div className="flex min-h-dvh items-center justify-center px-4">
       <form action={login} className={`${card} w-full max-w-[360px]`}>
-        <p className="text-[12px] uppercase tracking-[0.08em] text-[#666]">Boulevard Beauty Salon</p>
+        <p className="text-[12px] uppercase tracking-[0.08em] text-[#666]">{ANALYTICS.siteName}</p>
         <h1 className="mt-1 text-[22px] font-semibold">Статистика</h1>
         <input className={`${input} mt-5 w-full`} type="password" name="password" placeholder="Пароль" autoFocus required aria-label="Пароль" />
         {error && <p className="mt-2 text-[13px] text-[#c0392b]">Невірний пароль</p>}

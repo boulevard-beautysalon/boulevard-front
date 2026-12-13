@@ -11,16 +11,32 @@ export const CHANNELS = [
   { key: "other_ads", label: "Інша реклама", paid: true },
   { key: "google_organic", label: "Google пошук (SEO)", paid: false },
   { key: "google_maps", label: "Google Maps / Business Profile", paid: false },
-  { key: "ai", label: "AI (ChatGPT, Perplexity, Gemini…)", paid: false },
+  { key: "chatgpt", label: "ChatGPT", paid: false },
+  { key: "gemini", label: "Gemini", paid: false },
+  { key: "perplexity", label: "Perplexity", paid: false },
+  { key: "copilot", label: "Copilot", paid: false },
+  { key: "ai", label: "Інші AI (Claude, Meta AI…)", paid: false },
   { key: "other_search", label: "Інші пошуковики (Bing…)", paid: false },
   { key: "instagram", label: "Instagram (органіка)", paid: false },
   { key: "facebook", label: "Facebook (органіка)", paid: false },
   { key: "tiktok", label: "TikTok (органіка)", paid: false },
+  { key: "threads", label: "Threads", paid: false },
   { key: "partner", label: "Партнерські сайти (learnwax…)", paid: false },
   { key: "email", label: "Email / розсилки", paid: false },
   { key: "referral", label: "Інші сайти (посилання)", paid: false },
   { key: "direct", label: "Прямі заходи", paid: false },
 ] as const;
+
+/** AI assistants by referrer host or utm_source. */
+function aiChannel(hostOrSource: string): ChannelKey | null {
+  const v = hostOrSource.toLowerCase();
+  if (/chatgpt|openai/.test(v)) return "chatgpt";
+  if (/gemini|bard/.test(v)) return "gemini";
+  if (/perplexity/.test(v)) return "perplexity";
+  if (/copilot/.test(v)) return "copilot";
+  if (/claude|meta\.ai|grok|deepseek|mistral|you\.com|phind|^ai$/.test(v)) return "ai";
+  return null;
+}
 
 export type ChannelKey = (typeof CHANNELS)[number]["key"];
 
@@ -81,7 +97,8 @@ export function classifyChannel(v: VisitSource, ownHost = "boulevardsalon.dk"): 
   if (src) {
     if (/gbp|google_?business|googlemybusiness|gmb|maps/.test(src) || /gbp|google_?business|maps/.test(camp) || med === "gbp")
       return "google_maps";
-    if (AI_SOURCES.test(src)) return "ai";
+    if (AI_SOURCES.test(src)) return aiChannel(src) ?? "ai";
+    if (/threads/.test(src)) return "threads";
     if (/instagram|^ig$/.test(src)) return "instagram";
     if (/facebook|^fb$/.test(src)) return "facebook";
     if (/tiktok/.test(src)) return "tiktok";
@@ -95,7 +112,8 @@ export function classifyChannel(v: VisitSource, ownHost = "boulevardsalon.dk"): 
   if (!ref || ref === ownHost || ref.endsWith(`.${ownHost}`)) {
     return click === "fbclid" ? "facebook" : "direct";
   }
-  if (AI_HOSTS.test(ref)) return "ai";
+  if (AI_HOSTS.test(ref)) return aiChannel(ref) ?? "ai";
+  if (/(^|\.)threads\.(net|com)$/.test(ref)) return "threads";
   if (/(^|\.)maps\.google\./.test(ref) || /^google\.[a-z.]+$/.test(ref) && /maps/.test(v.referrer || "")) return "google_maps";
   if (/(^|\.)google\.[a-z.]+$/.test(ref) || ref === "googleapis.com") return "google_organic";
   if (OTHER_SEARCH.test(ref)) return "other_search";

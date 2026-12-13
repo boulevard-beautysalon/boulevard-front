@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { COOKIE, COOKIE_MAX_AGE, adminPassword, isAdmin, safeEqual, tokenFor } from "@/lib/analytics/auth";
 import { ensureSchema, sql } from "@/lib/analytics/db";
 import { isChannel } from "@/lib/analytics/channels";
+import { SETTING_AVG_TICKET } from "@/lib/analytics/report";
 
 const str = (fd: FormData, k: string, max = 200) => {
   const v = fd.get(k);
@@ -89,6 +90,17 @@ export async function deleteResult(fd: FormData) {
   const db = await guard();
   const id = Number(str(fd, "id", 20));
   if (Number.isInteger(id)) await db`delete from bv_results where id = ${id}`;
+  revalidatePath("/admin");
+  redirect(back(fd));
+}
+
+export async function setAvgTicket(fd: FormData) {
+  const db = await guard();
+  const v = num(fd, "avg");
+  if (v !== null) {
+    await db`insert into bv_settings (key, value) values (${SETTING_AVG_TICKET}, ${String(v)})
+             on conflict (key) do update set value = excluded.value`;
+  }
   revalidatePath("/admin");
   redirect(back(fd));
 }
