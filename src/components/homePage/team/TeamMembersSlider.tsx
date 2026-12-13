@@ -30,8 +30,7 @@ export default function TeamMembersSlider({
       uniqueKey={uniqueKey}
       component={component}
       swiperClassName="team-members-cards-slider"
-      buttonsClassName="pr-5 lg:pr-6 mr-5 sm:mr-[calc(100%-640px+20px)] md:mr-[calc(100%-768px+20px)] 
-          lg:mr-[calc(100%-1024px+24px)] xl:mr-[calc(100%-1280px+24px)]"
+      buttonsClassName="bleed-align-right"
       buttonsPosition="center"
     >
       {teamMembers.map((teamMember) => (

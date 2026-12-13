@@ -1,13 +1,15 @@
+import { WaxBeadCluster } from "@/components/shared/decor/WaxBead";
+import { getT } from "@/i18n/server";
 import Button from "@/components/shared/buttons/Button";
 import Container from "@/components/shared/container/Container";
-import StarIcon from "@/components/shared/icons/StarIcon";
 import Image from "next/image";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
-export default function Course() {
+export default async function Course() {
+  const { t } = await getT();
   return (
-    <section className="pb-25 lg:pb-[116px]">
+    <section className="pb-14 lg:pb-20">
       <Container>
         <motion.div
           initial="hidden"
@@ -20,10 +22,9 @@ export default function Course() {
 
             duration: 1.5,
           })}
-          className="flex flex-col gap-8 sm:gap-5 sm:flex-row-reverse mb-9 lg:mb-[54px]"
+          className="flex flex-col gap-8 sm:gap-5 sm:flex-row-reverse mb-6 lg:mb-9"
         >
           <div className="sm:w-[267px] relative">
-            <StarIcon className="absolute -top-[15px] -right-[15px] -z-10 size-[53px] text-brown" />
             <div className="relative rounded-t-[20px] rounded-b-[40px] bg-white/10 shadow-[inset_0px_4px_12.6px_rgba(255,255,255,0.12)] backdrop-blur-[2px]">
               <div
                 className="absolute inset-0 rounded-t-[20px] rounded-b-[40px] pointer-events-none"
@@ -39,11 +40,10 @@ export default function Course() {
               />
               <div className="pt-6 px-6">
                 <h2 className="mb-8 font-evolenta text-[32px] leading-[120%] font-normal uppercase text-black">
-                  Voks kursus og gavekort
+                  {t.home.courseTitle}
                 </h2>
                 <p className="mb-8 lg:mb-[65px] text-[14px] lg:text-[14px] leading-[120%] font-normal text-black">
-                  Bliv certificeret behandler med vores professionelle voks
-                  kursus
+                  {t.home.courseText}
                 </p>
               </div>
               <Button
@@ -52,7 +52,7 @@ export default function Course() {
                 variant="brown"
                 className="w-full h-[68px]"
               >
-                Se kursus detaljer
+                {t.home.courseCta}
               </Button>
             </div>
           </div>
@@ -60,7 +60,7 @@ export default function Course() {
           <div className="relative sm:w-[calc(100%-267px-20px)] h-[150px] xs:h-50 sm:h-auto rounded-[16px] overflow-hidden">
             <Image
               src="/images/homePage/course/imageOne.webp"
-              alt="Course image"
+              alt="Voksekursus hos Boulevard Beauty Salon i Horsens"
               fill
               className="object-cover object-[center_73%]"
             />
@@ -81,7 +81,7 @@ export default function Course() {
           className="flex flex-col gap-8 sm:gap-5 sm:flex-row"
         >
           <div className="relative sm:w-[267px]">
-            <div className="absolute top-6 right-6 z-10 size-4.5 bg-black rounded-full shrink-0" />
+            <WaxBeadCluster className="absolute top-5 right-5 z-10" />
             <div className="relative rounded-t-[20px] rounded-b-[40px] bg-white/10 shadow-[inset_0px_4px_12.6px_rgba(255,255,255,0.12)] backdrop-blur-[2px]">
               <div
                 className="absolute inset-0 rounded-t-[20px] rounded-b-[40px] pointer-events-none"
@@ -97,7 +97,7 @@ export default function Course() {
               />
               <div className="pt-6 px-6">
                 <h2 className="mb-9 font-evolenta text-[32px] leading-[120%] font-normal uppercase text-black">
-                  Køb et gavekort til enhver behandling i salon Boulevard
+                  {t.home.giftText}
                 </h2>
               </div>
               <Button
@@ -105,18 +105,23 @@ export default function Course() {
                 variant="black"
                 className="w-full h-[68px]"
               >
-                Bestil gavekort
+                {t.home.giftCta}
               </Button>
             </div>
           </div>
 
-          <div className="relative sm:w-[calc(100%-267px-20px)] h-[150px] xs:h-50 sm:h-auto rounded-[16px] overflow-hidden">
-            <Image
-              src="/images/homePage/course/imageTwo.webp"
-              alt="Course image"
-              fill
-              className="object-cover object-[center_65%]"
-            />
+          <div className="sm:w-[calc(100%-267px-20px)] grid grid-cols-2 items-center gap-3 lg:gap-6 rounded-[16px] bg-white/60 p-3 lg:p-6">
+            {[
+              { src: "/images/gavekortPage/design/gift-front.webp", alt: "Boulevard Beauty Salon gavekort, forside" },
+              { src: "/images/gavekortPage/design/gift-back.webp", alt: "Boulevard Beauty Salon gavekort, bagside" },
+            ].map((card) => (
+              <div
+                key={card.src}
+                className="relative w-full aspect-[2494/1765] rounded-[10px] lg:rounded-[14px] overflow-hidden shadow-[0_14px_40px_rgba(29,26,24,0.16)]"
+              >
+                <Image src={card.src} alt={card.alt} fill sizes="(max-width: 640px) 50vw, 40vw" className="object-cover" />
+              </div>
+            ))}
           </div>
         </motion.div>
       </Container>

@@ -56,7 +56,7 @@ export default function BlogList({ blogPosts }: BlogListProps) {
   };
 
   return (
-    <section ref={sectionRef} className="pb-25 lg:pb-[125px] scroll-mt-14">
+    <section ref={sectionRef} className="pb-16 lg:pb-20 scroll-mt-14">
       <Container className="relative">
         <BlogCategoryFilter
           active={activeCategory}

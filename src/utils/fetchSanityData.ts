@@ -5,6 +5,10 @@ export const fetchSanityData = async <T = unknown>(
   query: string,
   params: Record<string, unknown> = {},
 ): Promise<T> => {
+  // Queries written for two languages use $lang; default to Danish when a caller does not pass it.
+  if (query.includes("$lang") && params.lang === undefined) {
+    params = { ...params, lang: "da" };
+  }
   try {
     if (typeof window === "undefined") {
       return await client.fetch<T>(query, params);

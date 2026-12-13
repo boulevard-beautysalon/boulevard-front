@@ -55,7 +55,7 @@ export default function ServiceSection({
   return (
     <section
       id={service.slug}
-      className={twMerge("pb-25 scroll-mt-24 lg:pb-[152px] lg:scroll-mt-36")}
+      className={twMerge("pb-14 scroll-mt-24 lg:pb-24 lg:scroll-mt-36")}
     >
       <Container>
         <div
@@ -75,7 +75,7 @@ export default function ServiceSection({
               exit="exit"
               viewport={VIEWPORT}
               variants={fadeInAnimation({ y: 20, delay: 0 })}
-              className="mb-4 font-evolenta text-[24px] font-normal uppercase leading-[120%] text-black lg:mb-9 lg:text-[48px]"
+              className="mb-4 font-evolenta text-[24px] font-normal uppercase leading-[120%] text-black lg:mb-6 lg:text-[40px] xl:text-[44px]"
             >
               {service.title}
             </motion.h2>

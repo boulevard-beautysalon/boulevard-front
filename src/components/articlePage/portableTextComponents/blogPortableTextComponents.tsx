@@ -290,7 +290,7 @@ export const getBlogPortableTextComponents = (
                 width={width}
                 height={height}
                 sizes={sizes}
-                alt={img.alt || `Photo ${index + 1}`}
+                alt={img.alt || `Boulevard Beauty Salon Horsens, billede ${index + 1}`}
                 className="block w-full h-auto rounded-[12px] mb-3 lg:mb-4 last:mb-0 break-inside-avoid"
               />
             );

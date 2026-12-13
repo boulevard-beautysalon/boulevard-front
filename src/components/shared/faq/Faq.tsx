@@ -1,3 +1,4 @@
+import { WaxBeadCluster } from "@/components/shared/decor/WaxBead";
 import Container from "@/components/shared/container/Container";
 import FaqList from "@/components/shared/faq/FaqList";
 import type { FaqSection } from "@/types/faq";
@@ -14,7 +15,7 @@ export default function Faq({ faq }: FaqProps) {
   const { description, items } = faq;
 
   return (
-    <section id="faq" className="scroll-mt-32 pb-30 lg:pb-[150px]">
+    <section id="faq" className="scroll-mt-32 pb-16 lg:pb-24">
       <Container className="relative">
         <motion.div
           initial="hidden"
@@ -31,7 +32,7 @@ export default function Faq({ faq }: FaqProps) {
         >
           <Image
             src="/images/homePage/faq/decor-left.webp"
-            alt="Decor"
+            alt=""
             width={292}
             height={640}
             className="w-[253px] lg:w-[292px] h-auto"
@@ -53,7 +54,7 @@ export default function Faq({ faq }: FaqProps) {
         >
           <Image
             src="/images/homePage/faq/decor-right.webp"
-            alt="Decor"
+            alt=""
             width={705}
             height={470}
             className="w-[348px] lg:w-[705px] h-auto"
@@ -61,26 +62,7 @@ export default function Faq({ faq }: FaqProps) {
           <div className="absolute bottom-5 -right-15 w-[98px] h-[198px] bg-beige blur-[15px] rounded-full" />
         </motion.div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          exit="exit"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={fadeInAnimation({
-            delay: 0.2,
-            x: 40,
-            duration: 1,
-          })}
-          className="absolute top-[-19px] lg:top-[-24px] right-[-39px] lg:right-[-28px] w-[189px] lg:w-[270px] h-auto aspect-[270/116]"
-        >
-          <Image
-            src="/images/homePage/faq/decor.webp"
-            alt="Decor"
-            width={270}
-            height={116}
-            className="w-[189px] lg:w-[270px] h-auto"
-          />
-        </motion.div>
+        
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -98,7 +80,7 @@ export default function Faq({ faq }: FaqProps) {
           </h2>
           {description && (
             <div className="flex items-center gap-6 lg:gap-[55px] max-w-[280px] md:max-w-[340px] lg:max-w-[460px]">
-              <div className="size-4.5 rounded-full bg-black shrink-0" />
+              <WaxBeadCluster />
               <p>{description}</p>
             </div>
           )}

@@ -1,4 +1,5 @@
 "use client";
+import WaxBead from "@/components/shared/decor/WaxBead";
 
 import { MouseEvent, useState } from "react";
 import { SanityImage } from "@/types/service";
@@ -60,10 +61,11 @@ export default function TextRevealCard({
       {link ? (
         <div
           aria-label="link button"
-          className="absolute -top-3 -right-3 z-10 group flex justify-center items-center cursor-pointer size-15 rounded-full bg-black
+          className="absolute -top-3 -right-3 z-10 group flex justify-center items-center cursor-pointer size-15
         active:scale-95 transition duration-300 ease-in-out outline-none"
         >
-          <ArrowIcon className="text-white xl:group-hover:translate-x-0.5 xl:group-hover:-translate-y-0.5 transition duration-300 ease-in-out" />
+          <WaxBead className="absolute inset-0 size-full" />
+          <ArrowIcon className="relative text-black/75 xl:group-hover:translate-x-0.5 xl:group-hover:-translate-y-0.5 transition duration-300 ease-in-out" />
         </div>
       ) : null}
       <div
@@ -94,11 +96,12 @@ export default function TextRevealCard({
             event.stopPropagation();
             toggleExpand();
           }}
-          className={`absolute -top-4 left-4 size-[34px] flex justify-center items-center cursor-pointer rounded-full bg-white 
+          className={`absolute -top-4 left-4 size-[38px] flex justify-center items-center cursor-pointer
             transition duration-500 ease-in-out active:scale-95
             will-change-transform ${isExpanded ? "rotate-180" : "rotate-0"}`}
         >
-          <ArrowIcon className="xl:group-hover:-translate-y-0.5 focus-visible:-translate-y-0.5 will-change-transform transition duration-500 ease-in-out text-black -rotate-45 size-4" />
+          <WaxBead tone={isExpanded ? "honey" : "rose"} className="absolute inset-0 size-full" />
+          <ArrowIcon className="relative xl:group-hover:-translate-y-0.5 focus-visible:-translate-y-0.5 will-change-transform transition duration-500 ease-in-out text-black -rotate-45 size-4" />
         </button>
       </div>
     </div>

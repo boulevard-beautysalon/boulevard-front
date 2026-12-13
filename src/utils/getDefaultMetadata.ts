@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { getCanonicalUrl } from "./getCanonicalUrl";
 import { getRobotsMetadata } from "./getRobotsMetadata";
 import { SITE_URL } from "@/lib/siteUrl";
+import { getLanguageAlternates } from "./getMetadataFromSanity";
 
 export function getDefaultMetadata(path: string = "/"): Metadata {
   const canonicalUrl = getCanonicalUrl(path);
@@ -14,10 +15,7 @@ export function getDefaultMetadata(path: string = "/"): Metadata {
     robots: getRobotsMetadata(path),
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        "da-DK": canonicalUrl,
-        "x-default": canonicalUrl,
-      },
+      languages: getLanguageAlternates(path),
     },
     openGraph: {
       title:

@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 
 import AppLightbox from "@/components/shared/lightbox/AppLightbox";
 import ShevronIcon from "@/components/shared/icons/ShevronIcon";
+import { useT } from "@/i18n/LangProvider";
 
 export type ServiceGalleryImage = {
   key: string;
@@ -26,6 +27,7 @@ interface ServiceGalleryProps {
  * with arrow buttons; a click opens a full-screen lightbox with zoom.
  */
 export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
+  const { t } = useT();
   const trackRef = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -48,10 +50,10 @@ export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
   };
 
   /* Same look as the site's slider buttons (SwiperWrapper): black circle, white chevron, white when disabled. */
+  /* Translucent silver arrows on the left/right of the photos. */
   const arrow =
-    "group relative size-[54px] rounded-full flex items-center justify-center border border-black bg-white disabled:bg-white enabled:bg-black disabled:cursor-default enabled:cursor-pointer transition duration-300 xl:enabled:hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brown";
-  const chevron =
-    "group-enabled:text-white group-disabled:text-black pointer-events-none";
+    "side-arrow group absolute top-1/2 -translate-y-1/2 z-10 size-11 lg:size-[52px] rounded-full flex items-center justify-center cursor-pointer transition duration-300 xl:hover:scale-105 disabled:opacity-0 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brown";
+  const chevron = "pointer-events-none text-black";
 
   return (
     <section aria-labelledby="galleri">
@@ -62,32 +64,30 @@ export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
         >
           {title}
         </h2>
-        {images.length > 1 && (
-          <div className="flex gap-3 shrink-0">
-            <button
-              type="button"
-              aria-label="Forrige billeder"
-              className={arrow}
-              disabled={atStart}
-              onClick={() => scrollBy(-1)}
-            >
-              <ShevronIcon
-                decorative
-                className={`${chevron} -rotate-90 mr-1`}
-              />
-            </button>
-            <button
-              type="button"
-              aria-label="Næste billeder"
-              className={arrow}
-              disabled={atEnd}
-              onClick={() => scrollBy(1)}
-            >
-              <ShevronIcon decorative className={`${chevron} rotate-90 ml-1`} />
-            </button>
-          </div>
-        )}
       </div>
+      <div className="relative">
+      {images.length > 1 && (
+        <>
+          <button
+            type="button"
+            aria-label={t.service.prevImages}
+            className={`${arrow} left-2 lg:left-3`}
+            disabled={atStart}
+            onClick={() => scrollBy(-1)}
+          >
+            <ShevronIcon decorative className={`${chevron} -rotate-90 mr-0.5`} />
+          </button>
+          <button
+            type="button"
+            aria-label={t.service.nextImages}
+            className={`${arrow} right-2 lg:right-3`}
+            disabled={atEnd}
+            onClick={() => scrollBy(1)}
+          >
+            <ShevronIcon decorative className={`${chevron} rotate-90 ml-0.5`} />
+          </button>
+        </>
+      )}
       <ul
         ref={trackRef}
         onScroll={updateEdges}
@@ -104,7 +104,7 @@ export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
                 setIndex(i);
                 setOpen(true);
               }}
-              aria-label={`Åbn billede: ${image.alt}`}
+              aria-label={`${t.service.openImage}: ${image.alt}`}
               className="group relative block w-full aspect-[4/5] overflow-hidden rounded-[16px] bg-black/5 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-brown"
             >
               <Image
@@ -129,6 +129,7 @@ export default function ServiceGallery({ images, title }: ServiceGalleryProps) {
           </li>
         ))}
       </ul>
+      </div>
       <AppLightbox
         open={open}
         index={index}

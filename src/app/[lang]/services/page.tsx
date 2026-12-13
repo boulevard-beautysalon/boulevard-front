@@ -16,14 +16,20 @@ import { FaqSchema } from "@/components/shared/faq/FaqSchema";
 import type { Metadata } from "next";
 import { getMetadataFromSanity } from "@/utils/getMetadataFromSanity";
 import type { PageSeo } from "@/types/page";
+import { localizePath, toLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionary";
 
 const SERVICES_DEFAULT_TITLE = "Services | Boulevard Beauty Salon i Horsens";
 const SERVICES_DEFAULT_DESCRIPTION =
   "Se alle behandlinger hos Boulevard Beauty Salon i Horsens: ansigtsbehandlinger, lash lamination, bryn, manicure, pedicure og voks.";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/services">): Promise<Metadata> {
+  const lang = toLocale((await params).lang);
   const pageData = await fetchSanityData<{ seo: PageSeo | null }>(
     SERVICES_PAGE_SEO_QUERY,
+    { lang },
   ).catch((error) => {
     console.error("Failed to fetch services page metadata:", error);
     return null;
@@ -31,22 +37,39 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return getMetadataFromSanity({
     seo: pageData?.seo ?? null,
-    path: "/services",
-    defaultTitle: SERVICES_DEFAULT_TITLE,
-    defaultDescription: SERVICES_DEFAULT_DESCRIPTION,
+    path: localizePath("/services", lang),
+    lang,
+    defaultTitle:
+      lang === "en"
+        ? "Treatments in Horsens | Boulevard Beauty Salon"
+        : SERVICES_DEFAULT_TITLE,
+    defaultDescription:
+      lang === "en"
+        ? "All treatments at Boulevard Beauty Salon in Horsens: waxing, facials, lash lift, brows, manicure and pedicure. Book online."
+        : SERVICES_DEFAULT_DESCRIPTION,
   });
 }
 
-export default async function ServicesPage() {
-  const breadcrumbSteps = [{ label: `Hjem`, href: `/` }, { label: "Services" }];
+export default async function ServicesPage({
+  params,
+}: PageProps<"/[lang]/services">) {
+  const lang = toLocale((await params).lang);
+  const t = getDictionary(lang);
+  const breadcrumbSteps = [
+    { label: t.breadcrumbs.home, href: localizePath("/", lang) },
+    { label: t.breadcrumbs.services },
+  ];
 
-  const services = await fetchSanityData<Service[]>(SERVICES_PAGE_QUERY);
-  const servicesFaq = await fetchSanityData<ServicesFaq>(SERVICES_FAQ_QUERY);
+  const services = await fetchSanityData<Service[]>(SERVICES_PAGE_QUERY, { lang });
+  const servicesFaq = await fetchSanityData<ServicesFaq>(SERVICES_FAQ_QUERY, { lang });
 
   return (
     <>
       <Hero />
-      <Breadcrumbs steps={breadcrumbSteps} currentPath="/services" />
+      <Breadcrumbs
+        steps={breadcrumbSteps}
+        currentPath={localizePath("/services", lang)}
+      />
       <Suspense fallback={<Loader />}>
         <Services services={services} />
       </Suspense>

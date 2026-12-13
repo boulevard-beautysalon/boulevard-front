@@ -5,8 +5,13 @@ import { SERVICE_PAGE_SLUGS_QUERY } from "@/lib/queries";
 
 type BlogPostSitemapEntry = {
   slug: string;
+  language?: string;
   _updatedAt: string;
 };
+
+/** Danish pages live at /, English ones at /en. */
+const withLang = (path: string, language?: string) =>
+  language === "en" ? (path === "/" ? "/en" : `/en${path}`) : path;
 
 type SitemapUrl = {
   loc: string;
@@ -17,6 +22,7 @@ type SitemapUrl = {
 
 const BLOG_POSTS_SITEMAP_QUERY = `*[_type == "blogPost" && defined(slug.current)]{
   "slug": slug.current,
+  "language": coalesce(language, "da"),
   _updatedAt
 }`;
 
@@ -78,6 +84,9 @@ export async function GET() {
       { loc: "/services", lastmod: lastmod?.services || now, changefreq: "monthly", priority: 0.9 },
       { loc: "/gavekort", lastmod: lastmod?.gavekort || now, changefreq: "monthly", priority: 0.85 },
       { loc: "/blog", lastmod: lastmod?.blog || now, changefreq: "monthly", priority: 0.8 },
+      { loc: "/en", lastmod: lastmod?.home || now, changefreq: "weekly", priority: 0.8 },
+      { loc: "/en/services", lastmod: lastmod?.services || now, changefreq: "monthly", priority: 0.7 },
+      { loc: "/en/blog", lastmod: lastmod?.blog || now, changefreq: "monthly", priority: 0.6 },
     ];
 
     const blogPosts = await fetchSanityData<BlogPostSitemapEntry[]>(
@@ -88,7 +97,7 @@ export async function GET() {
     });
 
     const blogPages: SitemapUrl[] = (blogPosts || []).map((post) => ({
-      loc: `/blog/${post.slug}`,
+      loc: withLang(`/blog/${post.slug}`, post.language),
       lastmod: post._updatedAt || now,
       changefreq: "monthly",
       priority: 0.7,
@@ -102,7 +111,7 @@ export async function GET() {
     });
 
     const servicePages: SitemapUrl[] = (servicePagesData || []).map((page) => ({
-      loc: `/${page.slug}`,
+      loc: withLang(`/${page.slug}`, page.language),
       lastmod: page._updatedAt || now,
       changefreq: "monthly",
       priority: 0.9,

@@ -3,7 +3,8 @@
 import FaqItem from "@/components/shared/faq/FaqItem";
 import type { FaqItem as FaqItemType } from "@/types/faq";
 import { useState } from "react";
-import ThinStarIcon from "@/components/shared/icons/ThinStarIcon";
+import PlusIcon from "@/components/shared/icons/PlusIcon";
+import WaxBead from "@/components/shared/decor/WaxBead";
 
 interface FaqListProps {
   items: FaqItemType[];
@@ -46,7 +47,10 @@ export default function FaqList({ items }: FaqListProps) {
               <span className="text-[16px] font-medium leading-[120%] lg:text-[20px]">
                 Vis mere
               </span>
-              <ThinStarIcon className="size-5 shrink-0 text-purple transition duration-300 ease-in-out lg:size-8" />
+              <span aria-hidden className="relative grid place-items-center size-8 lg:size-11 shrink-0">
+                <WaxBead className="absolute inset-0 size-full" />
+                <PlusIcon className="relative size-3.5 lg:size-5 text-black/70" />
+              </span>
             </button>
           ) : null}
 

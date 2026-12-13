@@ -17,7 +17,8 @@ interface ServicePageHeroProps {
  */
 export default function ServicePageHero({ page }: ServicePageHeroProps) {
   const bookingUrl = page.bookingButton?.url;
-  const bookingLabel = page.bookingButton?.label || "Book tid";
+  const bookingLabel =
+    page.bookingButton?.label || (page.language === "en" ? "Book now" : "Book tid");
   const image = page.heroImage?.asset ? page.heroImage : null;
 
   return (
@@ -51,7 +52,7 @@ export default function ServicePageHero({ page }: ServicePageHeroProps) {
                        linear-gradient(240.18deg, rgba(0, 0, 0, 0) 19.24%, rgba(0, 0, 0, 0.8) 82.96%)`,
         }}
       />
-      <Container className="relative z-[2] pt-[147px] lg:pt-[179px] pb-10 lg:pb-[108px]">
+      <Container className="relative z-[2] pt-[124px] lg:pt-[150px] pb-10 lg:pb-16">
         <PageTitle className="max-w-[978px] mb-6 lg:mb-9 text-beige">
           {page.title}
         </PageTitle>

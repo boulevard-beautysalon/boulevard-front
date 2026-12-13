@@ -12,15 +12,16 @@ export default function BurgerMenuButton({
 }: BurgerMenuButtonProps) {
   return (
     <button
-      aria-label="open menu button"
+      aria-label={isHeaderMenuOpened ? "Close menu" : "Open menu"}
+      aria-expanded={isHeaderMenuOpened}
       type="button"
       onClick={toggleHeaderMenuOpen}
-      className="lg:hidden group relative z-60 size-10 px-[6.6px] py-2.5 outline-none"
+      className="lg:hidden group relative z-60 size-11 -mr-1.5 px-[9px] py-3 outline-none focus-visible:ring-2 focus-visible:ring-silver rounded-full"
     >
       <div className="w-full h-full relative">
         {/* Верхня лінія */}
         <motion.span
-          className={`absolute w-full h-[1.8px] rounded-md ${isHeaderMenuOpened ? "bg-black" : "bg-beige"}`}
+          className={`absolute w-full h-[1.8px] rounded-md bg-white`}
           initial={{
             top: "0px",
             left: "0",
@@ -44,7 +45,7 @@ export default function BurgerMenuButton({
 
         {/* Середня лінія */}
         <motion.span
-          className={`absolute w-full h-[1.8px] rounded-md ${isHeaderMenuOpened ? "bg-black" : "bg-beige"}`}
+          className={`absolute w-full h-[1.8px] rounded-md bg-white`}
           initial={{
             top: "10px",
             left: "0",
@@ -57,7 +58,7 @@ export default function BurgerMenuButton({
 
         {/* Нижня лінія */}
         <motion.span
-          className={`absolute w-full h-[1.9px] rounded-md ${isHeaderMenuOpened ? "bg-black" : "bg-beige"}`}
+          className={`absolute w-full h-[1.9px] rounded-md bg-white`}
           initial={{
             top: "19px",
             left: "0",

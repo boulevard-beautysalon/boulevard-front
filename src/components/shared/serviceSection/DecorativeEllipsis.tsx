@@ -1,3 +1,4 @@
+import WaxBead from "@/components/shared/decor/WaxBead";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import { twMerge } from "tailwind-merge";
@@ -24,8 +25,10 @@ export default function DecorativeEllipsis({
         exit="exit"
         viewport={{ once: true, amount: 0.1 }}
         variants={fadeInAnimation({ scale: 0.85, delay: delay })}
-        className="size-3 lg:size-4 rounded-full bg-brown"
-      />
+        className="block size-4 lg:size-5"
+      >
+        <WaxBead tone="pearl" shape={0} className="size-full" />
+      </motion.span>
       <motion.span
         key={`${uniqueKey}-2`}
         initial="hidden"
@@ -36,8 +39,10 @@ export default function DecorativeEllipsis({
           scale: 0.85,
           delay: delay + staggerDelay,
         })}
-        className="size-3 lg:size-4 rounded-full bg-[linear-gradient(167.47deg,_var(--color-brown)_9.09%,_var(--color-black)_105.68%)]"
-      />
+        className="block size-4 lg:size-5"
+      >
+        <WaxBead tone="rose" shape={1} className="size-full" />
+      </motion.span>
       <motion.span
         key={`${uniqueKey}-3`}
         initial="hidden"
@@ -48,8 +53,10 @@ export default function DecorativeEllipsis({
           scale: 0.85,
           delay: delay + staggerDelay * 2,
         })}
-        className="size-3 lg:size-4 rounded-full bg-black"
-      />
+        className="block size-4 lg:size-5"
+      >
+        <WaxBead tone="honey" shape={2} className="size-full" />
+      </motion.span>
     </div>
   );
 }

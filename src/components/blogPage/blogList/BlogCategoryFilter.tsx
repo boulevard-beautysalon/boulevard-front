@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 import { BLOG_CATEGORIES } from "@/constants/blogCategories";
+import { useT } from "@/i18n/LangProvider";
 
 interface BlogCategoryFilterProps {
   active: string | null;
@@ -23,12 +24,13 @@ export default function BlogCategoryFilter({
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  const { t } = useT();
 
   const options: Option[] = [
-    { value: null, label: "Alle artikler", count: total },
+    { value: null, label: t.blog.allArticles, count: total },
     ...BLOG_CATEGORIES.filter((c) => counts[c.value]).map((c) => ({
       value: c.value as string | null,
-      label: c.label,
+      label: t.blog.categories[c.value]?.label ?? c.label,
       count: counts[c.value],
     })),
   ];
@@ -57,11 +59,11 @@ export default function BlogCategoryFilter({
   return (
     <div className="mb-8 lg:mb-10 flex flex-wrap items-center justify-between gap-4">
       <p className="text-[14px] text-black/60">
-        {current.count} {current.count === 1 ? "artikel" : "artikler"}
+        {current.count} {current.count === 1 ? t.blog.article : t.blog.articles}
       </p>
       <div ref={rootRef} className="relative w-full sm:w-[300px]">
         <span className="mb-1.5 block text-[12px] uppercase tracking-wide text-brown">
-          Emne
+          {t.blog.topic}
         </span>
         <button
           type="button"
@@ -85,7 +87,7 @@ export default function BlogCategoryFilter({
         <ul
           id={listId}
           role="listbox"
-          aria-label="Filtrer artikler efter emne"
+          aria-label={t.blog.filterLabel}
           className={`absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-[18px] bg-beige p-2 shadow-[0_18px_40px_rgba(0,0,0,0.18)] transition duration-200 ease-out ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0 pointer-events-none"}`}
         >
           {options.map((option) => {

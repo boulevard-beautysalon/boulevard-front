@@ -4,6 +4,7 @@ import Marquee from "react-fast-marquee";
 // import { headerVariants } from "@/utils/animationVariants";
 import clsx from "clsx";
 import { twMerge } from "tailwind-merge";
+import WaxBead from "../decor/WaxBead";
 
 interface MarqueeLineProps {
   variant?: "brown" | "black";
@@ -17,19 +18,22 @@ export default function MarqueeLine({
   return (
     <Marquee
       autoFill={true}
-      speed={70}
+      speed={60}
       className={twMerge(
         clsx(
-          `h-[42px] lg:h-[62px] font-evolenta text-[18px] text-beige uppercase leading-none ${
-            variant === "brown" ? "bg-brown" : "bg-black"
+          `h-[48px] lg:h-[68px] font-evolenta text-[22px] lg:text-[30px] uppercase leading-none tracking-[0.06em] border-y border-white/10 ${
+            variant === "brown" ? "bg-[#1d1a18]" : "bg-black"
           }`,
           className,
         ),
       )}
     >
-      <span className="inline-block mx-[7.15px] lg:mx-[13px]">Boulevard</span>
-      <span className="inline-block mx-[7.15px] lg:mx-[13px]">Boulevard</span>
-      <span className="inline-block mx-[7.15px] lg:mx-[13px]">Boulevard</span>
+      {[0, 1, 2].map((i) => (
+        <span key={i} className="inline-flex items-center">
+          <span className="silver-shine mx-4 lg:mx-7 pt-[0.08em]">Boulevard</span>
+          <WaxBead tone="pearl" shape={(i % 3) as 0 | 1 | 2} className="size-3.5 lg:size-4" />
+        </span>
+      ))}
     </Marquee>
   );
 }

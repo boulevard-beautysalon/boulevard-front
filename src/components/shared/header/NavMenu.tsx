@@ -1,10 +1,14 @@
 "use client";
+import WaxBead from "@/components/shared/decor/WaxBead";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { handleHomeHashAnchorClick } from "@/utils/homeHashLink";
+import { useT } from "@/i18n/LangProvider";
+import { stripLocale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionary";
 import {
   findServicePage,
   groupServicePages,
@@ -48,16 +52,16 @@ export type NavMenuItem = {
   slug: string;
 };
 
-export const navMenuList: NavMenuItem[] = [
-  { title: "Hjem", slug: "/#hero" },
-  { title: "Services", slug: "/services" },
-  { title: "Gavekort", slug: "/gavekort" },
-  {
-    title: "Åbningstider",
-    slug: "/#opening-hours",
-  },
-  { title: "Om os", slug: "/#about" },
-];
+/** Main menu items; `slug` is the Danish (un-prefixed) path, localize it with `href()`. */
+export function getNavMenuList(t: Dictionary): NavMenuItem[] {
+  return [
+    { title: t.nav.home, slug: "/#hero" },
+    { title: t.nav.services, slug: "/services" },
+    { title: t.nav.giftCard, slug: "/gavekort" },
+    { title: t.nav.openingHours, slug: "/#opening-hours" },
+    { title: t.nav.about, slug: "/#about" },
+  ];
+}
 
 /** Index of "Services" in `navMenuList`: it gets the dropdown with service pages. */
 export const SERVICES_NAV_INDEX = 1;
@@ -67,10 +71,11 @@ export const SERVICES_NAV_INDEX = 1;
  * `isServicePage` — поточний шлях є сторінкою послуги (/{slug}), тоді активний пункт "Services".
  */
 export function getActiveIndex(
-  pathname: string,
+  rawPathname: string,
   hash: string,
   isServicePage = false,
 ): number {
+  const pathname = stripLocale(rawPathname);
   if (
     isServicePage ||
     pathname === "/services" ||
@@ -91,17 +96,11 @@ export function getActiveIndex(
   return -1;
 }
 
-const BORDER_MASK_STYLE = {
-  background: "linear-gradient(270.67deg, #F2F2F2 -9.58%, #C7C7C7 103.45%)",
-  padding: "1px",
-  WebkitMask:
-    "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-  WebkitMaskComposite: "xor",
-  maskComposite: "exclude",
-} as const;
 
 export default function NavMenu() {
   const pathname = usePathname();
+  const { t, href } = useT();
+  const navMenuList = getNavMenuList(t);
   const servicePages = useServicePages();
   const treatmentPages = useTreatmentPages();
   const [isHashReady, setIsHashReady] = useState(false);
@@ -164,18 +163,15 @@ export default function NavMenu() {
     };
   }, [servicesOpen]);
 
+  /* Plain text links in the continuous header bar; the active one gets a taupe underline. */
   const linkClass = (active: boolean) =>
-    `relative z-10 px-4.5 py-3 rounded-full font-montserrat text-[14px] font-normal leading-[120%] outline-none border border-transparent transition-[color,border,background-color] duration-300 ease-out focus:outline-none focus-visible:border-beige xl:hover:border-beige ${active ? "bg-beige text-black" : "bg-transparent text-beige xl:hover:brightness-125"}`;
+    `relative z-10 px-2 xl:px-3 py-3 font-montserrat text-[13px] xl:text-[14px] font-normal uppercase tracking-[0.06em] leading-[120%] outline-none transition-colors duration-300 ease-out focus-visible:text-white after:absolute after:left-2 after:right-2 xl:after:left-3 xl:after:right-3 after:bottom-1 after:h-px after:bg-silver after:origin-left after:transition-transform after:duration-300 ${active ? "text-white after:scale-x-100" : "text-white/70 xl:hover:text-white after:scale-x-0 xl:hover:after:scale-x-100"}`;
 
   return (
     <nav
-      aria-label="Hovedmenu"
-      className="hidden lg:flex relative my-2 p-2 rounded-full bg-[linear-gradient(270.67deg,_#F2F2F2_-9.58%,_#C7C7C7_103.45%)_1] backdrop-blur-[10px]"
+      aria-label={t.nav.mainMenu}
+      className="hidden lg:flex relative"
     >
-      <div
-        className="absolute inset-0 rounded-full pointer-events-none"
-        style={BORDER_MASK_STYLE}
-      />
 
       <ul
         ref={listRef}
@@ -190,7 +186,7 @@ export default function NavMenu() {
             return (
               <li key={item.title} className="flex relative z-20">
                 <Link
-                  href={item.slug}
+                  href={href(item.slug)}
                   onClick={(e) => handleHomeHashAnchorClick(e, pathname)}
                   aria-current={isActive ? "page" : undefined}
                   className={linkClass(isActive)}
@@ -210,8 +206,8 @@ export default function NavMenu() {
               onMouseLeave={() => setServicesOpen(false)}
             >
               <Link
-                href={item.slug}
-                aria-current={pathname === item.slug ? "page" : undefined}
+                href={href(item.slug)}
+                aria-current={pathname === href(item.slug) ? "page" : undefined}
                 className={`${linkClass(isActive)} flex items-center gap-1.5`}
               >
                 {item.title}
@@ -229,7 +225,7 @@ export default function NavMenu() {
                 }
                 aria-expanded={servicesOpen}
                 aria-controls="services-dropdown"
-                aria-label="Vis alle behandlinger"
+                aria-label={t.nav.showAllTreatments}
                 className="sr-only focus:not-sr-only focus:absolute focus:-right-2 focus:top-1 focus:z-20 focus:rounded-full focus:bg-beige focus:px-2 focus:text-black"
               >
                 ▾
@@ -249,24 +245,26 @@ export default function NavMenu() {
                   visibility: servicesOpen ? "visible" : "hidden",
                 }}
               >
-                <div className="relative rounded-[24px] bg-beige text-black shadow-[0_24px_60px_rgba(0,0,0,0.35)] p-8">
+                <div className="relative overflow-hidden rounded-[24px] border border-white/80 bg-[#f8f7f4]/92 text-[#1d1a18] backdrop-blur-xl backdrop-saturate-150 shadow-[0_24px_60px_rgba(29,26,24,0.18),inset_0_1px_0_rgba(255,255,255,0.9)] p-8">
+                  <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#ffffff,transparent)]" />
                   <div className="grid grid-cols-4 gap-8">
-                    {groupServicePages(treatmentPages).map((group) => (
+                    {groupServicePages(treatmentPages, t.serviceGroups).map((group) => (
                       <div key={group.title}>
-                        <p className="mb-4 pb-3 border-b border-black/15 font-evolenta text-[15px] uppercase leading-[120%] text-brown">
-                          {group.title}
+                        <p className="mb-4 pb-3 flex items-center gap-2.5 border-b border-[#1d1a18]/12 font-evolenta text-[16px] uppercase tracking-[0.04em] leading-[120%]">
+                          <WaxBead className="size-4" />
+                          <span className="text-[#1d1a18]">{group.title}</span>
                         </p>
                         <ul className="flex flex-col gap-1">
                           {group.pages.map((page) => {
-                            const href = `/${page.slug}`;
-                            const current = pathname === href;
+                            const pageHref = page.path ?? href(`/${page.slug}`);
+                            const current = pathname === pageHref;
                             return (
                               <li key={page.slug}>
                                 <Link
-                                  href={href}
+                                  href={pageHref}
                                   onClick={() => setServicesOpen(false)}
                                   aria-current={current ? "page" : undefined}
-                                  className={`group/item flex items-center justify-between gap-2 rounded-[10px] -mx-3 px-3 py-2 font-montserrat text-[14px] leading-[130%] transition-colors hover:bg-black hover:text-beige ${current ? "bg-black/5 font-semibold" : "font-normal"}`}
+                                  className={`group/item flex items-center justify-between gap-2 rounded-[10px] -mx-3 px-3 py-2 font-montserrat text-[14px] leading-[130%] text-[#1d1a18]/80 transition-colors hover:bg-[#1d1a18]/[0.06] hover:text-[#1d1a18] ${current ? "bg-[#1d1a18]/[0.07] font-semibold text-[#1d1a18]" : "font-light"}`}
                                 >
                                   {page.navLabel || page.title}
                                   <span
@@ -283,16 +281,16 @@ export default function NavMenu() {
                       </div>
                     ))}
                   </div>
-                  <div className="mt-7 pt-5 border-t border-black/15 flex items-center justify-between gap-4">
-                    <p className="text-[13px] text-black/60">
-                      Boulevard Beauty Salon · Kongensgade 19, Horsens
+                  <div className="mt-7 pt-5 border-t border-[#1d1a18]/12 flex items-center justify-between gap-4">
+                    <p className="text-[13px] text-[#1d1a18]/55">
+                      {t.nav.salonLine}
                     </p>
                     <Link
-                      href="/services"
+                      href={href("/services")}
                       onClick={() => setServicesOpen(false)}
-                      className="rounded-full bg-black text-beige px-5 py-2.5 text-[13px] uppercase hover:bg-brown transition-colors"
+                      className="glass-shimmer rounded-full bg-[#1d1a18] border border-[#1d1a18] px-6 py-3 text-[12px] uppercase tracking-[0.06em] text-white transition-colors hover:bg-[#3a3430]"
                     >
-                      Alle behandlinger →
+                      {t.nav.allTreatments}
                     </Link>
                   </div>
                 </div>

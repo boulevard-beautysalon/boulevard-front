@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import ThinStarIcon from "@/components/shared/icons/ThinStarIcon";
+import PlusIcon from "@/components/shared/icons/PlusIcon";
+import WaxBead from "@/components/shared/decor/WaxBead";
 
 interface FaqItemProps {
   faqItem: { question: string; answer: string };
@@ -34,11 +35,19 @@ export default function FaqItem({ faqItem }: FaqItemProps) {
         <h3 className={`text-[16px] lg:text-[20px] font-light leading-[120%]`}>
           {question}
         </h3>
-        <ThinStarIcon
-          className={`size-5 lg:size-8 shrink-0 text-purple transition duration-300 ease-in-out will-change-transform ${
-            isShownMore ? "rotate-45" : "rotate-0"
+        <span
+          aria-hidden
+          className={`relative grid place-items-center size-8 lg:size-11 shrink-0 transition-transform duration-500 ease-out will-change-transform ${
+            isShownMore ? "scale-x-110 scale-y-90 rotate-12" : ""
           }`}
-        />
+        >
+          <WaxBead tone={isShownMore ? "honey" : "rose"} className="absolute inset-0 size-full" />
+          <PlusIcon
+            className={`relative size-3.5 lg:size-5 text-black/70 transition duration-300 ease-in-out ${
+              isShownMore ? "rotate-45" : "rotate-0"
+            }`}
+          />
+        </span>
       </div>
       <div
         className={`relative overflow-hidden transition-[max-height,opacity] duration-700 will-change-transform mt-1 backdrop-blur-[38px] rounded-[40px] ${
