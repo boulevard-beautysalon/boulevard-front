@@ -11,12 +11,14 @@ interface BeforeInstallPromptEvent extends Event {
 /**
  * "Install app" button. Uses the browser's install prompt where it exists
  * (Chrome, Edge, Android); on iPhone/iPad it shows how to add the site to the
- * home screen. Hidden when the site already runs as an installed app.
+ * home screen; elsewhere (no prompt yet, Firefox, desktop Safari) it shows
+ * where the browser's own install option is. Hidden only when the site
+ * already runs as an installed app, so the button is always visible.
  */
 export default function InstallAppButton({ className = "" }: { className?: string }) {
   const { t } = useT();
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
-  const [mode, setMode] = useState<"hidden" | "prompt" | "ios" | "installed">("hidden");
+  const [mode, setMode] = useState<"hidden" | "prompt" | "ios" | "manual" | "installed">("hidden");
   const [showHint, setShowHint] = useState(false);
 
   useEffect(() => {
@@ -41,6 +43,7 @@ export default function InstallAppButton({ className = "" }: { className?: strin
     const id = window.setTimeout(() => {
       if (standalone) setMode("hidden");
       else if (ios) setMode("ios");
+      else setMode((m) => (m === "hidden" ? "manual" : m));
     }, 0);
     return () => {
       window.clearTimeout(id);
@@ -60,11 +63,10 @@ export default function InstallAppButton({ className = "" }: { className?: strin
       <button
         type="button"
         onClick={async () => {
-          if (mode === "ios") {
+          if (mode === "ios" || mode === "manual" || !deferred) {
             setShowHint((v) => !v);
             return;
           }
-          if (!deferred) return;
           await deferred.prompt();
           const choice = await deferred.userChoice.catch(() => null);
           if (choice?.outcome === "accepted") setMode("installed");
@@ -79,7 +81,7 @@ export default function InstallAppButton({ className = "" }: { className?: strin
       </button>
       {showHint && (
         <p role="status" className="mt-2 rounded-[12px] bg-white px-4 py-3 text-[12px] leading-[140%] text-[#1d1a18] shadow-[0_10px_30px_rgba(29,26,24,0.12)]">
-          {t.footer.iosInstall}
+          {mode === "ios" ? t.footer.iosInstall : t.footer.desktopInstall}
         </p>
       )}
     </div>
