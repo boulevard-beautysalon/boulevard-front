@@ -4,6 +4,8 @@ import Cards from "@/components/gavekortPage/Cards";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs/Breadcrumbs";
 import Faq from "@/components/shared/faq/Faq";
 import { FaqSchema } from "@/components/shared/faq/FaqSchema";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { SCHEMA_IDS, SITE_URL } from "@/lib/siteUrl";
 import { GIFT_CARDS_QUERY } from "@/lib/queries";
 import { fetchSanityData } from "@/utils/fetchSanityData";
 import type { GiftCard } from "@/types/giftCard";
@@ -80,8 +82,44 @@ export default async function GavekortPage({
     () => [],
   );
 
+  // Product + Offer markup: each gift card amount is an offer in DKK, sold by
+  // the salon, delivered by e-mail. No ratings here (own reviews may not be
+  // marked up on the seller's own site).
+  const offers = cards
+    .filter((card) => card.amount > 0)
+    .map((card) => ({
+      "@type": "Offer",
+      name: `Gavekort ${card.amount} kr.`,
+      price: card.amount,
+      priceCurrency: "DKK",
+      availability: "https://schema.org/InStock",
+      url: card.stripeCheckoutUrl || `${SITE_URL}/gavekort`,
+      seller: { "@id": SCHEMA_IDS.localBusiness },
+    }));
+  const productSchema = offers.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": `${SITE_URL}/gavekort#product`,
+        name: "Gavekort til Boulevard Beauty Salon",
+        description: GAVEKORT_DESCRIPTION,
+        image: `${SITE_URL}/images/gavekortPage/design/gift-front.webp`,
+        brand: { "@type": "Brand", name: "Boulevard Beauty Salon" },
+        category: "Gift card",
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "DKK",
+          lowPrice: Math.min(...offers.map((o) => o.price)),
+          highPrice: Math.max(...offers.map((o) => o.price)),
+          offerCount: offers.length,
+          offers,
+        },
+      }
+    : null;
+
   return (
     <>
+      <JsonLd id="gavekort-product-schema" data={productSchema} />
       <Hero />
       <Breadcrumbs
         steps={breadcrumbSteps}

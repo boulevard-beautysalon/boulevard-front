@@ -27,6 +27,9 @@ export function getLocalizedCategory(value: string | null | undefined, lang: Loc
     value: category.value,
     label: texts?.label ?? category.label,
     serviceLabel: texts?.serviceLabel ?? category.serviceLabel,
-    servicePath: localizePath(lang === "en" ? category.servicePathEn : category.servicePath, lang),
+    // Service pages exist in Danish only for now, so English articles link to
+    // the Danish page (an /en/<slug> link would 404). Switch to servicePathEn
+    // once English service pages are published in Sanity.
+    servicePath: category.servicePath,
   };
 }

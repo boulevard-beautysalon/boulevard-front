@@ -20,6 +20,7 @@ import TableOfContents from "@/components/articlePage/toc/TableOfContents";
 import { localizePath, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { notFound } from "next/navigation";
+import { redirectToExistingLanguage } from "@/utils/redirectToExistingLanguage";
 
 type ArticlePageProps = PageProps<"/[lang]/blog/[article]">;
 
@@ -37,6 +38,7 @@ export async function generateMetadata({
     lang,
     path: localizePath(`/blog/${article}`, lang),
     pathForSlug: (slug) => `/blog/${slug}`,
+    ogType: "article",
   });
 }
 
@@ -56,6 +58,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const blogPosts = await fetchSanityData<BlogPost[]>(ALL_BLOG_POSTS_QUERY, { lang });
 
   if (!currentArticle) {
+    await redirectToExistingLanguage("blogPost", article, lang, (s) => `/blog/${s}`);
     notFound();
   }
 

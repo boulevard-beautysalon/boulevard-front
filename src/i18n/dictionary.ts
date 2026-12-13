@@ -106,6 +106,7 @@ const da = {
     noPosts: "Der er ingen artikler endnu.",
     readMore: "Læs mere",
     imageAlt: "Blog indlæg billede",
+    relatedLabel: "Relateret behandling",
     relatedText: "Se priser, forløb og ofte stillede spørgsmål.",
     seeTreatment: "Se behandlingen →",
     categories: {
@@ -283,6 +284,7 @@ const en: Dictionary = {
     noPosts: "No articles in English yet.",
     readMore: "Read more",
     imageAlt: "Blog post image",
+    relatedLabel: "Related treatment",
     relatedText: "See prices, the procedure and frequently asked questions.",
     seeTreatment: "See the treatment →",
     categories: {
