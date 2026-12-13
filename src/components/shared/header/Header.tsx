@@ -56,7 +56,7 @@ export default function Header({ servicePages = [] }: HeaderProps) {
           </Link>
 
           <div className="flex items-center gap-1.5">
-            <div className="relative z-50 flex items-center gap-2 sm:gap-3 lg:gap-6 xl:gap-10">
+            <div className="relative z-50 flex items-center gap-2 sm:gap-3 lg:gap-4 xl:gap-5 2xl:gap-10">
               <NavMenu />
               <LanguageSwitcher className="hidden lg:flex" />
               <HeaderSearch className="size-9 sm:size-10 lg:size-11" />
@@ -64,7 +64,7 @@ export default function Header({ servicePages = [] }: HeaderProps) {
                 href={bookingHref}
                 linkType={isExternalBooking ? "external" : "internal"}
                 variant="brown"
-                className="w-[92px] min-[400px]:w-[112px] sm:w-[119px] h-9 sm:h-10 lg:w-[180px] lg:h-11 shrink-0 rounded-none text-[11px] sm:text-[12px] lg:text-[14px]"
+                className="w-[92px] min-[400px]:w-[112px] sm:w-[119px] h-9 sm:h-10 lg:w-[150px] 2xl:w-[180px] lg:h-11 shrink-0 rounded-none text-[11px] sm:text-[12px] lg:text-[14px]"
                 onClick={() => setIsOpenBurgerMenu(false)}
               >
                 {t.nav.book}
