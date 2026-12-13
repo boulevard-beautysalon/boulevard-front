@@ -110,13 +110,18 @@ export default async function Course() {
             </div>
           </div>
 
-          <div className="relative sm:w-[calc(100%-267px-20px)] h-[150px] xs:h-50 sm:h-auto rounded-[16px] overflow-hidden">
-            <Image
-              src="/images/gavekortPage/design/gift-front.webp"
-              alt="Boulevard Beauty Salon gavekort"
-              fill
-              className="object-cover object-center"
-            />
+          <div className="sm:w-[calc(100%-267px-20px)] grid grid-cols-2 items-center gap-3 lg:gap-6 rounded-[16px] bg-white/60 p-3 lg:p-6">
+            {[
+              { src: "/images/gavekortPage/design/gift-front.webp", alt: "Boulevard Beauty Salon gavekort, forside" },
+              { src: "/images/gavekortPage/design/gift-back.webp", alt: "Boulevard Beauty Salon gavekort, bagside" },
+            ].map((card) => (
+              <div
+                key={card.src}
+                className="relative w-full aspect-[2494/1765] rounded-[10px] lg:rounded-[14px] overflow-hidden shadow-[0_14px_40px_rgba(29,26,24,0.16)]"
+              >
+                <Image src={card.src} alt={card.alt} fill sizes="(max-width: 640px) 50vw, 40vw" className="object-cover" />
+              </div>
+            ))}
           </div>
         </motion.div>
       </Container>

@@ -3,7 +3,6 @@ import Container from "@/components/shared/container/Container";
 import FaqList from "@/components/shared/faq/FaqList";
 import type { FaqSection } from "@/types/faq";
 import Image from "next/image";
-import SilverBadge from "@/components/shared/decor/SilverBadge";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
@@ -63,20 +62,7 @@ export default function Faq({ faq }: FaqProps) {
           <div className="absolute bottom-5 -right-15 w-[98px] h-[198px] bg-beige blur-[15px] rounded-full" />
         </motion.div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          exit="exit"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={fadeInAnimation({
-            delay: 0.2,
-            x: 40,
-            duration: 1,
-          })}
-          className="absolute top-[-19px] lg:top-[-24px] right-[-39px] lg:right-[-28px] w-[189px] lg:w-[270px] h-auto"
-        >
-          <SilverBadge className="ml-auto" />
-        </motion.div>
+        
         <motion.div
           initial="hidden"
           whileInView="visible"

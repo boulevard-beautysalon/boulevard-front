@@ -63,7 +63,7 @@ export default function SmallHeroSlider({
         duration: 1.5,
       })}
       className={twMerge(
-        "absolute bottom-[-360px] left-5 xs:left-auto sm:bottom-[-127px] lg:bottom-[-150px] xs:right-5 sm:right-8 lg:right-10 2xl:right-14 z-20 w-[calc(100%-40px)] xs:w-[260px] sm:w-[300px] lg:w-[400px] xl:w-[460px] 2xl:w-[520px] min-h-[326px] rounded-[18px] overflow-visible",
+        "absolute bottom-[-360px] left-5 xs:left-auto sm:bottom-[-60px] lg:bottom-[-68px] xs:right-5 sm:right-8 lg:right-10 2xl:right-14 z-20 w-[calc(100%-40px)] xs:w-[260px] sm:w-[300px] lg:w-[400px] xl:w-[460px] 2xl:w-[520px] min-h-[326px] rounded-[18px] overflow-visible",
         lightboxOpen && "no-doc-scroll",
       )}
     >

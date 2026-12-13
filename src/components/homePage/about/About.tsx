@@ -5,7 +5,6 @@ import FormButton from "@/components/shared/buttons/FormButton";
 import MarqueeLine from "@/components/shared/marquee/MarqueeLine";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
-import SilverBadge from "@/components/shared/decor/SilverBadge";
 import { ADDRESS_URL } from "@/constants/constants";
 
 export default async function About() {
@@ -13,21 +12,7 @@ export default async function About() {
   return (
     <section id="about" className="pb-14 lg:pb-20 scroll-mt-30">
       <Container className="relative lg:flex lg:flex-row-reverse lg:gap-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          exit="exit"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={fadeInAnimation({
-            delay: 1.2,
-            x: -40,
-            rotate: 10,
-            duration: 1,
-          })}
-          className="absolute -z-30 bottom-[-65px] lg:bottom-[-50px] right-0 lg:right-auto lg:left-[-66px] -z-10"
-        >
-          <SilverBadge />
-        </motion.div>
+        
         <motion.div
           initial="hidden"
           whileInView="visible"
