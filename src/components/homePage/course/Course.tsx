@@ -112,10 +112,10 @@ export default async function Course() {
 
           <div className="relative sm:w-[calc(100%-267px-20px)] h-[150px] xs:h-50 sm:h-auto rounded-[16px] overflow-hidden">
             <Image
-              src="/images/homePage/course/imageTwo.webp"
-              alt="Course image"
+              src="/images/gavekortPage/design/gift-front.webp"
+              alt="Boulevard Beauty Salon gavekort"
               fill
-              className="object-cover object-[center_65%]"
+              className="object-cover object-center"
             />
           </div>
         </motion.div>
