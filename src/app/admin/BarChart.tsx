@@ -26,17 +26,17 @@ export default function BarChart({
 
   return (
     <figure className="m-0">
-      <figcaption className="mb-2 text-[12px] font-medium uppercase tracking-[0.05em] text-[#9a9a9f]">{label}</figcaption>
+      <figcaption className="mb-2 text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--muted)]">{label}</figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={label}>
         {[0.5, 1].map((f) => (
           <g key={f}>
-            <line x1={padL} x2={W} y1={padT + plotH * (1 - f)} y2={padT + plotH * (1 - f)} stroke="#26262a" strokeWidth={1} />
-            <text x={padL - 6} y={padT + plotH * (1 - f) + 4} fontSize={10} textAnchor="end" fill="#8a8a8f">
+            <line x1={padL} x2={W} y1={padT + plotH * (1 - f)} y2={padT + plotH * (1 - f)} style={{ stroke: "var(--line)" }} strokeWidth={1} />
+            <text x={padL - 6} y={padT + plotH * (1 - f) + 4} fontSize={10} textAnchor="end" style={{ fill: "var(--muted)" }}>
               {Math.round(niceMax * f)}
             </text>
           </g>
         ))}
-        <line x1={padL} x2={W} y1={padT + plotH} y2={padT + plotH} stroke="#3a3a40" strokeWidth={1} />
+        <line x1={padL} x2={W} y1={padT + plotH} y2={padT + plotH} style={{ stroke: "var(--line-strong)" }} strokeWidth={1} />
         {data.map((d, i) => {
           const h = (d.value / niceMax) * plotH;
           const x = padL + i * step + gap / 2;
@@ -66,7 +66,7 @@ export default function BarChart({
               x={padL + i * step + step / 2}
               y={H - 6}
               fontSize={10}
-              fill="#8a8a8f"
+              style={{ fill: "var(--muted)" }}
               textAnchor={i === 0 ? "start" : i === data.length - 1 ? "end" : "middle"}
             >
               {fmt(data[i].day)}
