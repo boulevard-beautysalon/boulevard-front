@@ -11,9 +11,7 @@ interface BeforeInstallPromptEvent extends Event {
 /**
  * "Install app" button. Uses the browser's install prompt where it exists
  * (Chrome, Edge, Android); on iPhone/iPad it shows how to add the site to the
- * home screen; elsewhere (no prompt yet, Firefox, desktop Safari) it shows
- * where the browser's own install option is. Hidden only when the site
- * already runs as an installed app, so the button is always visible.
+ * home screen. Hidden when the site already runs as an installed app.
  */
 export default function InstallAppButton({ className = "" }: { className?: string }) {
   const { t } = useT();
@@ -41,6 +39,9 @@ export default function InstallAppButton({ className = "" }: { className?: strin
     window.addEventListener("appinstalled", onInstalled);
     // Decide the initial mode after mount (browser-only checks).
     const id = window.setTimeout(() => {
+      // Always offer the button (except inside the installed app). Browsers that
+      // never fire beforeinstallprompt (Firefox, Safari on Mac, or Chrome when
+      // the app is already installed) get a short how-to instead.
       if (standalone) setMode("hidden");
       else if (ios) setMode("ios");
       else setMode((m) => (m === "hidden" ? "manual" : m));
@@ -63,10 +64,11 @@ export default function InstallAppButton({ className = "" }: { className?: strin
       <button
         type="button"
         onClick={async () => {
-          if (mode === "ios" || mode === "manual" || !deferred) {
+          if (mode === "ios" || mode === "manual") {
             setShowHint((v) => !v);
             return;
           }
+          if (!deferred) return;
           await deferred.prompt();
           const choice = await deferred.userChoice.catch(() => null);
           if (choice?.outcome === "accepted") setMode("installed");

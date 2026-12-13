@@ -17,6 +17,7 @@ interface DynamicPageMetadataOptions {
   pathForSlug?: (slug: string) => string;
   defaultTitle?: string;
   defaultDescription?: string;
+  ogType?: "website" | "article";
 }
 
 export async function getDynamicPageMetadata({
@@ -27,6 +28,7 @@ export async function getDynamicPageMetadata({
   pathForSlug,
   defaultTitle,
   defaultDescription,
+  ogType,
 }: DynamicPageMetadataOptions): Promise<Metadata> {
   try {
     const pageData = await fetchSanityData<{
@@ -49,6 +51,7 @@ export async function getDynamicPageMetadata({
         languagePaths,
         defaultTitle,
         defaultDescription,
+        ogType,
       });
     }
   } catch (error) {

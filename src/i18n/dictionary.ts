@@ -44,7 +44,7 @@ const da = {
     installApp: "Installer app",
     installedApp: "Appen er installeret",
     iosInstall: "Tryk på Del-knappen i Safari og vælg “Føj til hjemmeskærm”.",
-    desktopInstall: "I Chrome eller Edge: klik på installér-ikonet i adresselinjen, eller åbn menuen ⋮ og vælg “Installer Boulevard”. På Android: menu ⋮ → “Føj til startskærm”.",
+    desktopInstall: "Klik på installer-ikonet i adresselinjen, eller åbn browsermenuen og vælg “Installer app” / “Føj til hjemmeskærm”.",
     legal: "Juridisk",
   },
   home: {
@@ -223,7 +223,7 @@ const en: Dictionary = {
     installApp: "Install app",
     installedApp: "App installed",
     iosInstall: "In Safari, tap the Share button and choose “Add to Home Screen”.",
-    desktopInstall: "In Chrome or Edge: click the install icon in the address bar, or open the ⋮ menu and choose “Install Boulevard”. On Android: ⋮ menu → “Add to Home screen”.",
+    desktopInstall: "Click the install icon in the address bar, or open the browser menu and choose “Install app” / “Add to Home Screen”.",
     legal: "Legal",
   },
   home: {

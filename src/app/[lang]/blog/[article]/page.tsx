@@ -38,6 +38,7 @@ export async function generateMetadata({
     lang,
     path: localizePath(`/blog/${article}`, lang),
     pathForSlug: (slug) => `/blog/${slug}`,
+    ogType: "article",
   });
 }
 
