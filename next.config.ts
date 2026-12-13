@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // URLs from the old site that Google still has (Search Console, Dec 2026).
+  // Each goes to the page that now covers it, so links and rankings carry over.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/om-os", permanent: true },
+      { source: "/contact", destination: "/om-os", permanent: true },
+      { source: "/booking-manicure", destination: "/negle-horsens", permanent: true },
+      { source: "/booking-bodycare", destination: "/voksbehandling-horsens", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
