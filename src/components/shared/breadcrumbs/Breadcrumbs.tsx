@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Container from "../container/Container";
+import { SITE_URL } from "@/lib/siteUrl";
 
 export interface BreadcrumbStep {
   label: string;
@@ -24,12 +25,8 @@ type BreadcrumbListSchema = {
   }>;
 };
 
-const DEFAULT_SITE_URL = "https://boulevardsalon.dk";
-
 function getBaseUrl(): string {
-  const envUrl = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!envUrl) return DEFAULT_SITE_URL;
-  return envUrl.replace(/\/+$/, "");
+  return SITE_URL;
 }
 
 function toAbsoluteUrl(baseUrl: string, href: string): string {

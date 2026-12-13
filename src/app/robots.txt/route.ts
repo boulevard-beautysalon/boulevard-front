@@ -1,42 +1,32 @@
 import { NextResponse } from "next/server";
-import { headers } from "next/headers";
+import { SITE_URL } from "@/lib/siteUrl";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
-const DEFAULT_BASE_URL = "https://boulevard-horsens-frontend.vercel.app";
-
-function normalizeBaseUrl(url: string): string {
-  return url.replace(/\/+$/, "");
-}
+// Search engines and AI answer engines are allowed everywhere except the API.
+// /_next/image is no longer blocked: Google must be able to fetch page images.
+// The AI crawlers are listed explicitly so a future blanket rule can't shut
+// them out by accident (ChatGPT search relies on OAI-SearchBot + Bing).
+const AI_AND_SEARCH_BOTS = [
+  "Googlebot",
+  "Bingbot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "GPTBot",
+  "PerplexityBot",
+  "ClaudeBot",
+  "Applebot",
+];
 
 export async function GET() {
-  const headersList = await headers();
-  const host = headersList.get("host") || headersList.get("x-forwarded-host");
-
-  let baseUrl = SITE_URL || "";
-
-  if (!baseUrl) {
-    if (host) {
-      const protocol =
-        headersList.get("x-forwarded-proto") ||
-        (process.env.NODE_ENV === "production" ? "https" : "http");
-      baseUrl = `${protocol}://${host}`;
-    } else {
-      baseUrl = DEFAULT_BASE_URL;
-    }
-  }
-
-  const normalizedBaseUrl = normalizeBaseUrl(baseUrl);
-  const hostName = normalizedBaseUrl
-    .replace(/^https?:\/\//, "")
-    .replace(/\/$/, "");
+  const botRules = AI_AND_SEARCH_BOTS.map(
+    (bot) => `User-agent: ${bot}\nAllow: /\nDisallow: /api/\n`,
+  ).join("\n");
 
   const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /_next/image
 
-Host: ${hostName}
-Sitemap: ${normalizedBaseUrl}/sitemap.xml
+${botRules}
+Sitemap: ${SITE_URL}/sitemap.xml
 `;
 
   return new NextResponse(robotsTxt, {

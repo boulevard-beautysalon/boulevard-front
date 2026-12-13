@@ -2,9 +2,7 @@ import { SchemaJson } from "@/components/shared/SchemaJson";
 import type { BlogPost } from "@/types/blogPost";
 import { getBlogPostCardImageUrl } from "@/utils/getBlogPostImageUrl";
 
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://boulevardsalon.dk"
-).replace(/\/+$/, "");
+import { SCHEMA_IDS, SITE_URL } from "@/lib/siteUrl";
 
 function toAbsoluteUrl(url: string): string {
   if (/^https?:\/\//i.test(url)) return url;
@@ -32,10 +30,10 @@ export function ArticleSchema({ article }: ArticleSchemaProps) {
     datePublished: publishedAt,
     dateModified: modifiedAt,
     author: {
-      "@id": "https://boulevardsalon.dk/#organization",
+      "@id": SCHEMA_IDS.organization,
     },
     publisher: {
-      "@id": "https://boulevardsalon.dk/#organization",
+      "@id": SCHEMA_IDS.organization,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
