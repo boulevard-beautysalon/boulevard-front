@@ -152,7 +152,7 @@ export default async function Footer() {
               </nav>
               <a href={CREDIT_URL} target="_blank" rel="noopener noreferrer" className={`flex shrink-0 items-center gap-2 whitespace-nowrap ${link}`}>
                 <span>Created by</span>
-                <Image src="/images/footer/webbond-planet.webp" alt="" width={22} height={22} className="size-[22px] shrink-0" />
+                <Image src="/images/footer/webbond-planet.webp" alt="" width={22} height={22} className="size-[22px] shrink-0 spin-slow" />
                 <Image src="/images/footer/webbond-wordmark.webp" alt="WEBBOND" width={76} height={9} className="block h-[9px] w-[76px] shrink-0" />
               </a>
             </div>

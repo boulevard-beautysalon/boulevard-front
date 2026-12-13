@@ -1,4 +1,5 @@
 "use client";
+import WaxBead from "@/components/shared/decor/WaxBead";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -244,12 +245,14 @@ export default function NavMenu() {
                   visibility: servicesOpen ? "visible" : "hidden",
                 }}
               >
-                <div className="relative rounded-[24px] bg-beige text-black shadow-[0_24px_60px_rgba(0,0,0,0.35)] p-8">
+                <div className="relative overflow-hidden rounded-[24px] border border-white/10 bg-[#1d1a18]/92 text-white backdrop-blur-xl backdrop-saturate-150 shadow-[0_24px_60px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] p-8">
+                  <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#c9c6c2,transparent)]" />
                   <div className="grid grid-cols-4 gap-8">
                     {groupServicePages(treatmentPages, t.serviceGroups).map((group) => (
                       <div key={group.title}>
-                        <p className="mb-4 pb-3 border-b border-black/15 font-evolenta text-[15px] uppercase leading-[120%] text-brown">
-                          {group.title}
+                        <p className="mb-4 pb-3 flex items-center gap-2.5 border-b border-white/10 font-evolenta text-[16px] uppercase tracking-[0.04em] leading-[120%]">
+                          <WaxBead className="size-4" />
+                          <span className="text-metal">{group.title}</span>
                         </p>
                         <ul className="flex flex-col gap-1">
                           {group.pages.map((page) => {
@@ -261,7 +264,7 @@ export default function NavMenu() {
                                   href={pageHref}
                                   onClick={() => setServicesOpen(false)}
                                   aria-current={current ? "page" : undefined}
-                                  className={`group/item flex items-center justify-between gap-2 rounded-[10px] -mx-3 px-3 py-2 font-montserrat text-[14px] leading-[130%] transition-colors hover:bg-black hover:text-beige ${current ? "bg-black/5 font-semibold" : "font-normal"}`}
+                                  className={`group/item flex items-center justify-between gap-2 rounded-[10px] -mx-3 px-3 py-2 font-montserrat text-[14px] leading-[130%] text-white/85 transition-colors hover:bg-white/10 hover:text-white ${current ? "bg-white/10 font-semibold text-white" : "font-light"}`}
                                 >
                                   {page.navLabel || page.title}
                                   <span
@@ -278,14 +281,14 @@ export default function NavMenu() {
                       </div>
                     ))}
                   </div>
-                  <div className="mt-7 pt-5 border-t border-black/15 flex items-center justify-between gap-4">
-                    <p className="text-[13px] text-black/60">
+                  <div className="mt-7 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+                    <p className="text-[13px] text-white/55">
                       {t.nav.salonLine}
                     </p>
                     <Link
                       href={href("/services")}
                       onClick={() => setServicesOpen(false)}
-                      className="rounded-full bg-black text-beige px-5 py-2.5 text-[13px] uppercase hover:bg-brown transition-colors"
+                      className="glass-shimmer metal-silver rounded-full border border-white/70 px-6 py-3 text-[12px] uppercase tracking-[0.06em] text-black transition-[filter] hover:brightness-105"
                     >
                       {t.nav.allTreatments}
                     </Link>
