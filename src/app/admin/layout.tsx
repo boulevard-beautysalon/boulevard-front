@@ -13,7 +13,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const lang = toAdminLang((await cookies()).get(LANG_COOKIE)?.value);
   return (
     <html lang={lang}>
-      <body className="min-h-dvh bg-[#f4f4f2] text-[14px] text-[#1d1a18] antialiased" style={{ fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif" }}>
+      <body className="min-h-dvh bg-[#0c0c0d] text-[14px] text-[#e4e4e7] antialiased [color-scheme:dark]" style={{ fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif" }}>
         {children}
       </body>
     </html>

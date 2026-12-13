@@ -14,7 +14,11 @@ const str = (fd: FormData, k: string, max = 200) => {
 };
 const back = (fd: FormData) => {
   const p = str(fd, "p", 10);
-  return p ? `/admin?p=${encodeURIComponent(p)}` : "/admin";
+  const tab = str(fd, "tab", 20);
+  const q = new URLSearchParams();
+  if (tab && /^[a-z]+$/.test(tab)) q.set("tab", tab);
+  if (p && /^[a-z0-9]+$/.test(p)) q.set("p", p);
+  return q.size ? `/admin?${q}` : "/admin";
 };
 
 export async function login(fd: FormData) {

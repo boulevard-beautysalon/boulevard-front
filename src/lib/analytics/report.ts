@@ -342,6 +342,6 @@ export function demoReport(range: Range): Report {
       { id: 1, month: range.from.slice(0, 7), channel: "meta_ads", campaign: "voks-december", amount: 2500, note: "Demo" },
       { id: 2, month: range.from.slice(0, 7), channel: "google_organic", campaign: null, amount: 3500, note: "SEO (demo)" },
     ],
-    results: [{ id: 1, month: range.from.slice(0, 7), channel: "instagram", bookings: 4, revenue: null, note: "Запис через Direct (demo)" }],
+    results: [{ id: 1, month: range.from.slice(0, 7), channel: "instagram", bookings: 4, revenue: null, note: "Instagram Direct (demo)" }],
   };
 }
