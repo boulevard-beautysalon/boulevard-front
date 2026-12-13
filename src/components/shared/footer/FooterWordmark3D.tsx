@@ -86,7 +86,7 @@ export default function FooterWordmark3D({
       style={{
         backgroundImage: SILVER,
         fontSize: "17cqw",
-        filter: "drop-shadow(0 2px 1px rgba(90,75,60,0.35)) drop-shadow(0 10px 24px rgba(90,75,60,0.18))",
+        filter: "drop-shadow(0 2px 1px rgba(0,0,0,0.45)) drop-shadow(0 12px 28px rgba(0,0,0,0.35))",
       }}
     >
       {text}
@@ -123,7 +123,7 @@ export default function FooterWordmark3D({
         </motion.div>
       )}
       {/* soft floor reflection under the letters */}
-      <div className="pointer-events-none mx-auto mt-2 h-6 w-[90%] rounded-[50%] bg-black/10 blur-xl" />
+      <div className="pointer-events-none mx-auto mt-2 h-6 w-[90%] rounded-[50%] bg-white/8 blur-xl" />
     </div>
   );
 }

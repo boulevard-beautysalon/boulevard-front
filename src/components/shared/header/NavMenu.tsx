@@ -164,7 +164,7 @@ export default function NavMenu() {
 
   /* Plain text links in the continuous header bar; the active one gets a taupe underline. */
   const linkClass = (active: boolean) =>
-    `relative z-10 px-2 xl:px-3 py-3 font-montserrat text-[13px] xl:text-[14px] font-normal uppercase tracking-[0.06em] leading-[120%] outline-none transition-colors duration-300 ease-out focus-visible:text-black after:absolute after:left-2 after:right-2 xl:after:left-3 xl:after:right-3 after:bottom-1 after:h-px after:bg-brown after:origin-left after:transition-transform after:duration-300 ${active ? "text-black after:scale-x-100" : "text-black/65 xl:hover:text-black after:scale-x-0 xl:hover:after:scale-x-100"}`;
+    `relative z-10 px-2 xl:px-3 py-3 font-montserrat text-[13px] xl:text-[14px] font-normal uppercase tracking-[0.06em] leading-[120%] outline-none transition-colors duration-300 ease-out focus-visible:text-white after:absolute after:left-2 after:right-2 xl:after:left-3 xl:after:right-3 after:bottom-1 after:h-px after:bg-silver after:origin-left after:transition-transform after:duration-300 ${active ? "text-white after:scale-x-100" : "text-white/70 xl:hover:text-white after:scale-x-0 xl:hover:after:scale-x-100"}`;
 
   return (
     <nav

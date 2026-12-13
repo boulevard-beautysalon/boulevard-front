@@ -9,7 +9,7 @@
      taupe boucle armchair, silver-white mirror lettering. Token names kept for compatibility. */
   --breakpoint-xs: 27rem;
 
-  --color-beige: #faf9f7;
+  --color-beige: #f4f1ec;
   --color-beige-light: #ffffff;
   --color-black: #2c2825;
   --color-brown: #85776b;
@@ -43,7 +43,8 @@
   }
 
   body {
-    background: var(--color-beige);
+    /* --site-bg: tone picked with the preview-only switcher */
+    background: var(--site-bg, var(--color-beige));
     color: var(--color-black);
     font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
   }

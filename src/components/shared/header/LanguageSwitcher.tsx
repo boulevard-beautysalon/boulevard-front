@@ -68,7 +68,7 @@ export default function LanguageSwitcher({
             lang={code}
             onClick={onNavigate}
             aria-current={active ? "true" : undefined}
-            className={`px-1.5 py-1.5 leading-none border-b transition-colors ${active ? "border-current text-black" : "border-transparent text-black/45 hover:text-black"}`}
+            className={`px-1.5 py-1.5 leading-none border-b transition-colors ${active ? "border-current text-white" : "border-transparent text-white/50 hover:text-white"}`}
           >
             {code}
           </Link>

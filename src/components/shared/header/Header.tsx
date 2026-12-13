@@ -39,8 +39,8 @@ export default function Header({ servicePages = [] }: HeaderProps) {
       <header className="fixed z-50 left-0 right-0 top-0">
         {/* One continuous frosted-glass bar across the full width */}
         <div
-          className={`absolute inset-0 -z-10 border-b border-black/10 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-300 ease-in-out ${
-            scrollPosition > 20 ? "bg-white/85 shadow-[0_6px_30px_rgba(60,50,40,0.08)]" : "bg-white/70"
+          className={`absolute inset-0 -z-10 border-b border-white/10 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-300 ease-in-out ${
+            scrollPosition > 20 ? "bg-[#1d1a18]/92 shadow-[0_6px_30px_rgba(0,0,0,0.25)]" : "bg-[#1d1a18]/80"
           }`}
           aria-hidden
         />
@@ -50,9 +50,9 @@ export default function Header({ servicePages = [] }: HeaderProps) {
             className="relative z-50 shrink-0 px-3 py-1.5 outline-none font-evolenta text-[20px] lg:text-[28px] leading-none font-normal uppercase tracking-[0.06em]"
           >
             {/* corner brackets like the BOULEVARD sign on the salon mirror */}
-            <span aria-hidden className="absolute left-0 top-0 size-2.5 border-l border-t border-taupe" />
-            <span aria-hidden className="absolute right-0 bottom-0 size-2.5 border-r border-b border-taupe" />
-            <span className="text-pewter">Boulevard</span>
+            <span aria-hidden className="absolute left-0 top-0 size-2.5 border-l border-t border-silver/70" />
+            <span aria-hidden className="absolute right-0 bottom-0 size-2.5 border-r border-b border-silver/70" />
+            <span className="text-metal">Boulevard</span>
           </Link>
 
           <div className="flex items-center gap-1.5">
