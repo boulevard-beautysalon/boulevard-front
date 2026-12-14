@@ -25,7 +25,7 @@ export default async function Services({ services }: ServicesProps) {
       title: service.title,
       description: service.homePageDescription?.trim() ?? "",
       image: service.homePageImage!,
-      link: servicePagePath(service.slug) ?? localizePath(`/services#${service.slug}`, lang),
+      link: servicePagePath(service.slug, lang) ?? localizePath(`/services#${service.slug}`, lang),
     }));
 
   return (
