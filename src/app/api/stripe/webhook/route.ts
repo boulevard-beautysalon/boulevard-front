@@ -310,7 +310,7 @@ export async function POST(req: Request) {
       }),
     );
 
-    await resend.emails.send({
+    const { data: emailData, error: emailError } = await resend.emails.send({
       from: `Boulevard Beauty Salon <${SENDER_EMAIL_ADDRESS}>`,
       to: customerEmail,
       subject: "Tak for dit køb af gavekort",
@@ -322,7 +322,20 @@ export async function POST(req: Request) {
         },
       ],
     });
+    if (emailError) {
+      // Resend returns errors instead of throwing. Fail the webhook so Stripe
+      // shows the error and retries, instead of marking the event as delivered.
+      console.error("Resend failed to send gift card email.", {
+        to: customerEmail,
+        error: emailError,
+      });
+      return NextResponse.json(
+        { error: "Failed to send gift card email.", details: emailError.message },
+        { status: 502 },
+      );
+    }
     logWebhookStep("Customer email sent", {
+      emailId: emailData?.id,
       to: customerEmail,
       subject: "Tak for dit køb af gavekort",
     });
