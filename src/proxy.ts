@@ -25,7 +25,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip API routes, Next internals and any file with an extension
+  // Skip API routes, the stats dashboard (/admin), Next internals and any file with an extension
   // (robots.txt, sitemap.xml, images, fonts, favicon…).
-  matcher: ["/((?!api|_next|.*\\..*).*)"],
+  matcher: ["/((?!api|admin|_next|.*\\..*).*)"],
 };

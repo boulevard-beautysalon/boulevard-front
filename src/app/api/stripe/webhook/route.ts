@@ -6,6 +6,7 @@ import { client } from "@/lib/sanityClient";
 import { GIFT_CARDS_QUERY } from "@/lib/queries";
 import { GiftCardCustomerEmail } from "@/components/shared/emailTemplates/GiftCardCustomerEmail";
 import type { GiftCard } from "@/types/giftCard";
+import { recordSale } from "@/lib/analytics/sales";
 
 export const runtime = "nodejs";
 
@@ -192,6 +193,15 @@ export async function POST(req: Request) {
     sessionId: session.id,
     currency: session.currency,
     amountTotal: session.amount_total,
+  });
+
+  // Stats dashboard (/admin): revenue by channel. Never blocks the email below.
+  await recordSale({
+    id: session.id,
+    kind: "gift",
+    amount: (session.amount_total ?? 0) / 100,
+    currency: session.currency,
+    visitId: session.client_reference_id,
   });
 
   const customerEmail =
