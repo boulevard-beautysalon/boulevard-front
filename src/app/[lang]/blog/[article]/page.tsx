@@ -5,8 +5,6 @@ import { fetchSanityData } from "@/utils/fetchSanityData";
 import Faq from "@/components/shared/faq/Faq";
 import ContentSection from "@/components/articlePage/contentSection/ContentSection";
 import Container from "@/components/shared/container/Container";
-import { Suspense } from "react";
-import Loader from "@/components/shared/loader/Loader";
 import RecommendedPostsMobile from "@/components/articlePage/recommendedPosts/RecommendedPostsMobile";
 import RecommendedPostsDesktop from "@/components/articlePage/recommendedPosts/RecommendedPostsDesktop";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs/Breadcrumbs";
@@ -22,6 +20,7 @@ import TableOfContents from "@/components/articlePage/toc/TableOfContents";
 import { localizePath, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { notFound } from "next/navigation";
+import { redirectToExistingLanguage } from "@/utils/redirectToExistingLanguage";
 
 type ArticlePageProps = PageProps<"/[lang]/blog/[article]">;
 
@@ -39,6 +38,7 @@ export async function generateMetadata({
     lang,
     path: localizePath(`/blog/${article}`, lang),
     pathForSlug: (slug) => `/blog/${slug}`,
+    ogType: "article",
   });
 }
 
@@ -58,6 +58,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const blogPosts = await fetchSanityData<BlogPost[]>(ALL_BLOG_POSTS_QUERY, { lang });
 
   if (!currentArticle) {
+    await redirectToExistingLanguage("blogPost", article, lang, (s) => `/blog/${s}`);
     notFound();
   }
 
@@ -94,7 +95,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <ArticleSchema article={currentArticle} />
       <SchemaJson schemaJson={schemaJson} />
       <FaqSchema faqItems={currentArticle.faq?.items} id="article-faq-schema" />
-      <Suspense fallback={<Loader />}>
+      <>
         <Hero article={currentArticle} />
         <Breadcrumbs
           steps={breadcrumbSteps}
@@ -124,7 +125,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           />
         </div>
         {currentArticle.faq && <Faq faq={currentArticle.faq} />}
-      </Suspense>
+      </>
     </>
   );
 }

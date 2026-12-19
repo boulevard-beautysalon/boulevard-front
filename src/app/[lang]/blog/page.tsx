@@ -1,7 +1,5 @@
 import Hero from "@/components/blogPage/hero/Hero";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs/Breadcrumbs";
-import { Suspense } from "react";
-import Loader from "@/components/shared/loader/Loader";
 import BlogList from "@/components/blogPage/blogList/BlogList";
 import { ALL_BLOG_POSTS_QUERY } from "@/lib/queries";
 import { fetchSanityData } from "@/utils/fetchSanityData";
@@ -50,9 +48,9 @@ export default async function BlogPage({ params }: PageProps<"/[lang]/blog">) {
         currentPath={localizePath("/blog", lang)}
         className="pb-6 lg:pb-8"
       />
-      <Suspense fallback={<Loader />}>
+      <>
         <BlogList blogPosts={blogPosts} />
-      </Suspense>
+      </>
     </>
   );
 }

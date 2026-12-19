@@ -20,9 +20,7 @@ import { getWorkingHours } from "@/utils/getWorkingHours";
 import Course from "@/components/homePage/course/Course";
 import Results from "@/components/homePage/results/Results";
 import Team from "@/components/homePage/team/Team";
-import Loader from "@/components/shared/loader/Loader";
 import Reviews from "@/components/homePage/reviews/Reviews";
-import { Suspense } from "react";
 import Faq from "@/components/shared/faq/Faq";
 import { FaqSchema } from "@/components/shared/faq/FaqSchema";
 import Blog from "@/components/homePage/blog/Blog";
@@ -72,27 +70,27 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         showNav={false}
       />
       <Hero />
-      <Suspense fallback={<Loader className="h-[680px]" />}>
+      <>
         <Services services={services} />
-      </Suspense>
+      </>
       <Results data={results} />
       <MarqueeLine variant="black" className="mb-14" />
       <Course />
-      <Suspense fallback={<Loader className="h-[780px] lg:h-[425px]" />}>
+      <>
         <Prices from={workingHours?.from} to={workingHours?.to} />
-      </Suspense>
+      </>
       <About />
-      <Suspense fallback={<Loader className="h-[425px]" />}>
+      <>
         <Team teamMembers={teamMembers} />
-      </Suspense>
-      <Suspense fallback={<Loader className="h-[425px]" />}>
+      </>
+      <>
         <Reviews reviews={googleReviews} />
-      </Suspense>
+      </>
       <MarqueeLine variant="black" className="mb-9 lg:mb-16" />
       <FaqSchema faqItems={homeFaq?.faq?.items} id="home-faq-schema" />
-      <Suspense fallback={<Loader className="h-[425px]" />}>
+      <>
         <Faq faq={homeFaq?.faq} />
-      </Suspense>
+      </>
       <Blog />
     </>
   );

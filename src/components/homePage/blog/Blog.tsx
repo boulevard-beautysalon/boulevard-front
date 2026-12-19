@@ -1,7 +1,5 @@
 import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
-import { Suspense } from "react";
-import Loader from "@/components/shared/loader/Loader";
 import { fetchSanityData } from "@/utils/fetchSanityData";
 import { ALL_BLOG_POSTS_QUERY } from "@/lib/queries";
 import { BlogPost } from "@/types/blogPost";
@@ -34,9 +32,9 @@ export default async function Blog() {
             {t.home.blogTitle}
           </h2>
         </motion.div>
-        <Suspense fallback={<Loader />}>
+        <>
           <BlogList postsList={postsList} />
-        </Suspense>
+        </>
       </Container>
     </section>
   );

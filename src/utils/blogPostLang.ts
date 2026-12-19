@@ -27,6 +27,7 @@ export function getLocalizedCategory(value: string | null | undefined, lang: Loc
     value: category.value,
     label: texts?.label ?? category.label,
     serviceLabel: texts?.serviceLabel ?? category.serviceLabel,
-    servicePath: localizePath(lang === "en" ? category.servicePathEn : category.servicePath, lang),
+    servicePath:
+      lang === "en" ? localizePath(category.servicePathEn, "en") : category.servicePath,
   };
 }

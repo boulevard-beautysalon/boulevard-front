@@ -4,8 +4,7 @@ import type { MouseEventHandler } from "react";
 import { usePathname } from "next/navigation";
 
 import Button from "@/components/shared/buttons/Button";
-import HeroGallerySlider from "./HeroGallerySlider";
-import { HERO_GALLERY_IMAGES } from "./heroImages";
+import Image from "next/image";
 import Container from "@/components/shared/container/Container";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
@@ -29,7 +28,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[882px] sm:min-h-[640px] lg:min-h-[820px] mb-25 sm:mb-[96px] lg:mb-[104px]"
+      className="relative w-full min-h-[882px] sm:min-h-[640px] lg:min-h-[max(640px,min(820px,100svh))] mb-25 sm:mb-[96px] lg:mb-[104px]"
     >
       <div
         className="absolute -z-10 inset-0 w-full h-full rounded-b-[36px]"
@@ -39,7 +38,16 @@ export default function Hero() {
         }}
       />
       <div className="absolute -z-20 inset-0 w-full h-full rounded-b-[36px] overflow-hidden">
-        <HeroGallerySlider images={HERO_GALLERY_IMAGES} />
+        {/* One calm photo (the BOULEVARD mirror sign) instead of a slideshow. */}
+        <Image
+          src="/images/homePage/hero/imageThree.webp"
+          alt="BOULEVARD Beauty Salon skilt på spejlet i salonen i Horsens"
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover"
+        />
       </div>
 
       <Container className="relative pt-[134px] lg:pt-[151px]">
@@ -54,7 +62,7 @@ export default function Hero() {
             opacity: 0.01,
             duration: 1.5,
           })}
-          className="max-w-[430px] sm:max-w-[517px] mb-9 font-evolenta text-[40px] lg:text-[72px] leading-[120%] font-normal uppercase text-beige"
+          className="max-w-[430px] sm:max-w-[560px] lg:max-w-[640px] mb-9 font-evolenta text-[40px] lg:text-[72px] leading-[120%] font-normal uppercase text-beige"
         >
           {t.home.heroTitle}
         </motion.h1>
