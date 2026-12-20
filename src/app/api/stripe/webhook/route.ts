@@ -108,6 +108,52 @@ function logWebhookStep(step: string, details?: Record<string, unknown>) {
   console.info(`[stripe-webhook] ${step}`, details || {});
 }
 
+const SENT_MARKER = "gift_card_email_sent";
+
+function getPaymentIntentId(session: Stripe.Checkout.Session): string | undefined {
+  return typeof session.payment_intent === "string"
+    ? session.payment_intent
+    : session.payment_intent?.id;
+}
+
+// One purchase must give exactly one email and one Telegram message, even when
+// Stripe delivers the same event several times (retries, manual "Resend").
+// The marker lives in the PaymentIntent metadata; writing it needs the Stripe
+// key to have PaymentIntents "Write". Without it we rely on Resend's 24h
+// idempotency key alone, which still stops duplicate emails.
+async function wasAlreadySent(
+  stripeClient: Stripe,
+  session: Stripe.Checkout.Session,
+): Promise<boolean> {
+  const paymentIntentId = getPaymentIntentId(session);
+  if (!paymentIntentId) return false;
+  try {
+    const paymentIntent = await stripeClient.paymentIntents.retrieve(paymentIntentId);
+    return Boolean(paymentIntent.metadata?.[SENT_MARKER]);
+  } catch (error: unknown) {
+    console.error("Could not read sent marker.", getErrorMessage(error));
+    return false;
+  }
+}
+
+async function markAsSent(
+  stripeClient: Stripe,
+  session: Stripe.Checkout.Session,
+): Promise<void> {
+  const paymentIntentId = getPaymentIntentId(session);
+  if (!paymentIntentId) return;
+  try {
+    await stripeClient.paymentIntents.update(paymentIntentId, {
+      metadata: { [SENT_MARKER]: new Date().toISOString() },
+    });
+  } catch (error: unknown) {
+    console.error(
+      "Could not write sent marker (Stripe key needs PaymentIntents Write).",
+      getErrorMessage(error),
+    );
+  }
+}
+
 async function getReceiptUrlFromSession(
   stripeClient: Stripe,
   session: Stripe.Checkout.Session,
@@ -204,6 +250,14 @@ export async function POST(req: Request) {
       { error: "Customer email is missing in checkout session." },
       { status: 400 },
     );
+  }
+
+  if (await wasAlreadySent(stripe, session)) {
+    logWebhookStep("Event ignored: gift card email already sent", {
+      eventId: event.id,
+      sessionId: session.id,
+    });
+    return NextResponse.json({ received: true, duplicate: true });
   }
 
   try {
@@ -346,6 +400,9 @@ export async function POST(req: Request) {
           content: certificateBuffer.toString("base64"),
         },
       ],
+    }, {
+      // Same purchase -> same key, so Resend sends it only once within 24h.
+      idempotencyKey: `gift-card-email/${session.id}`,
     });
     if (emailError) {
       // Resend returns errors instead of throwing. Fail the webhook so Stripe
@@ -364,6 +421,8 @@ export async function POST(req: Request) {
       to: customerEmail,
       subject: "Tak for dit køb af gavekort",
     });
+
+    await markAsSent(stripe, session);
 
     // The email is already sent: a Telegram failure must not fail the webhook,
     // or Stripe would retry and the customer would get the email twice.
