@@ -8,6 +8,7 @@ import HeaderWithNav from "@/components/shared/header/HeaderWithNav";
 import Footer from "@/components/shared/footer/Footer";
 import ConsentManager from "@/components/shared/consent/ConsentManager";
 import PwaRegister from "@/components/shared/pwa/PwaRegister";
+import Tracker from "@/components/shared/analytics/Tracker";
 import { getDefaultMetadata } from "@/utils/getDefaultMetadata";
 import { OrganizationSchema } from "@/components/shared/OrganizationSchema";
 import { WebPageSchema } from "@/components/shared/WebPageSchema";
@@ -86,6 +87,7 @@ export default async function RootLayout({
           <Footer />
           <ConsentManager gtmId={GTM_ID} />
           <PwaRegister />
+          <Tracker />
         </LangProvider>
       </body>
     </html>
