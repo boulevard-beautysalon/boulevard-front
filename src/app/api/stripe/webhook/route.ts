@@ -108,6 +108,52 @@ function logWebhookStep(step: string, details?: Record<string, unknown>) {
   console.info(`[stripe-webhook] ${step}`, details || {});
 }
 
+const SENT_MARKER = "gift_card_email_sent";
+
+function getPaymentIntentId(session: Stripe.Checkout.Session): string | undefined {
+  return typeof session.payment_intent === "string"
+    ? session.payment_intent
+    : session.payment_intent?.id;
+}
+
+// One purchase must give exactly one email and one Telegram message, even when
+// Stripe delivers the same event several times (retries, manual "Resend").
+// The marker lives in the PaymentIntent metadata; writing it needs the Stripe
+// key to have PaymentIntents "Write". Without it we rely on Resend's 24h
+// idempotency key alone, which still stops duplicate emails.
+async function wasAlreadySent(
+  stripeClient: Stripe,
+  session: Stripe.Checkout.Session,
+): Promise<boolean> {
+  const paymentIntentId = getPaymentIntentId(session);
+  if (!paymentIntentId) return false;
+  try {
+    const paymentIntent = await stripeClient.paymentIntents.retrieve(paymentIntentId);
+    return Boolean(paymentIntent.metadata?.[SENT_MARKER]);
+  } catch (error: unknown) {
+    console.error("Could not read sent marker.", getErrorMessage(error));
+    return false;
+  }
+}
+
+async function markAsSent(
+  stripeClient: Stripe,
+  session: Stripe.Checkout.Session,
+): Promise<void> {
+  const paymentIntentId = getPaymentIntentId(session);
+  if (!paymentIntentId) return;
+  try {
+    await stripeClient.paymentIntents.update(paymentIntentId, {
+      metadata: { [SENT_MARKER]: new Date().toISOString() },
+    });
+  } catch (error: unknown) {
+    console.error(
+      "Could not write sent marker (Stripe key needs PaymentIntents Write).",
+      getErrorMessage(error),
+    );
+  }
+}
+
 async function getReceiptUrlFromSession(
   stripeClient: Stripe,
   session: Stripe.Checkout.Session,
@@ -206,31 +252,15 @@ export async function POST(req: Request) {
     );
   }
 
-  try {
-    const lineItems = await stripe.checkout.sessions.listLineItems(session.id, {
-      limit: 10,
-      expand: ["data.price"],
-    });
-    logWebhookStep("Line items loaded", {
+  if (await wasAlreadySent(stripe, session)) {
+    logWebhookStep("Event ignored: gift card email already sent", {
+      eventId: event.id,
       sessionId: session.id,
-      lineItemsCount: lineItems.data.length,
     });
+    return NextResponse.json({ received: true, duplicate: true });
+  }
 
-    const firstItem = lineItems.data[0];
-    const priceId =
-      typeof firstItem?.price === "string"
-        ? firstItem.price
-        : firstItem?.price?.id || "";
-
-    if (!priceId) {
-      logWebhookStep("No price ID in line items", { sessionId: session.id });
-      return NextResponse.json(
-        { error: "Unable to resolve Stripe price ID from session." },
-        { status: 400 },
-      );
-    }
-    logWebhookStep("Resolved Stripe price ID", { sessionId: session.id, priceId });
-
+  try {
     const giftCards = await client
       .withConfig({ useCdn: false })
       .fetch<GiftCard[]>(GIFT_CARDS_QUERY);
@@ -238,15 +268,59 @@ export async function POST(req: Request) {
       count: giftCards.length,
       priceIds: giftCards.map((card) => card.stripePriceId).filter(Boolean),
     });
-    const giftCard = giftCards.find((card) => card.stripePriceId === priceId);
+
+    // Preferred: match by the Stripe price ID of the purchased line item.
+    // This needs a working STRIPE_SECRET_KEY; if the API call fails we fall
+    // back to matching by the paid amount so the customer still gets the PDF.
+    let priceId = "";
+    try {
+      const lineItems = await stripe.checkout.sessions.listLineItems(session.id, {
+        limit: 10,
+        expand: ["data.price"],
+      });
+      const firstItem = lineItems.data[0];
+      priceId =
+        typeof firstItem?.price === "string"
+          ? firstItem.price
+          : firstItem?.price?.id || "";
+      logWebhookStep("Resolved Stripe price ID", { sessionId: session.id, priceId });
+    } catch (error: unknown) {
+      console.error(
+        "Could not load line items from Stripe; falling back to amount match.",
+        getErrorMessage(error),
+      );
+    }
+
+    let giftCard = priceId
+      ? giftCards.find((card) => card.stripePriceId === priceId)
+      : undefined;
+
+    if (!giftCard && typeof session.amount_total === "number") {
+      const byAmount = giftCards.filter(
+        (card) => Math.round(card.amount * 100) === session.amount_total,
+      );
+      if (byAmount.length === 1) {
+        giftCard = byAmount[0];
+        logWebhookStep("Gift card matched by amount", {
+          sessionId: session.id,
+          amountTotal: session.amount_total,
+        });
+      }
+    }
 
     if (!giftCard) {
-      console.error("Gift card not found for Stripe price ID.", { priceId });
+      console.error("Gift card not found for checkout session.", {
+        priceId,
+        amountTotal: session.amount_total,
+      });
       return NextResponse.json(
-        { error: `Gift card not found for price ID: ${priceId}` },
+        {
+          error: `Gift card not found for price ID "${priceId}" or amount ${session.amount_total}`,
+        },
         { status: 404 },
       );
     }
+    priceId = priceId || giftCard.stripePriceId || "";
 
     const certificateUrl = giftCard.certificatePdf?.asset?.url;
     if (!certificateUrl) {
@@ -283,7 +357,12 @@ export async function POST(req: Request) {
     const currency = session.currency || "dkk";
     const amountLabel = formatAmount(paidAmount, currency);
     const date = formatDate(new Date());
-    const receiptUrl = await getReceiptUrlFromSession(stripe, session);
+    let receiptUrl: string | undefined;
+    try {
+      receiptUrl = await getReceiptUrlFromSession(stripe, session);
+    } catch (error: unknown) {
+      console.error("Could not load Stripe receipt URL.", getErrorMessage(error));
+    }
     logWebhookStep("Prepared email payload", {
       sessionId: session.id,
       customerEmail,
@@ -310,7 +389,7 @@ export async function POST(req: Request) {
       }),
     );
 
-    await resend.emails.send({
+    const { data: emailData, error: emailError } = await resend.emails.send({
       from: `Boulevard Beauty Salon <${SENDER_EMAIL_ADDRESS}>`,
       to: customerEmail,
       subject: "Tak for dit køb af gavekort",
@@ -321,19 +400,43 @@ export async function POST(req: Request) {
           content: certificateBuffer.toString("base64"),
         },
       ],
+    }, {
+      // Same purchase -> same key, so Resend sends it only once within 24h.
+      idempotencyKey: `gift-card-email/${session.id}`,
     });
+    if (emailError) {
+      // Resend returns errors instead of throwing. Fail the webhook so Stripe
+      // shows the error and retries, instead of marking the event as delivered.
+      console.error("Resend failed to send gift card email.", {
+        to: customerEmail,
+        error: emailError,
+      });
+      return NextResponse.json(
+        { error: "Failed to send gift card email.", details: emailError.message },
+        { status: 502 },
+      );
+    }
     logWebhookStep("Customer email sent", {
+      emailId: emailData?.id,
       to: customerEmail,
       subject: "Tak for dit køb af gavekort",
     });
 
-    await sendTelegramNotification(
-      buildTelegramMessage({
-        customerName,
-        customerEmail,
-        amountLabel,
-      }),
-    );
+    await markAsSent(stripe, session);
+
+    // The email is already sent: a Telegram failure must not fail the webhook,
+    // or Stripe would retry and the customer would get the email twice.
+    try {
+      await sendTelegramNotification(
+        buildTelegramMessage({
+          customerName,
+          customerEmail,
+          amountLabel,
+        }),
+      );
+    } catch (error: unknown) {
+      console.error("Telegram notification failed.", getErrorMessage(error));
+    }
     logWebhookStep("Telegram notification sent", {
       hasTelegramToken: Boolean(TELEGRAM_BOT_TOKEN),
       hasTelegramChatId: Boolean(TELEGRAM_CHAT_ID),
