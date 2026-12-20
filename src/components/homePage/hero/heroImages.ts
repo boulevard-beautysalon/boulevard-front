@@ -34,7 +34,7 @@ export const HERO_GALLERY_IMAGES: HeroGalleryImage[] = [
 const SLIDE_BLUR_PLACEHOLDER =
   "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoKAAoAA4BaJZQC7AD8JgL+MoAA/I7x8o1tZ25wNA1ghl4riA3ZbtRxlzeae/qQAK+ICj7XcTRsWttn1Idx+MlrgAA=";
 
-/** Slides slideOne … slideSeventeen (порядок 1–17). */
+/** Hero side slider. Makeup/hair photos removed 2026-12-20 (salon no longer offers them). */
 export const SMALL_HERO_SLIDER_IMAGES: HeroGalleryImage[] = [
   {
     url: "/images/homePage/hero/slideOne.webp",
@@ -42,18 +42,8 @@ export const SMALL_HERO_SLIDER_IMAGES: HeroGalleryImage[] = [
     blurDataURL: SLIDE_BLUR_PLACEHOLDER,
   },
   {
-    url: "/images/homePage/hero/slideTwo.webp",
-    alt: "Hero slide 2",
-    blurDataURL: SLIDE_BLUR_PLACEHOLDER,
-  },
-  {
     url: "/images/homePage/hero/slideThree.webp",
     alt: "Hero slide 3",
-    blurDataURL: SLIDE_BLUR_PLACEHOLDER,
-  },
-  {
-    url: "/images/homePage/hero/slideFour.webp",
-    alt: "Hero slide 4",
     blurDataURL: SLIDE_BLUR_PLACEHOLDER,
   },
   {
@@ -72,11 +62,6 @@ export const SMALL_HERO_SLIDER_IMAGES: HeroGalleryImage[] = [
     blurDataURL: SLIDE_BLUR_PLACEHOLDER,
   },
   {
-    url: "/images/homePage/hero/slideEight.webp",
-    alt: "Hero slide 8",
-    blurDataURL: SLIDE_BLUR_PLACEHOLDER,
-  },
-  {
     url: "/images/homePage/hero/slideNine.webp",
     alt: "Hero slide 9",
     blurDataURL: SLIDE_BLUR_PLACEHOLDER,
@@ -89,16 +74,6 @@ export const SMALL_HERO_SLIDER_IMAGES: HeroGalleryImage[] = [
   {
     url: "/images/homePage/hero/slideEleven.webp",
     alt: "Hero slide 11",
-    blurDataURL: SLIDE_BLUR_PLACEHOLDER,
-  },
-  {
-    url: "/images/homePage/hero/slideTwelve.webp",
-    alt: "Hero slide 12",
-    blurDataURL: SLIDE_BLUR_PLACEHOLDER,
-  },
-  {
-    url: "/images/homePage/hero/slideThirteen.webp",
-    alt: "Hero slide 13",
     blurDataURL: SLIDE_BLUR_PLACEHOLDER,
   },
   {

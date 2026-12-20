@@ -69,7 +69,7 @@ const da = {
     about2:
       "Vi arbejder også med kropsbehandlinger som body slimming og pressotherapy, samt full body waxing for glat og langvarigt resultat.",
     about3:
-      "I vores salon kan du få manicure og pedicure, lash lamination, bryn shaping og laminering samt makeup og hårstyling til events og brude.",
+      "I vores salon kan du få manicure og pedicure, lash lamination samt bryn shaping og laminering.",
     about4:
       "Vi lægger vægt på tryghed, ærlighed og personlig kontakt. Vores mål er, at du kan slappe af, føle dig velkommen og få resultater, der både kan ses og mærkes.",
     aboutTitle: "Om Boulevard: kosmetolog og voksstudie i Horsens",
@@ -248,7 +248,7 @@ const en: Dictionary = {
     about2:
       "We also offer body treatments such as body slimming and pressotherapy, as well as full body waxing for smooth, long-lasting results.",
     about3:
-      "At our salon you can get a manicure and pedicure, lash lamination, brow shaping and lamination, plus makeup and hair styling for events and weddings.",
+      "At our salon you can get a manicure and pedicure, lash lamination, and brow shaping and lamination.",
     about4:
       "We value safety, honesty and a personal approach. Our goal is that you can relax, feel welcome and get results you can both see and feel.",
     aboutTitle: "About Boulevard: beautician and waxing studio in Horsens",
