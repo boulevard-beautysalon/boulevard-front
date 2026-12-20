@@ -63,6 +63,8 @@ export function generateStaticParams() {
 // routes and made every service page that was not prerendered return 404.
 
 const GTM_ID = "GTM-5TTTZH5S";
+// GA4 property "Boulevard Salon" (web stream boulevardsalon.dk)
+const GA_ID = "G-HCHZWFL3DQ";
 
 export default async function RootLayout({
   children,
@@ -84,7 +86,7 @@ export default async function RootLayout({
           <HeaderWithNav />
           <main className="flex-1">{children}</main>
           <Footer />
-          <ConsentManager gtmId={GTM_ID} />
+          <ConsentManager gtmId={GTM_ID} gaId={GA_ID} />
           <PwaRegister />
         </LangProvider>
       </body>
