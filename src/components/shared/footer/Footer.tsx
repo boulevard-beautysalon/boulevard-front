@@ -17,7 +17,6 @@ import Button from "../buttons/Button";
 import Image from "next/image";
 import InstagramIcon from "../icons/InstagramIcon";
 import FacebookIcon from "../icons/FacebookIcon";
-import WebbondPlanet from "./WebbondPlanet";
 import InstallAppButton from "../pwa/InstallAppButton";
 import CookieSettingsLink from "../consent/CookieSettingsLink";
 import { getT } from "@/i18n/server";
@@ -142,10 +141,10 @@ export default async function Footer() {
               <FooterWordmark3D text="Boulevard" className="relative z-10" />
             </div>
 
-            {/* credits + legal: one line on desktop; legal links small, the WEBBOND credit prominent */}
-            <div className="relative z-30 flex flex-col gap-4 md:flex-row md:flex-nowrap md:items-center md:justify-between md:gap-x-4 lg:gap-x-6 border-t border-white/10 mt-4 py-5 uppercase tracking-[0.08em]">
-              <p className="shrink-0 whitespace-nowrap text-[8.5px] lg:text-[10px] font-medium text-white/50">© {year} · Boulevard {t.footer.salon} · CVR {CVR_NUMBER}</p>
-              <nav aria-label={t.footer.legal} className="flex flex-wrap md:flex-nowrap md:min-w-0 gap-x-3 lg:gap-x-4 gap-y-1.5 text-[8px] lg:text-[9px] font-medium text-white/55">
+            {/* credits + legal: one line from 1200px; below that the legal links get a row of their own, so they never run into the WEBBOND credit */}
+            <div className="relative z-30 flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-6 min-[75rem]:flex-nowrap border-t border-white/10 mt-4 py-5 uppercase tracking-[0.04em]">
+              <p className="shrink-0 whitespace-nowrap text-[8.5px] lg:text-[9px] font-medium text-white/50">© {year} · Boulevard {t.footer.salon} · CVR {CVR_NUMBER}</p>
+              <nav aria-label={t.footer.legal} className="flex flex-wrap gap-x-3 gap-y-1.5 md:order-last md:w-full min-[75rem]:order-none min-[75rem]:w-auto min-[75rem]:flex-nowrap text-[8px] font-medium tracking-[0.02em] text-white/55">
                 {LEGAL_PAGES.map((page) => (
                   <a key={page.key} href={localizePath(`/${page.slug}`, lang)} className={`whitespace-nowrap ${link}`}>
                     {page.title[lang]}
@@ -153,9 +152,9 @@ export default async function Footer() {
                 ))}
                 <CookieSettingsLink className={`whitespace-nowrap uppercase ${link}`} />
               </nav>
-              <a href={CREDIT_URL} target="_blank" rel="noopener noreferrer" className={`flex shrink-0 items-center gap-3 whitespace-nowrap text-[10px] font-medium text-white/60 ${link}`}>
+              <a href={CREDIT_URL} target="_blank" rel="noopener noreferrer" className={`flex shrink-0 items-center gap-3 whitespace-nowrap text-[10px] font-medium text-white/80 ${link}`}>
                 <span>Created by</span>
-                <WebbondPlanet className="size-9 lg:size-11 shrink-0 drop-shadow-[0_0_10px_rgba(255,30,20,0.5)]" />
+                <Image src="/images/footer/webbond-planet.webp" alt="" width={192} height={192} sizes="44px" className="block size-9 lg:size-11 shrink-0" />
                 <Image src="/images/footer/webbond-wordmark.webp" alt="WEBBOND" width={407} height={48} className="block h-[15px] lg:h-[17px] w-auto shrink-0" />
               </a>
             </div>
