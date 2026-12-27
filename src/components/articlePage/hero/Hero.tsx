@@ -1,6 +1,6 @@
 import Container from "@/components/shared/container/Container";
 import PageTitle from "@/components/shared/titles/PageTitle";
-import Image from "next/image";
+import ResponsiveHeroImage from "@/components/shared/ResponsiveHeroImage";
 import * as motion from "motion/react-client";
 import { fadeInAnimation, headerVariants } from "@/utils/animationVariants";
 import { BlogPost } from "@/types/blogPost";
@@ -24,23 +24,11 @@ export default function Hero({ article }: HeroProps) {
       variants={headerVariants}
       className="relative rounded-b-[18px] overflow-hidden"
     >
-      <Image
-        src={mobileSrc}
-        fill
-        alt={mobileAlt || "Blog indlæg hero billede"}
-        sizes="100vw"
-        className="md:hidden object-cover -z-20"
-        priority
-        fetchPriority="high"
-      />
-      <Image
-        src={desktopSrc}
-        fill
-        alt={desktopAlt || "Blog indlæg hero billede"}
-        sizes="100vw"
-        className="hidden md:block object-cover -z-20"
-        priority
-        fetchPriority="high"
+      <ResponsiveHeroImage
+        mobileSrc={mobileSrc}
+        desktopSrc={desktopSrc}
+        alt={desktopAlt || mobileAlt}
+        className="object-cover -z-20"
       />
       <div
         className="absolute inset-0 -z-10"

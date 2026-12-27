@@ -1,4 +1,16 @@
 import type { ImageLoaderProps } from "next/image";
+import manifest from "@/generated/imageManifest.json";
+
+const localPhotos: Record<string, { hash: string; widths: number[] } | undefined> = manifest;
+
+/** Smallest prepared copy that covers `width`; the original when none does. */
+function localImage(src: string, width: number): string {
+  const photo = localPhotos[src];
+  const match = photo?.widths.find((w) => w >= width);
+  if (!photo || !match) return src;
+  const name = src.replace(/^\/images\//, "").replace(/\.\w+$/, "");
+  return `/images/_opt/${name}.${photo.hash}-${match}.webp`;
+}
 
 /**
  * Custom next/image loader that resizes images on the Sanity image CDN
@@ -7,15 +19,16 @@ import type { ImageLoaderProps } from "next/image";
  * Vercel Hobby only includes 1,000 optimised source images per account; once
  * that is crossed the client gets billed. Routing every Sanity image through
  * `cdn.sanity.io` (which resizes and reformats for free) keeps the whole site
- * off that quota. Non-Sanity sources (Google review avatars, local /public
- * assets) are returned untouched, so they are served directly and never hit
- * the Vercel optimiser either.
+ * off that quota. Photos from /public/images use the copies prepared at build
+ * time by scripts/optimize-images.mjs. Everything else (Google review avatars)
+ * is returned untouched, so nothing hits the Vercel optimiser.
  */
 export default function sanityImageLoader({
   src,
   width,
   quality,
 }: ImageLoaderProps): string {
+  if (src.startsWith("/images/")) return localImage(src, width);
   if (!src.startsWith("https://cdn.sanity.io/")) return src;
 
   const url = new URL(src);

@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+import { useLang } from "@/i18n/LangProvider";
 import SwiperWrapper from "@/components/shared/swper/SwiperWrapper";
 import { HeroGalleryImage } from "@/components/homePage/hero/heroImages";
 
@@ -10,6 +11,7 @@ interface HeroGallerySliderProps {
 }
 
 export default function HeroGallerySlider({ images }: HeroGallerySliderProps) {
+  const lang = useLang();
   return (
     <SwiperWrapper
       loop={true}
@@ -32,12 +34,11 @@ export default function HeroGallerySlider({ images }: HeroGallerySliderProps) {
         <SwiperSlide key={index}>
           <Image
             src={image.url}
-            alt={image.alt}
+            alt={image.alt[lang]}
             fill
             className="object-cover"
             sizes="100vw"
-            priority
-            fetchPriority="high"
+            priority={index === 0}
             placeholder="blur"
             blurDataURL={image.blurDataURL}
           />

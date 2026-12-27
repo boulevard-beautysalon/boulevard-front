@@ -19,6 +19,7 @@ import RelatedServiceBox from "@/components/articlePage/meta/RelatedServiceBox";
 import TableOfContents from "@/components/articlePage/toc/TableOfContents";
 import { localizePath, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
+import { toBlogCards } from "@/utils/toBlogCards";
 import { notFound } from "next/navigation";
 import { redirectToExistingLanguage } from "@/utils/redirectToExistingLanguage";
 
@@ -65,7 +66,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const { heroTitle, slug } = currentArticle;
 
   // Same rubric first, never the current article.
-  const relatedPosts = (blogPosts || [])
+  const relatedPosts = toBlogCards(blogPosts)
     .filter((post) => post.slug !== slug)
     .sort(
       (a, b) =>

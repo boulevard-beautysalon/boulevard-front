@@ -1,20 +1,16 @@
 import clsx from "clsx";
 import { twMerge } from "tailwind-merge";
-import { calculateReadingTime } from "@/utils/calculateReadingTime";
-import { BlogPost } from "@/types/blogPost";
 import ClockIcon from "@/components/shared/icons/ClockIcon";
 
 interface EstimatedReadingTimeProps {
-  post: BlogPost;
+  minutes: number;
   className?: string;
 }
 
 export default function EstimatedReadingTime({
-  post,
+  minutes,
   className = "",
 }: EstimatedReadingTimeProps) {
-  const readingTime = calculateReadingTime(post);
-
   return (
     <div
       className={twMerge(
@@ -27,7 +23,7 @@ export default function EstimatedReadingTime({
       <ClockIcon className="text-beige" />
 
       <p className="text-[12px] font-normal leading-[120%] text-beige">
-        {readingTime} min
+        {minutes} min
       </p>
     </div>
   );

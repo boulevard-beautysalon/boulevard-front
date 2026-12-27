@@ -12,6 +12,7 @@ import {
   HeroGalleryImage,
   SMALL_HERO_SLIDER_IMAGES,
 } from "@/components/homePage/hero/heroImages";
+import { useLang } from "@/i18n/LangProvider";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
@@ -33,6 +34,7 @@ const HERO_SWIPER_OPTIONS: Partial<SwiperOptions> = {
 export default function SmallHeroSlider({
   images = SMALL_HERO_SLIDER_IMAGES,
 }: SmallHeroSliderProps) {
+  const lang = useLang();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
@@ -40,9 +42,9 @@ export default function SmallHeroSlider({
     () =>
       images.map((img) => ({
         src: img.url,
-        alt: img.alt,
+        alt: img.alt[lang],
       })),
-    [images],
+    [images, lang],
   );
 
   const handleSlideImageClick = (clickedIndex: number) => {
@@ -100,12 +102,11 @@ export default function SmallHeroSlider({
               >
                 <Image
                   src={image.url}
-                  alt={image.alt}
+                  alt={image.alt[lang]}
                   fill
                   className="object-cover rounded-[18px]"
-                  sizes="(max-width: 640px) 100vw, 520px"
-                  priority
-                  fetchPriority="high"
+                  sizes="(max-width: 431px) 100vw, (max-width: 639px) 260px, (max-width: 1023px) 300px, 520px"
+                  priority={index === 0}
                   placeholder="blur"
                   blurDataURL={image.blurDataURL}
                 />

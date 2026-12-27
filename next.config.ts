@@ -14,6 +14,20 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Photos keep their name when replaced, so browsers re-check them once a day.
+        source: "/images/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
+      {
+        // Resized copies have a content hash in the name (scripts/optimize-images.mjs).
+        source: "/images/_opt/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
         // Service worker must never be cached, so app updates reach phones quickly.
         source: "/sw.js",
         headers: [

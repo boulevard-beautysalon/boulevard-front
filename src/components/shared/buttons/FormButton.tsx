@@ -4,7 +4,7 @@ import React, { ReactNode, useState } from "react";
 import * as motion from "motion/react-client";
 import type { Variants } from "motion/react";
 import Button from "./Button";
-import ContactFormModal from "../contactFormModal/ContactFormModal";
+import LazyContactFormModal from "../contactFormModal/LazyContactFormModal";
 
 interface FormButtonProps {
   className?: string;
@@ -81,7 +81,7 @@ export default function FormButton({
       ) : (
         buttonElement
       )}
-      <ContactFormModal
+      <LazyContactFormModal
         isModalShown={isModalShown}
         setIsModalShown={setIsModalShown}
         source={resolvedSource}

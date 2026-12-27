@@ -7,6 +7,7 @@ import { SwiperSlide } from "swiper/react";
 import SwiperWrapper from "@/components/shared/swper/SwiperWrapper";
 import AppLightbox from "@/components/shared/lightbox/AppLightbox";
 import type { ResultsCard } from "@/types/results";
+import { useLang } from "@/i18n/LangProvider";
 import ResultCard from "./ResultCard";
 import { buildResultsLightboxModel } from "./resultsLightbox";
 
@@ -23,13 +24,14 @@ export default function ResultsSlider({
   uniqueKey,
   component,
 }: ResultsSliderProps) {
+  const lang = useLang();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [swiperApi, setSwiperApi] = useState<SwiperType | null>(null);
 
   const { slides: lightboxSlides, metaByKey } = useMemo(
-    () => buildResultsLightboxModel(cards),
-    [cards],
+    () => buildResultsLightboxModel(cards, lang),
+    [cards, lang],
   );
 
   const useInfiniteStrip = cards.length >= 2;
