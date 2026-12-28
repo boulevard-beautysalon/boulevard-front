@@ -25,6 +25,12 @@ import { redirectToExistingLanguage } from "@/utils/redirectToExistingLanguage";
 
 type ArticlePageProps = PageProps<"/[lang]/blog/[article]">;
 
+// Without this every visit renders the article on the server. The empty list
+// means: build an article on its first visit, then serve it from the cache.
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: ArticlePageProps): Promise<Metadata> {

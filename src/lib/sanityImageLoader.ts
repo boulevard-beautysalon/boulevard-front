@@ -3,10 +3,10 @@ import manifest from "@/generated/imageManifest.json";
 
 const localPhotos: Record<string, { hash: string; widths: number[] } | undefined> = manifest;
 
-/** Smallest prepared copy that covers `width`; the original when none does. */
+/** Smallest prepared copy that covers `width`, else the largest copy. */
 function localImage(src: string, width: number): string {
   const photo = localPhotos[src];
-  const match = photo?.widths.find((w) => w >= width);
+  const match = photo?.widths.find((w) => w >= width) ?? photo?.widths.at(-1);
   if (!photo || !match) return src;
   const name = src.replace(/^\/images\//, "").replace(/\.\w+$/, "");
   return `/images/_opt/${name}.${photo.hash}-${match}.webp`;

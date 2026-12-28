@@ -39,7 +39,8 @@ for (const file of sources) {
   const relative = path.relative(SOURCE, file).split(path.sep).join("/");
   const widths = [];
 
-  for (const target of WIDTHS.filter((w) => w < width)) {
+  // The last copy is full width (at most 1920), only better compressed.
+  for (const target of [...WIDTHS.filter((w) => w < width), Math.min(width, 1920)].filter((w, i, all) => all.indexOf(w) === i)) {
     const name = `${relative.replace(/\.\w+$/, "")}.${hash}-${target}.webp`;
     const destination = path.join(OUTPUT, name);
     if (!existsSync(destination)) {

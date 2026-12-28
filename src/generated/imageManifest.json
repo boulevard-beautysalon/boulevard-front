@@ -13,7 +13,8 @@
   "hash": "86bd91ae",
   "widths": [
    384,
-   640
+   640,
+   682
   ]
  },
  "/images/footer/hand.webp": {
@@ -22,7 +23,8 @@
    384,
    640,
    828,
-   1200
+   1200,
+   1332
   ]
  },
  "/images/footer/logo-desk.webp": {
@@ -39,7 +41,14 @@
   "hash": "6e5546ee",
   "widths": [
    384,
-   640
+   640,
+   709
+  ]
+ },
+ "/images/footer/spatulas.webp": {
+  "hash": "351807d9",
+  "widths": [
+   373
   ]
  },
  "/images/footer/webbond-planet-texture.webp": {
@@ -47,7 +56,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   1024
   ]
  },
  "/images/gavekortPage/design/gift-back.webp": {
@@ -56,7 +66,8 @@
    384,
    640,
    828,
-   1200
+   1200,
+   1800
   ]
  },
  "/images/gavekortPage/design/gift-front.webp": {
@@ -65,7 +76,8 @@
    384,
    640,
    828,
-   1200
+   1200,
+   1800
   ]
  },
  "/images/gavekortPage/hero/bg-desk.webp": {
@@ -73,7 +85,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   1054
   ]
  },
  "/images/gavekortPage/hero/bg-mob.webp": {
@@ -81,7 +94,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   900
   ]
  },
  "/images/gavekortPage/intro/cert-card.webp": {
@@ -89,7 +103,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   900
   ]
  },
  "/images/homePage/about/image.webp": {
@@ -105,7 +120,8 @@
  "/images/homePage/about/map.webp": {
   "hash": "baab13ba",
   "widths": [
-   384
+   384,
+   640
   ]
  },
  "/images/homePage/course/imageOne.webp": {
@@ -113,7 +129,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   853
   ]
  },
  "/images/homePage/course/imageTwo.webp": {
@@ -121,13 +138,15 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   853
   ]
  },
  "/images/homePage/faq/decor-left.webp": {
   "hash": "883e569c",
   "widths": [
-   384
+   384,
+   584
   ]
  },
  "/images/homePage/faq/decor-right.webp": {
@@ -136,7 +155,8 @@
    384,
    640,
    828,
-   1200
+   1200,
+   1410
   ]
  },
  "/images/homePage/hero/imageFive.webp": {
@@ -195,7 +215,8 @@
    384,
    640,
    828,
-   1200
+   1200,
+   1366
   ]
  },
  "/images/homePage/hero/slideFifteen.webp": {
@@ -203,7 +224,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   1024
   ]
  },
  "/images/homePage/hero/slideFive.webp": {
@@ -211,7 +233,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   853
   ]
  },
  "/images/homePage/hero/slideFourteen.webp": {
@@ -219,7 +242,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   960
   ]
  },
  "/images/homePage/hero/slideNine.webp": {
@@ -228,7 +252,8 @@
    384,
    640,
    828,
-   1200
+   1200,
+   1280
   ]
  },
  "/images/homePage/hero/slideOne.webp": {
@@ -236,7 +261,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   960
   ]
  },
  "/images/homePage/hero/slideSeven.webp": {
@@ -244,7 +270,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   853
   ]
  },
  "/images/homePage/hero/slideSeventeen.webp": {
@@ -252,7 +279,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   1024
   ]
  },
  "/images/homePage/hero/slideSix.webp": {
@@ -260,7 +288,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   853
   ]
  },
  "/images/homePage/hero/slideSixteen.webp": {
@@ -268,7 +297,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   1024
   ]
  },
  "/images/homePage/hero/slideTen.webp": {
@@ -276,7 +306,8 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   853
   ]
  },
  "/images/homePage/hero/slideThree.webp": {
@@ -284,14 +315,16 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   960
   ]
  },
  "/images/homePage/price/image-mob.webp": {
   "hash": "d548e4ff",
   "widths": [
    384,
-   640
+   640,
+   720
   ]
  },
  "/images/homePage/price/image.webp": {
@@ -319,13 +352,15 @@
   "widths": [
    384,
    640,
-   828
+   828,
+   1024
   ]
  },
  "/images/logo.png": {
   "hash": "a502f61c",
   "widths": [
-   384
+   384,
+   600
   ]
  },
  "/images/servicesPage/hero/image.webp": {
