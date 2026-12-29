@@ -88,6 +88,7 @@ export type Report = {
   campaigns: CampaignRow[];
   daily: DayRow[];
   devices: { device: string; visits: number }[];
+  browsers: { browser: string; visits: number; booked: number }[];
   spend: SpendEntry[];
   results: ResultEntry[];
 };
@@ -116,7 +117,7 @@ export async function loadReport(range: Range): Promise<Report> {
   const settings = await db`select value from bv_settings where key = ${SETTING_AVG_TICKET}`;
   const avgTicket = n(settings[0]?.value);
 
-  const [visitsByCh, eventsByCh, spendByCh, resultsByCh, salesByCh, other, services, clickPages, landings, campaigns, daily, devices, totalsV, spendRows, resultRows] =
+  const [visitsByCh, eventsByCh, spendByCh, resultsByCh, salesByCh, other, services, clickPages, landings, campaigns, daily, devices, totalsV, spendRows, resultRows, browsers] =
     await Promise.all([
       db`select channel, count(*)::int as visits from bv_visits where ${inRange("started_at")} group by channel`,
       db`select channel, count(*) filter (where kind = 'booking')::int as clicks, count(*) filter (where kind = 'booked')::int as booked
@@ -153,6 +154,9 @@ export async function loadReport(range: Range): Promise<Report> {
       db`select count(*)::int as visits, coalesce(sum(pages),0)::int as pages from bv_visits where ${inRange("started_at")}`,
       db`select id, to_char(month,'YYYY-MM') as month, channel, campaign, amount::float as amount, note from bv_spend order by month desc, id desc limit 200`,
       db`select id, to_char(month,'YYYY-MM') as month, channel, bookings, revenue::float as revenue, note from bv_results order by month desc, id desc limit 200`,
+      db`select coalesce(v.browser,'other') as browser, count(distinct v.id)::int as visits, count(e.id)::int as booked
+         from bv_visits v left join bv_events e on e.visit_id = v.id and e.kind = 'booked'
+         where ${inRange("v.started_at")} group by 1 order by visits desc`,
     ]);
 
   const map = new Map<string, ChannelRow>();
@@ -206,6 +210,7 @@ export async function loadReport(range: Range): Promise<Report> {
     campaigns: campaigns.map((r) => ({ source: r.source, medium: r.medium, campaign: r.campaign, visits: n(r.visits), clicks: n(r.clicks) })),
     daily: daily.map((r) => ({ day: r.day, visits: n(r.visits), clicks: n(r.clicks), booked: n(r.booked) })),
     devices: devices.map((r) => ({ device: r.device, visits: n(r.visits) })),
+    browsers: browsers.map((r) => ({ browser: r.browser, visits: n(r.visits), booked: n(r.booked) })),
     spend: spendRows.map((r) => ({ id: n(r.id), month: r.month, channel: r.channel, campaign: r.campaign, amount: n(r.amount), note: r.note })),
     results: resultRows.map((r) => ({ id: n(r.id), month: r.month, channel: r.channel, bookings: n(r.bookings), revenue: r.revenue == null ? null : n(r.revenue), note: r.note })),
   };
@@ -256,7 +261,8 @@ export function demoReport(range: Range): Report {
   const share: [string, number, number, number, number][] = [
     ["google_organic", 0.33, 0.32, 3500, 2],
     ["google_maps", 0.2, 0.27, 0, 1],
-    ["meta_ads", 0.14, 0.12, 2500, 1],
+    ["instagram_ads", 0.09, 0.08, 1500, 1],
+    ["facebook_ads", 0.05, 0.04, 1000, 0],
     ["instagram", 0.12, 0.1, 0, 1],
     ["direct", 0.1, 0.09, 0, 0],
     ["chatgpt", 0.04, 0.05, 0, 0],
@@ -310,7 +316,7 @@ export function demoReport(range: Range): Report {
       channels: [
         { channel: "google_organic", clicks: Math.round(totalC * s * 0.45) },
         { channel: "google_maps", clicks: Math.round(totalC * s * 0.3) },
-        { channel: "meta_ads", clicks: Math.round(totalC * s * 0.15) },
+        { channel: "instagram_ads", clicks: Math.round(totalC * s * 0.15) },
       ],
     })),
     clickPages: [
@@ -338,8 +344,18 @@ export function demoReport(range: Range): Report {
       { device: "desktop", visits: Math.round(totalV * 0.18) },
       { device: "tablet", visits: Math.round(totalV * 0.04) },
     ],
+    browsers: [
+      ["instagram_app", 0.27, 0.22],
+      ["safari", 0.3, 0.34],
+      ["chrome", 0.26, 0.28],
+      ["facebook_app", 0.07, 0.06],
+      ["samsung", 0.05, 0.05],
+      ["edge", 0.03, 0.03],
+      ["firefox", 0.02, 0.02],
+    ].map(([browser, v, b]) => ({ browser: browser as string, visits: Math.round(totalV * (v as number)), booked: Math.round(totalB * (b as number)) })),
     spend: [
-      { id: 1, month: range.from.slice(0, 7), channel: "meta_ads", campaign: "voks-december", amount: 2500, note: "Demo" },
+      { id: 1, month: range.from.slice(0, 7), channel: "instagram_ads", campaign: "voks-december", amount: 1500, note: "Demo" },
+      { id: 3, month: range.from.slice(0, 7), channel: "facebook_ads", campaign: "voks-december", amount: 1000, note: "Demo" },
       { id: 2, month: range.from.slice(0, 7), channel: "google_organic", campaign: null, amount: 3500, note: "SEO (demo)" },
     ],
     results: [{ id: 1, month: range.from.slice(0, 7), channel: "instagram", bookings: 4, revenue: null, note: "Instagram Direct (demo)" }],

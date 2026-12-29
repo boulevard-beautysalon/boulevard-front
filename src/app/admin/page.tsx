@@ -137,6 +137,8 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <Kpi label={d.kpi.roas} value={f.roas(t.revenue, t.spend)} hint={d.kpi.roasHint} />
       </section>
 
+      <FreePaid d={d} report={report} f={f} />
+
       <UnitEconomics d={d} report={report} f={f} ch={ch} />
 
       {/* Daily */}
@@ -210,6 +212,17 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       </section>
 
         </>
+      )}
+      {tab === "channels" && (
+        <div className="mt-4">
+          <SimpleTable
+            title={d.browsers.title}
+            hint={d.browsers.hint}
+            head={[d.browsers.browser, d.browsers.visits, d.browsers.booked]}
+            rows={report.browsers.map((r) => [d.browsers.names[r.browser] ?? r.browser, `${f.n(r.visits)} (${f.pct(r.visits, t.visits)})`, f.n(r.booked)])}
+            empty={d.noData}
+          />
+        </div>
       )}
       {(tab === "overview" || tab === "services") && (
         <>
@@ -462,8 +475,11 @@ function UnitEconomics({ d, report, f, ch }: { d: AdminDict; report: Report; f: 
   const t = report.totals;
   const u = d.unit;
   const bookings = t.booked + t.manualBookings;
+  const paidKeys = new Set<string>(CHANNELS.filter((c) => c.paid).map((c) => c.key));
   const paid = report.byChannel.filter((r) => r.spend > 0);
-  const paidBookings = paid.reduce((a, r) => a + r.booked + r.manualBookings, 0);
+  const ads = report.byChannel.filter((r) => paidKeys.has(r.channel));
+  const paidBookings = ads.reduce((a, r) => a + r.booked + r.manualBookings, 0);
+  const adSpend = ads.reduce((a, r) => a + r.spend, 0);
   const freeBookings = bookings - paidBookings;
   const revPer = bookings > 0 ? t.revenue / bookings : 0;
   const cacV = bookings > 0 && t.spend > 0 ? t.spend / bookings : 0;
@@ -493,7 +509,7 @@ function UnitEconomics({ d, report, f, ch }: { d: AdminDict; report: Report; f: 
           <div className="mt-4 grid grid-cols-2 gap-2">
             <div className={small}>
               <p className="text-[11px] uppercase tracking-[0.05em] text-[var(--muted)]">{u.paidCac}</p>
-              <p className="mt-1 text-[20px] font-semibold tabular-nums text-[var(--fg)]">{f.per(t.spend, paidBookings)}</p>
+              <p className="mt-1 text-[20px] font-semibold tabular-nums text-[var(--fg)]">{f.per(adSpend, paidBookings)}</p>
               <p className="mt-1 text-[11px] text-[var(--muted)]">{u.paidCacHint}</p>
             </div>
             <div className={small}>
@@ -551,6 +567,49 @@ function UnitEconomics({ d, report, f, ch }: { d: AdminDict; report: Report; f: 
             ))}
           </ul>
         )}
+      </div>
+    </section>
+  );
+}
+
+/** Free (organic, AI, direct) vs paid ads: visits and completed bookings side by side. */
+function FreePaid({ d, report, f }: { d: AdminDict; report: Report; f: Fmt }) {
+  const paidKeys = new Set<string>(CHANNELS.filter((c) => c.paid).map((c) => c.key));
+  const sum = (paid: boolean) =>
+    report.byChannel
+      .filter((r) => paidKeys.has(r.channel) === paid)
+      .reduce((a, r) => ({ visits: a.visits + r.visits, bookings: a.bookings + r.booked + r.manualBookings, spend: a.spend + r.spend }), { visits: 0, bookings: 0, spend: 0 });
+  const free = sum(false);
+  const paid = sum(true);
+  const all = free.bookings + paid.bookings;
+  const u = d.freePaid;
+  const box = (label: string, x: typeof free, color: string) => (
+    <div className="rounded-[12px] border border-[var(--line)] bg-[var(--card)] p-4">
+      <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--muted)]">
+        <span className="inline-block size-2.5 rounded-full" style={{ background: color }} aria-hidden />
+        {label}
+      </p>
+      <p className="mt-2 text-[28px] font-semibold leading-none tabular-nums text-[var(--fg)]">
+        {f.n(Math.round(x.bookings))} <span className="text-[14px] font-normal text-[var(--muted)]">{u.bookings}</span>
+      </p>
+      <p className="mt-2 text-[13px] text-[var(--muted)]">
+        {f.n(x.visits)} {u.visits} · {u.share(f.pct(x.bookings, all))}
+        {color === "#338ced" && x.spend > 0 ? ` · ${f.kr(x.spend)}` : ""}
+      </p>
+    </div>
+  );
+  const freePct = all > 0 ? (free.bookings / all) * 100 : 0;
+  return (
+    <section className={`${card} mt-4`}>
+      <h2 className="text-[18px] font-semibold text-[var(--fg)]">{u.title}</h2>
+      <p className="mt-1 max-w-[820px] text-[13px] text-[var(--muted)]">{u.text}</p>
+      <div className="mt-4 flex h-3 overflow-hidden rounded-full bg-[var(--line)]" aria-hidden>
+        <span className="block h-full" style={{ width: `${freePct}%`, background: "#2f9e6b" }} />
+        <span className="block h-full border-l-2 border-[var(--card)]" style={{ width: `${all > 0 ? 100 - freePct : 0}%`, background: "#338ced" }} />
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {box(u.free, free, "#2f9e6b")}
+        {box(u.paid, paid, "#338ced")}
       </div>
     </section>
   );
@@ -628,7 +687,7 @@ function SimpleTable({ title, hint, head, rows, empty }: { title: string; hint: 
 
 function ChannelSelect({ lang }: { lang: AdminLang }) {
   return (
-    <select className={input} name="channel" required aria-label="Channel" defaultValue="meta_ads">
+    <select className={input} name="channel" required aria-label="Channel" defaultValue="instagram_ads">
       {CHANNELS.map((c) => (
         <option key={c.key} value={c.key}>
           {channelLabel(c.key, lang)}
@@ -702,7 +761,7 @@ function UtmHelp({ d }: { d: AdminDict }) {
     [d.utm.gbpWax, `${site}voksbehandling-horsens?utm_source=google&utm_medium=organic&utm_campaign=gbp_wax`],
     [d.utm.igSalon, `${site}?utm_source=instagram&utm_medium=social&utm_campaign=bio_salon`],
     [d.utm.igBodycare, `${site}voksbehandling-horsens?utm_source=instagram&utm_medium=social&utm_campaign=bio_bodycare`],
-    [d.utm.meta, "utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}"],
+    [d.utm.meta, "utm_source={{site_source_name}}&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}"],
     [d.utm.gads, d.utm.gadsText],
   ];
   return (

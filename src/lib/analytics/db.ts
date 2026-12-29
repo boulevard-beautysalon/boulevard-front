@@ -61,8 +61,10 @@ export function ensureSchema(): Promise<void> {
         utm_term text,
         channel text not null,
         device text,
+        browser text,
         country text
       );
+      alter table bv_visits add column if not exists browser text;
       create index if not exists bv_visits_started_idx on bv_visits (started_at);
 
       create table if not exists bv_events (

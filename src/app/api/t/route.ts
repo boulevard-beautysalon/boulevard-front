@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { databaseUrl, ensureSchema, sql } from "@/lib/analytics/db";
-import { BOT_UA, classifyChannel, deviceOf } from "@/lib/analytics/channels";
+import { BOT_UA, browserOf, classifyChannel, deviceOf } from "@/lib/analytics/channels";
 
 /**
  * Beacon endpoint for the stats dashboard (short path so ad blockers leave it alone).
@@ -45,12 +45,12 @@ export async function POST(req: NextRequest) {
         utm_term: s(body.ut, 200),
         click: s(body.ck, 20),
       };
-      const channel = classifyChannel(v);
+      const channel = classifyChannel({ ...v, ua });
       await db`
         insert into bv_visits (id, landing, lang, referrer, click, utm_source, utm_medium, utm_campaign,
-          utm_content, utm_term, channel, device, country)
+          utm_content, utm_term, channel, device, browser, country)
         values (${id}, ${s(body.p, 300)}, ${s(body.l, 5)}, ${v.referrer}, ${v.click}, ${v.utm_source},
-          ${v.utm_medium}, ${v.utm_campaign}, ${v.utm_content}, ${v.utm_term}, ${channel}, ${deviceOf(ua)},
+          ${v.utm_medium}, ${v.utm_campaign}, ${v.utm_content}, ${v.utm_term}, ${channel}, ${deviceOf(ua)}, ${browserOf(ua)},
           ${req.headers.get("x-vercel-ip-country")})
         on conflict (id) do nothing`;
     } else if (body.t === "page") {
