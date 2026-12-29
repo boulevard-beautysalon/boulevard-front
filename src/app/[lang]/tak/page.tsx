@@ -10,7 +10,8 @@ import BookingCompleted from "./BookingCompleted";
  * (Planway → Indstillinger → Online booking → "Ekstern bekræftelsesside":
  * https://www.boulevardsalon.dk/tak?m=<planway sub-domain>). BookingCompleted sends
  * the GA4 event "booking_completed" with that account; GA4 keeps the visitor's
- * original source (Google, profile, ChatGPT...). Not indexed.
+ * original source (Google, profile, ChatGPT...). The site's own Tracker records the
+ * same booking for /admin with the channel it came from. Not indexed.
  */
 export const metadata: Metadata = {
   title: "Tak for din booking | Boulevard Beauty Salon",

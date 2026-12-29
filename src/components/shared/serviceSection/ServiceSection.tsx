@@ -61,6 +61,7 @@ export default function ServiceSection({
   return (
     <section
       id={service.slug}
+      data-track-service={service.title}
       className={twMerge("pb-14 scroll-mt-24 lg:pb-24 lg:scroll-mt-36")}
     >
       <Container>

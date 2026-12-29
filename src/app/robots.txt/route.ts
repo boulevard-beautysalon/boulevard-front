@@ -18,12 +18,13 @@ const AI_AND_SEARCH_BOTS = [
 
 export async function GET() {
   const botRules = AI_AND_SEARCH_BOTS.map(
-    (bot) => `User-agent: ${bot}\nAllow: /\nDisallow: /api/\n`,
+    (bot) => `User-agent: ${bot}\nAllow: /\nDisallow: /api/\nDisallow: /admin\n`,
   ).join("\n");
 
   const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin
 
 ${botRules}
 Sitemap: ${SITE_URL}/sitemap.xml
