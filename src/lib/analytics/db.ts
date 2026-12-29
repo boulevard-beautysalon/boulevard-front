@@ -65,6 +65,7 @@ export function ensureSchema(): Promise<void> {
         country text
       );
       alter table bv_visits add column if not exists browser text;
+      alter table bv_visits add column if not exists consent text;
       create index if not exists bv_visits_started_idx on bv_visits (started_at);
 
       create table if not exists bv_events (
@@ -78,6 +79,8 @@ export function ensureSchema(): Promise<void> {
         channel text,
         utm_campaign text
       );
+      alter table bv_events add column if not exists match text;
+      alter table bv_events add column if not exists matched_event bigint;
       create index if not exists bv_events_at_idx on bv_events (at);
 
       create table if not exists bv_spend (

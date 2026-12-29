@@ -611,6 +611,41 @@ function FreePaid({ d, report, f }: { d: AdminDict; report: Report; f: Fmt }) {
         {box(u.free, free, "#2f9e6b")}
         {box(u.paid, paid, "#338ced")}
       </div>
+      <div className="mt-4 border-t border-[var(--line)] pt-4">
+        <p className="text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--muted)]">{d.consent.title}</p>
+        <p className="mt-0.5 text-[12px] text-[var(--muted)]">{d.consent.hint}</p>
+        <ul className="mt-2 mb-4 grid gap-2 sm:grid-cols-3">
+          {(["yes", "no", "none"] as const).map((k) => {
+            const r = report.consent.find((x) => x.consent === k) ?? { visits: 0, booked: 0 };
+            const allV = report.consent.reduce((acc, x) => acc + x.visits, 0);
+            return (
+              <li key={k} className="rounded-[10px] bg-[var(--field)] px-3 py-2">
+                <p className="text-[15px] font-semibold tabular-nums text-[var(--fg)]">
+                  {f.pct(r.visits, allV)} <span className="text-[13px] font-normal text-[var(--muted)]">{d.consent[k]}</span>
+                </p>
+                <p className="mt-0.5 text-[11px] text-[var(--muted)]">{d.consent.line(f.n(r.visits), f.n(r.booked))}</p>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--muted)]">{d.match.title}</p>
+        <ul className="mt-2 grid gap-2 sm:grid-cols-3">
+          {(
+            [
+              [d.match.exact, report.matchQuality.exact, d.match.exactHint],
+              [d.match.time, report.matchQuality.time, d.match.timeHint],
+              [d.match.unknown, report.matchQuality.unknown, d.match.unknownHint],
+            ] as const
+          ).map(([label, value, hint]) => (
+            <li key={label} className="rounded-[10px] bg-[var(--field)] px-3 py-2">
+              <p className="text-[15px] font-semibold tabular-nums text-[var(--fg)]">
+                {f.n(value)} <span className="text-[13px] font-normal text-[var(--muted)]">{label}</span>
+              </p>
+              <p className="mt-0.5 text-[11px] leading-snug text-[var(--muted)]">{hint}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

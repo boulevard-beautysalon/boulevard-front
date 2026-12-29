@@ -52,6 +52,11 @@ function randomId() {
 }
 
 const canPersist = () => !!readConsent()?.statistics;
+/** Statistics consent as a word for the dashboard: yes, no, or none (banner not answered yet). */
+const consentWord = () => {
+  const c = readConsent();
+  return c ? (c.statistics ? "yes" : "no") : "none";
+};
 
 function storedVisit(): string | null {
   if (!canPersist()) return null;
@@ -164,6 +169,7 @@ export default function Tracker() {
             uco: q.get("utm_content"),
             ut: q.get("utm_term"),
             ck: CLICK_IDS.find((k) => q.has(k)) ?? null,
+            cs: consentWord(),
           });
         }
       }
@@ -181,7 +187,10 @@ export default function Tracker() {
         bc?.postMessage({ type: "here", id: visitId, service: lastBooking.service, at: lastBooking.at });
       };
     }
-    const off = onConsentChange(() => touchVisit());
+    const off = onConsentChange(() => {
+      touchVisit();
+      if (visitId) send({ t: "consent", id: visitId, cs: consentWord() });
+    });
 
     const onClick = (e: MouseEvent) => {
       if (e.type === "auxclick" && e.button !== 1) return;

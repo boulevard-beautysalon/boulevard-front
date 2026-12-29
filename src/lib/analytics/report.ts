@@ -89,6 +89,10 @@ export type Report = {
   daily: DayRow[];
   devices: { device: string; visits: number }[];
   browsers: { browser: string; visits: number; booked: number }[];
+  /** Completed online bookings by how their source is known: exact, matched by time, unknown. */
+  matchQuality: { exact: number; time: number; unknown: number };
+  /** Visits and completed bookings by the visitor's statistics-cookie answer (yes / no / none = not answered). */
+  consent: { consent: string; visits: number; booked: number }[];
   spend: SpendEntry[];
   results: ResultEntry[];
 };
@@ -117,7 +121,7 @@ export async function loadReport(range: Range): Promise<Report> {
   const settings = await db`select value from bv_settings where key = ${SETTING_AVG_TICKET}`;
   const avgTicket = n(settings[0]?.value);
 
-  const [visitsByCh, eventsByCh, spendByCh, resultsByCh, salesByCh, other, services, clickPages, landings, campaigns, daily, devices, totalsV, spendRows, resultRows, browsers] =
+  const [visitsByCh, eventsByCh, spendByCh, resultsByCh, salesByCh, other, services, clickPages, landings, campaigns, daily, devices, totalsV, spendRows, resultRows, browsers, quality, consent] =
     await Promise.all([
       db`select channel, count(*)::int as visits from bv_visits where ${inRange("started_at")} group by channel`,
       db`select channel, count(*) filter (where kind = 'booking')::int as clicks, count(*) filter (where kind = 'booked')::int as booked
@@ -157,6 +161,11 @@ export async function loadReport(range: Range): Promise<Report> {
       db`select coalesce(v.browser,'other') as browser, count(distinct v.id)::int as visits, count(e.id)::int as booked
          from bv_visits v left join bv_events e on e.visit_id = v.id and e.kind = 'booked'
          where ${inRange("v.started_at")} group by 1 order by visits desc`,
+      db`select coalesce(match, case when channel = 'unknown' then 'unknown' else 'exact' end) as q, count(*)::int as n
+         from bv_events where kind = 'booked' and ${inRange("at")} group by 1`,
+      db`select coalesce(v.consent,'none') as consent, count(distinct v.id)::int as visits, count(e.id)::int as booked
+         from bv_visits v left join bv_events e on e.visit_id = v.id and e.kind = 'booked'
+         where ${inRange("v.started_at")} group by 1`,
     ]);
 
   const map = new Map<string, ChannelRow>();
@@ -211,6 +220,12 @@ export async function loadReport(range: Range): Promise<Report> {
     daily: daily.map((r) => ({ day: r.day, visits: n(r.visits), clicks: n(r.clicks), booked: n(r.booked) })),
     devices: devices.map((r) => ({ device: r.device, visits: n(r.visits) })),
     browsers: browsers.map((r) => ({ browser: r.browser, visits: n(r.visits), booked: n(r.booked) })),
+    consent: consent.map((r) => ({ consent: r.consent, visits: n(r.visits), booked: n(r.booked) })),
+    matchQuality: {
+      exact: n(quality.find((r) => r.q === "exact")?.n),
+      time: n(quality.find((r) => r.q === "time")?.n),
+      unknown: n(quality.find((r) => r.q === "unknown")?.n),
+    },
     spend: spendRows.map((r) => ({ id: n(r.id), month: r.month, channel: r.channel, campaign: r.campaign, amount: n(r.amount), note: r.note })),
     results: resultRows.map((r) => ({ id: n(r.id), month: r.month, channel: r.channel, bookings: n(r.bookings), revenue: r.revenue == null ? null : n(r.revenue), note: r.note })),
   };
@@ -344,6 +359,12 @@ export function demoReport(range: Range): Report {
       { device: "desktop", visits: Math.round(totalV * 0.18) },
       { device: "tablet", visits: Math.round(totalV * 0.04) },
     ],
+    consent: [
+      { consent: "yes", visits: Math.round(totalV * 0.46), booked: Math.round(totalB * 0.5) },
+      { consent: "no", visits: Math.round(totalV * 0.31), booked: Math.round(totalB * 0.3) },
+      { consent: "none", visits: Math.round(totalV * 0.23), booked: Math.round(totalB * 0.2) },
+    ],
+    matchQuality: { exact: Math.round(totalB * 0.68), time: Math.round(totalB * 0.27), unknown: totalB - Math.round(totalB * 0.68) - Math.round(totalB * 0.27) },
     browsers: [
       ["instagram_app", 0.27, 0.22],
       ["safari", 0.3, 0.34],
