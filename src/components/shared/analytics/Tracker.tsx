@@ -20,8 +20,8 @@ import { ANALYTICS } from "@/lib/analytics/config";
  * Nothing identifying is stored: the visit id is random and kept in memory, so a
  * visit ends with the tab. Only if the visitor allowed statistics cookies is the id
  * kept in sessionStorage, so a reload or a new tab keeps the original source.
- * Booking clicks and bookings are also pushed to the GTM dataLayer
- * ("book_click", "booking_confirmed") for GA4 / Ads conversions.
+ * GA4 events (book_click, booking_completed) are sent separately by the consent
+ * code (googleAnalytics.ts, tak/BookingCompleted.tsx), so nothing is pushed here.
  */
 const ENDPOINT = "/api/t";
 const SS_KEY = "bv-visit";
@@ -43,11 +43,6 @@ function send(payload: Record<string, unknown>) {
     /* fall through */
   }
   fetch(ENDPOINT, { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(() => {});
-}
-
-function pushDataLayer(event: Record<string, unknown>) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(event);
 }
 
 function randomId() {
@@ -116,7 +111,6 @@ function recordBooking() {
   const finish = (id: string | null, service: string | null) => {
     const sv = service ?? fallbackService;
     send({ t: "click", id: id ?? randomId(), k: "booked", sv, h: group ?? "", p: window.location.pathname });
-    pushDataLayer({ event: "booking_confirmed", service: sv ?? "" });
   };
   const stored = storedVisit();
   if (typeof BroadcastChannel === "undefined") return finish(stored, null);
@@ -206,7 +200,6 @@ export default function Tracker() {
       touchVisit();
       if (kind === "booking") {
         lastBooking = { service, at: Date.now() };
-        pushDataLayer({ event: "book_click", service: service ?? "", booking_host: url.hostname });
       }
       if (kind === "gift" && url.hostname === "buy.stripe.com" && !url.searchParams.has("client_reference_id")) {
         // Lets the Stripe webhook attribute the sale to this visit's channel.

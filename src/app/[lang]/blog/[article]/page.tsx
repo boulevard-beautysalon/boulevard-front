@@ -19,9 +19,17 @@ import RelatedServiceBox from "@/components/articlePage/meta/RelatedServiceBox";
 import TableOfContents from "@/components/articlePage/toc/TableOfContents";
 import { localizePath, toLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
+import { toBlogCards } from "@/utils/toBlogCards";
 import { notFound } from "next/navigation";
+import { redirectToExistingLanguage } from "@/utils/redirectToExistingLanguage";
 
 type ArticlePageProps = PageProps<"/[lang]/blog/[article]">;
+
+// Without this every visit renders the article on the server. The empty list
+// means: build an article on its first visit, then serve it from the cache.
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({
   params,
@@ -37,6 +45,7 @@ export async function generateMetadata({
     lang,
     path: localizePath(`/blog/${article}`, lang),
     pathForSlug: (slug) => `/blog/${slug}`,
+    ogType: "article",
   });
 }
 
@@ -56,13 +65,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const blogPosts = await fetchSanityData<BlogPost[]>(ALL_BLOG_POSTS_QUERY, { lang });
 
   if (!currentArticle) {
+    await redirectToExistingLanguage("blogPost", article, lang, (s) => `/blog/${s}`);
     notFound();
   }
 
   const { heroTitle, slug } = currentArticle;
 
   // Same rubric first, never the current article.
-  const relatedPosts = (blogPosts || [])
+  const relatedPosts = toBlogCards(blogPosts)
     .filter((post) => post.slug !== slug)
     .sort(
       (a, b) =>

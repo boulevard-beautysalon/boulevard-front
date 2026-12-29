@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { fetchSanityData } from "@/utils/fetchSanityData";
 import { SITE_URL } from "@/lib/siteUrl";
 import { SERVICE_PAGE_SLUGS_QUERY } from "@/lib/queries";
+import { LEGAL_PAGES, type LegalPageKey } from "@/constants/legalPages";
 
 type BlogPostSitemapEntry = {
   slug: string;
@@ -32,7 +33,13 @@ const STATIC_PAGES_LASTMOD_QUERY = `{
   "home": *[_type in ["homePageSeo", "homeFaq", "service", "teamMember", "results", "workingHours"]] | order(_updatedAt desc)[0]._updatedAt,
   "services": *[_type in ["servicesPageSeo", "servicesFaq", "service", "servicePage"]] | order(_updatedAt desc)[0]._updatedAt,
   "gavekort": *[_type == "giftCard"] | order(_updatedAt desc)[0]._updatedAt,
-  "blog": *[_type == "blogPost"] | order(_updatedAt desc)[0]._updatedAt
+  "blog": *[_type == "blogPost"] | order(_updatedAt desc)[0]._updatedAt,
+  "legal": {
+    "about": *[_type == "legalPage" && pageKey == "about"] | order(_updatedAt desc)[0]._updatedAt,
+    "privacy": *[_type == "legalPage" && pageKey == "privacy"] | order(_updatedAt desc)[0]._updatedAt,
+    "cookies": *[_type == "legalPage" && pageKey == "cookies"] | order(_updatedAt desc)[0]._updatedAt,
+    "terms": *[_type == "legalPage" && pageKey == "terms"] | order(_updatedAt desc)[0]._updatedAt
+  }
 }`;
 
 type StaticPagesLastmod = {
@@ -40,6 +47,7 @@ type StaticPagesLastmod = {
   services?: string;
   gavekort?: string;
   blog?: string;
+  legal?: Partial<Record<LegalPageKey, string>>;
 };
 
 function toIsoDate(value?: string): string {
@@ -87,6 +95,14 @@ export async function GET() {
       { loc: "/en", lastmod: lastmod?.home || now, changefreq: "weekly", priority: 0.8 },
       { loc: "/en/services", lastmod: lastmod?.services || now, changefreq: "monthly", priority: 0.7 },
       { loc: "/en/blog", lastmod: lastmod?.blog || now, changefreq: "monthly", priority: 0.6 },
+      ...LEGAL_PAGES.flatMap((page): SitemapUrl[] => {
+        const date = lastmod?.legal?.[page.key] || now;
+        const priority = page.key === "about" ? 0.7 : 0.2;
+        return [
+          { loc: `/${page.slug}`, lastmod: date, changefreq: "monthly", priority },
+          { loc: `/en/${page.slug}`, lastmod: date, changefreq: "monthly", priority: priority / 2 },
+        ];
+      }),
     ];
 
     const blogPosts = await fetchSanityData<BlogPostSitemapEntry[]>(

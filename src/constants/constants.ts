@@ -17,11 +17,11 @@ export const BODYCARE_INSTAGRAM_URL =
 export const BODYCARE_SITE_URL = "https://www.learnwax.eu/";
 
 /** Where the "site created by WEBBOND" credit points. */
-export const CREDIT_URL = "https://webbond.dk/";
+export const CREDIT_URL = "https://www.webbond.dk/";
 
 export const FACEBOOK_URL =
   "https://www.facebook.com/share/17Fr2f9xsW/?mibextid=wwXIfr";
 
 export const CODE_SITE_URL = "https://www.code-site.art/";
 
-export const WEB_BOND_URL = "https://webbond.dk/";
+export const WEB_BOND_URL = "https://www.webbond.dk/";

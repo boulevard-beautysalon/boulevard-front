@@ -1,5 +1,6 @@
 import { getT } from "@/i18n/server";
 import Container from "@/components/shared/container/Container";
+import { IMAGE_ALTS } from "@/i18n/imageAlts";
 import Image from "next/image";
 import FormButton from "@/components/shared/buttons/FormButton";
 import MarqueeLine from "@/components/shared/marquee/MarqueeLine";
@@ -8,7 +9,7 @@ import { fadeInAnimation } from "@/utils/animationVariants";
 import { ADDRESS_URL } from "@/constants/constants";
 
 export default async function About() {
-  const { t } = await getT();
+  const { t, lang } = await getT();
   return (
     <section id="about" className="pb-14 lg:pb-20 scroll-mt-30">
       <Container className="relative lg:flex lg:flex-row-reverse lg:gap-6">
@@ -36,8 +37,9 @@ export default async function About() {
             />
             <Image
               src="/images/homePage/about/image.webp"
-              alt="Boulevard Beauty Salon, Kongensgade 19 i Horsens"
+              alt={IMAGE_ALTS.about[lang]}
               fill
+              sizes="(max-width: 1023px) 100vw, 50vw"
               className="-z-20 object-cover"
             />
             <h2 className="mb-11 lg:mb-[53px] font-evolenta text-[32px] leading-[120%] font-normal uppercase text-beige">
@@ -166,8 +168,9 @@ export default async function About() {
           >
             <Image
               src="/images/homePage/about/map.webp"
-              alt="Kort: Boulevard Beauty Salon, Kongensgade 19, 8700 Horsens"
+              alt={IMAGE_ALTS.map[lang]}
               fill
+              sizes="(max-width: 431px) 100vw, (max-width: 1023px) 50vw, 25vw"
               className="object-cover xl:group-hover:scale-105 transition duration-1200 ease-in-out"
             />
           </motion.a>

@@ -5,6 +5,7 @@ import { postHref, postT } from "@/utils/blogPostLang";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import { getBlogPostCardImageUrl } from "@/utils/getBlogPostImageUrl";
+import { calculateReadingTime } from "@/utils/calculateReadingTime";
 import EstimatedReadingTime from "@/components/shared/estReadingTime/EstimatedReadingTime";
 
 interface ArticleTwoProps {
@@ -45,6 +46,7 @@ export default function ArticleTwo({ post }: ArticleTwoProps) {
             src={getBlogPostCardImageUrl(post, { fitCrop: true })}
             alt={heroTitle}
             fill
+            sizes="(max-width: 1279px) 50vw, 25vw"
             className="object-cover"
           />
         </div>
@@ -57,7 +59,7 @@ export default function ArticleTwo({ post }: ArticleTwoProps) {
           {heroDescription}
         </p>
         <div className="flex gap-3 items-center flex-wrap">
-          <EstimatedReadingTime post={post} />
+          <EstimatedReadingTime minutes={calculateReadingTime(post)} />
         </div>
       </motion.div>
     </Link>

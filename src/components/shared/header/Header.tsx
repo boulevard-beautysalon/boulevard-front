@@ -6,7 +6,7 @@ import NavMenu from "./NavMenu";
 import Button from "../buttons/Button";
 import BurgerMenu from "./burgerMenu/BurgerMenu";
 import Link from "next/link";
-import ContactFormModal from "../contactFormModal/ContactFormModal";
+import LazyContactFormModal from "../contactFormModal/LazyContactFormModal";
 import { usePathname } from "next/navigation";
 import type { ServicePageLink } from "@/types/servicePage";
 import { ServiceNavProvider, findServicePage } from "./ServiceNavContext";
@@ -77,7 +77,7 @@ export default function Header({ servicePages = [] }: HeaderProps) {
             />
           </div>
         </div>
-        <ContactFormModal
+        <LazyContactFormModal
           isModalShown={isContactModalOpen}
           setIsModalShown={setIsContactModalOpen}
           source={t.nav.contact}

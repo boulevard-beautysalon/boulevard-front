@@ -13,7 +13,7 @@ export default function RelatedServiceBox({ article }: { article: BlogPost }) {
     <aside className="mt-14 lg:mt-20 rounded-[18px] bg-black text-beige p-6 lg:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
       <div>
         <p className="mb-2 text-[12px] uppercase tracking-[0.08em] opacity-70">
-          Relateret behandling
+          {t.blog.relatedLabel}
         </p>
         <p className="font-evolenta text-[22px] lg:text-[28px] uppercase leading-[120%]">
           {category.serviceLabel}

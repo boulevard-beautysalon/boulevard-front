@@ -1,3 +1,5 @@
+import { useLang } from "@/i18n/LangProvider";
+import { resultAlt } from "./resultsAlt";
 import Image from "next/image";
 import type { ResultsCard, SanityImageDimensions } from "@/types/results";
 import { urlForSanityImage } from "@/utils/getUrlForSanityImage";
@@ -29,6 +31,7 @@ export default function SingleImageCard({
   card,
   onImageClick,
 }: SingleImageCardProps) {
+  const lang = useLang();
   const heightPx = RESULTS_SLIDE_HEIGHT_PX;
   const widthPx = getDisplayWidthPx(heightPx, card.image.dimensions);
 
@@ -45,7 +48,7 @@ export default function SingleImageCard({
     >
       <Image
         src={src}
-        alt={card.image.alt ?? "Resultat fra Boulevard Beauty Salon i Horsens"}
+        alt={resultAlt(card.image, lang)}
         width={widthPx}
         height={heightPx}
         className="h-full w-full object-cover"

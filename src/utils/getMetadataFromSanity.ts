@@ -39,6 +39,8 @@ interface GetMetadataFromSanityParams {
   lang?: Locale;
   /** Public paths of this page per language (for hreflang). Omit = same path in both languages. */
   languagePaths?: Partial<Record<Locale, string>>;
+  /** Open Graph type: "article" for blog posts, "website" for everything else. */
+  ogType?: "website" | "article";
 }
 
 export function getMetadataFromSanity({
@@ -48,6 +50,7 @@ export function getMetadataFromSanity({
   defaultDescription,
   lang = DEFAULT_LOCALE,
   languagePaths,
+  ogType = "website",
 }: GetMetadataFromSanityParams): Metadata {
   defaultDescription ??=
     lang === "en"
@@ -105,7 +108,7 @@ export function getMetadataFromSanity({
           alt: seo?.opengraphImage?.alt || metaTitle,
         },
       ],
-      type: "website",
+      type: ogType,
       locale: OG_LOCALE[lang],
       siteName: "Boulevard Beauty Salon",
       url: canonicalUrl,

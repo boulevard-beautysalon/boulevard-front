@@ -48,6 +48,7 @@ export default function ArticleOne({ post }: ArticleOneProps) {
               src={getBlogPostCardImageUrl(post, { fitCrop: true })}
               alt={heroTitle}
               fill
+              sizes="(max-width: 767px) 100vw, 50vw"
               className="object-cover"
             />
           </div>

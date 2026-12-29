@@ -442,3 +442,14 @@ export const LEGAL_PAGE_QUERY = `coalesce(
   *[_type == "legalPage" && pageKey == $key && language == $lang][0],
   *[_type == "legalPage" && pageKey == $key && coalesce(language, "da") == "da"][0]
 ){ title, metaDescription, updatedAt, language, body }`;
+
+/**
+ * A page asked for in a language it doesn't exist in (e.g. /en/blog/<danish-slug>
+ * from the language switch before hydration). Returns the same slug in any
+ * language plus its translations, so the route can redirect instead of 404.
+ */
+export const SLUG_IN_ANY_LANGUAGE_QUERY = `*[_type == $type && slug.current == $slug && !(_id in path("drafts.**"))][0]{
+  "slug": slug.current,
+  "language": ${LANG},
+  ${TRANSLATION}
+}`;

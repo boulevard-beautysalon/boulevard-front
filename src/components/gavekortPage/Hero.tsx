@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ResponsiveHeroImage from "@/components/shared/ResponsiveHeroImage";
 import Container from "@/components/shared/container/Container";
 import Button from "@/components/shared/buttons/Button";
 import * as motion from "motion/react-client";
@@ -18,23 +18,11 @@ export default function Hero() {
         }}
       />
       <div className="absolute -z-20 inset-0 w-full h-full rounded-b-[36px] overflow-hidden">
-        <Image
-          src="/images/gavekortPage/hero/bg-desk.webp"
-          alt="Boulevard salon interior"
-          fill
-          priority
-          fetchPriority="high"
-          sizes="(max-width: 768px) 100vw, 100vw"
-          className="hidden md:block object-cover object-[center_55%]"
-        />
-        <Image
-          src="/images/gavekortPage/hero/bg-mob.webp"
-          alt="Boulevard salon interior"
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-          className="md:hidden object-cover object-[center_55%]"
+        <ResponsiveHeroImage
+          mobileSrc="/images/gavekortPage/hero/bg-mob.webp"
+          desktopSrc="/images/gavekortPage/hero/bg-desk.webp"
+          alt="Lyst venteområde i Boulevard Beauty Salon i Horsens"
+          className="object-cover object-[center_55%]"
         />
       </div>
 

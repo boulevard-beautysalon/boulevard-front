@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { redirectToExistingLanguage } from "@/utils/redirectToExistingLanguage";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs/Breadcrumbs";
 import Faq from "@/components/shared/faq/Faq";
 import { FaqSchema } from "@/components/shared/faq/FaqSchema";
@@ -80,7 +81,10 @@ export default async function ServiceLandingPage({ params }: ServicePageProps) {
     { slug: servicePage, lang },
   ).catch(() => null);
 
-  if (!page) notFound();
+  if (!page) {
+    await redirectToExistingLanguage("servicePage", servicePage, lang, (s) => `/${s}`);
+    notFound();
+  }
 
   const workingHours = await getWorkingHours().catch(() => null);
   const hoursLine = workingHours

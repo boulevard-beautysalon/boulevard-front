@@ -6,6 +6,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import { useT } from "@/i18n/LangProvider";
 import { legalPage } from "@/constants/legalPages";
 import { OPEN_EVENT, readConsent, saveConsent, type Consent } from "./consentStore";
+import { loadGoogleAnalytics, trackOutboundClicks } from "./googleAnalytics";
 
 type Choice = Pick<Consent, "statistics" | "marketing">;
 
@@ -29,9 +30,9 @@ function pushConsent(mode: "default" | "update", c: Choice) {
  * Own cookie banner (Danish cookie order + GDPR): nothing but necessary storage
  * before a choice, "Accept all" and "Only necessary" equally prominent, granular
  * settings, and a footer link to change or withdraw consent. GTM only loads after
- * the visitor allows statistics or marketing.
+ * the visitor allows statistics or marketing; GA4 (gtag.js) only after statistics.
  */
-export default function ConsentManager({ gtmId }: { gtmId: string }) {
+export default function ConsentManager({ gtmId, gaId }: { gtmId: string; gaId: string }) {
   const { t, href, lang } = useT();
   const [consent, setConsent] = useState<Consent | null>(null);
   const [open, setOpen] = useState(false);
@@ -75,6 +76,14 @@ export default function ConsentManager({ gtmId }: { gtmId: string }) {
     // only when GTM is about to mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loadGtm]);
+
+  // GA4 only with statistics consent; runs after the consent "default" above.
+  const loadGa = !!consent?.statistics;
+  useEffect(() => {
+    if (!loadGa) return;
+    loadGoogleAnalytics(gaId);
+    return trackOutboundClicks();
+  }, [loadGa, gaId]);
 
   const btn =
     "glass-shimmer relative flex h-11 flex-1 basis-0 min-w-[140px] items-center justify-center rounded-full border px-4 text-[11px] uppercase tracking-[0.06em] transition-[filter,background-color] duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-silver";

@@ -3,12 +3,15 @@ import Link from "next/link";
 import Container from "@/components/shared/container/Container";
 import { localizePath, toLocale } from "@/i18n/config";
 import { INSTAGRAM_URL } from "@/constants/constants";
+import BookingCompleted from "./BookingCompleted";
 
 /**
  * Thank-you page after an online booking. Each Planway account sends clients here
  * (Planway → Indstillinger → Online booking → "Ekstern bekræftelsesside":
- * https://www.boulevardsalon.dk/tak?m=<planway sub-domain>). The Tracker records the
- * booking with the channel it came from. Not indexed.
+ * https://www.boulevardsalon.dk/tak?m=<planway sub-domain>). BookingCompleted sends
+ * the GA4 event "booking_completed" with that account; GA4 keeps the visitor's
+ * original source (Google, profile, ChatGPT...). The site's own Tracker records the
+ * same booking for /admin with the channel it came from. Not indexed.
  */
 export const metadata: Metadata = {
   title: "Tak for din booking | Boulevard Beauty Salon",
@@ -38,6 +41,7 @@ export default async function ThankYouPage({ params }: PageProps<"/[lang]/tak">)
   const link = "inline-flex h-12 items-center justify-center rounded-full border px-6 text-[12px] uppercase tracking-[0.06em] transition-colors";
   return (
     <section className="bg-greige text-black">
+      <BookingCompleted />
       <Container className="pt-[140px] pb-20 lg:pt-[180px] lg:pb-28">
         <h1 className="mb-6 font-evolenta text-[36px] uppercase leading-[120%] lg:text-[56px]">{t.title}</h1>
         <p className="max-w-[640px] text-[16px] leading-[150%] lg:text-[18px]">{t.text}</p>

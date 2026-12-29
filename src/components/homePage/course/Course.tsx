@@ -2,12 +2,13 @@ import { WaxBeadCluster } from "@/components/shared/decor/WaxBead";
 import { getT } from "@/i18n/server";
 import Button from "@/components/shared/buttons/Button";
 import Container from "@/components/shared/container/Container";
+import { IMAGE_ALTS } from "@/i18n/imageAlts";
 import Image from "next/image";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
 export default async function Course() {
-  const { t } = await getT();
+  const { t, lang } = await getT();
   return (
     <section className="pb-14 lg:pb-20">
       <Container>
@@ -60,8 +61,9 @@ export default async function Course() {
           <div className="relative sm:w-[calc(100%-267px-20px)] h-[150px] xs:h-50 sm:h-auto rounded-[16px] overflow-hidden">
             <Image
               src="/images/homePage/course/imageOne.webp"
-              alt="Voksekursus hos Boulevard Beauty Salon i Horsens"
+              alt={IMAGE_ALTS.course[lang]}
               fill
+              sizes="(max-width: 639px) 100vw, 70vw"
               className="object-cover object-[center_73%]"
             />
           </div>
@@ -112,8 +114,8 @@ export default async function Course() {
 
           <div className="sm:w-[calc(100%-267px-20px)] grid grid-cols-2 items-center gap-3 lg:gap-6 rounded-[16px] bg-white/60 p-3 lg:p-6">
             {[
-              { src: "/images/gavekortPage/design/gift-front.webp", alt: "Boulevard Beauty Salon gavekort, forside" },
-              { src: "/images/gavekortPage/design/gift-back.webp", alt: "Boulevard Beauty Salon gavekort, bagside" },
+              { src: "/images/gavekortPage/design/gift-front.webp", alt: IMAGE_ALTS.giftCardFront[lang] },
+              { src: "/images/gavekortPage/design/gift-back.webp", alt: IMAGE_ALTS.giftCardBack[lang] },
             ].map((card) => (
               <div
                 key={card.src}
