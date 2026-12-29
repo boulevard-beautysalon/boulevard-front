@@ -2,7 +2,7 @@
 import { useMemo, useRef } from "react";
 import { useUrlSearchParams } from "@/hooks/useUrlSearchParams";
 import Container from "@/components/shared/container/Container";
-import { BlogPost } from "@/types/blogPost";
+import { BlogCardPost } from "@/types/blogPost";
 import BlogCard from "./BlogCard";
 import BlogCategoryFilter from "./BlogCategoryFilter";
 import Pagination from "@/components/shared/pagination/Pagination";
@@ -15,7 +15,7 @@ import {
 } from "@/constants/blogCategories";
 
 interface BlogListProps {
-  blogPosts: BlogPost[];
+  blogPosts: BlogCardPost[];
 }
 
 export default function BlogList({ blogPosts }: BlogListProps) {

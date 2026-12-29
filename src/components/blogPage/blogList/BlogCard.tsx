@@ -1,4 +1,4 @@
-import { BlogPost } from "@/types/blogPost";
+import { BlogCardPost } from "@/types/blogPost";
 import Image from "next/image";
 import { getBlogPostCardImageUrl } from "@/utils/getBlogPostImageUrl";
 import Link from "next/link";
@@ -6,7 +6,7 @@ import EstimatedReadingTime from "@/components/shared/estReadingTime/EstimatedRe
 import { getLocalizedCategory, postHref, postLang, postT } from "@/utils/blogPostLang";
 
 interface BlogCardProps {
-  post: BlogPost;
+  post: BlogCardPost;
 }
 
 export default function BlogCard({ post }: BlogCardProps) {
@@ -44,7 +44,7 @@ export default function BlogCard({ post }: BlogCardProps) {
           className="object-cover xl:group-hover:scale-105 transition duration-1200 ease-in-out"
         />
         <EstimatedReadingTime
-          post={post}
+          minutes={post.readingTime}
           className="absolute bottom-4 left-4"
         />
       </div>

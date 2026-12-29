@@ -1,11 +1,11 @@
 import Container from "@/components/shared/container/Container";
 import SectionTitle from "@/components/shared/titles/SectionTitle";
 import RecommendedPostsSlider from "./RecommendedPostsSlider";
-import { BlogPost } from "@/types/blogPost";
+import { BlogCardPost } from "@/types/blogPost";
 import { postT } from "@/utils/blogPostLang";
 
 interface RecommendedPostsMobileProps {
-  posts: BlogPost[];
+  posts: BlogCardPost[];
   uniqueKey: string;
 }
 

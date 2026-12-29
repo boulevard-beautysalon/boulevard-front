@@ -1,11 +1,12 @@
 import { getT } from "@/i18n/server";
+import { IMAGE_ALTS } from "@/i18n/imageAlts";
 import Image from "next/image";
 import Container from "@/components/shared/container/Container";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 
 export default async function Hero() {
-  const { t } = await getT();
+  const { t, lang } = await getT();
   return (
     <section
       id="hero"
@@ -21,10 +22,11 @@ export default async function Hero() {
       <div className="absolute -z-20 inset-0 w-full h-full rounded-b-[36px] overflow-hidden">
         <Image
           src="/images/servicesPage/hero/image.webp"
-          alt="Behandlinger hos Boulevard Beauty Salon i Horsens"
+          alt={IMAGE_ALTS.servicesHero[lang]}
           fill
           priority
           fetchPriority="high"
+          sizes="100vw"
           className="object-cover md:object-[center_69%]"
         />
       </div>

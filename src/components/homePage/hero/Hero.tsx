@@ -4,6 +4,7 @@ import type { MouseEventHandler } from "react";
 import { usePathname } from "next/navigation";
 
 import Button from "@/components/shared/buttons/Button";
+import { IMAGE_ALTS } from "@/i18n/imageAlts";
 import Image from "next/image";
 import Container from "@/components/shared/container/Container";
 import * as motion from "motion/react-client";
@@ -13,7 +14,7 @@ import { useT } from "@/i18n/LangProvider";
 
 export default function Hero() {
   const pathname = usePathname();
-  const { t, href } = useT();
+  const { t, href, lang } = useT();
   const isHomePage = ["/", "", "/en"].includes(pathname);
 
   const scrollToServices: MouseEventHandler<HTMLAnchorElement> = (e) => {
@@ -41,7 +42,7 @@ export default function Hero() {
         {/* One calm photo (the BOULEVARD mirror sign) instead of a slideshow. */}
         <Image
           src="/images/homePage/hero/imageThree.webp"
-          alt="BOULEVARD Beauty Salon skilt på spejlet i salonen i Horsens"
+          alt={IMAGE_ALTS.homeHero[lang]}
           fill
           priority
           fetchPriority="high"

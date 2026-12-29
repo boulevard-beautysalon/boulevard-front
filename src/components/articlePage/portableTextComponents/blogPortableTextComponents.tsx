@@ -239,6 +239,7 @@ export const getBlogPortableTextComponents = (
             width={width}
             height={height}
             alt={alt}
+            sizes="(max-width: 1023px) 100vw, 900px"
             className="block w-auto h-auto max-w-full rounded-[12px]"
           />
         </motion.div>

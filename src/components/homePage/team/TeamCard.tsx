@@ -1,4 +1,6 @@
 import type { TeamMember } from "@/types/team";
+import { IMAGE_ALTS } from "@/i18n/imageAlts";
+import { useLang } from "@/i18n/LangProvider";
 import Image from "next/image";
 import Link from "next/link";
 import { urlForSanityImage } from "@/utils/getUrlForSanityImage";
@@ -17,6 +19,7 @@ function isExternalHref(href: string): boolean {
 }
 
 export default function TeamCard({ teamMember }: TeamCardProps) {
+  const lang = useLang();
   const href = teamMember.link?.trim();
 
   const cardInner = (
@@ -24,7 +27,7 @@ export default function TeamCard({ teamMember }: TeamCardProps) {
       <div className="pointer-events-none absolute inset-0 -z-10">
         <Image
           src={urlForSanityImage(teamMember.photo).url()}
-          alt={teamMember.name}
+          alt={teamMember.photo?.alt || IMAGE_ALTS.teamMember[lang](teamMember.name)}
           fill
           className="object-cover transition duration-1200 ease-in-out xl:group-hover:scale-105"
           sizes="289px"

@@ -26,7 +26,7 @@ const montserrat = Montserrat({
 });
 
 const evolenta = localFont({
-  src: "../../../public/fonts/evolenta-regular.ttf",
+  src: "../../../public/fonts/evolenta-regular.woff2",
   variable: "--font-evolenta",
   display: "swap",
   preload: true,
