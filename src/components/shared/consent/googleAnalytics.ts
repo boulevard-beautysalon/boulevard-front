@@ -22,6 +22,18 @@ function gtag(): Gtag {
 }
 
 let loadedId: string | null = null;
+
+/** Sites that are part of our own booking/payment flow, never a traffic source. */
+const OWN_FLOW_HOSTS = ["planway.com", "stripe.com"];
+
+function isOwnFlowReferrer(referrer: string): boolean {
+  try {
+    const host = new URL(referrer).hostname.toLowerCase();
+    return OWN_FLOW_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+  } catch {
+    return false;
+  }
+}
 /** Events fired before gtag.js was configured (e.g. on /tak during first render). */
 const pending: [string, Record<string, unknown>][] = [];
 
@@ -39,6 +51,10 @@ export function loadGoogleAnalytics(measurementId: string) {
   loadedId = measurementId;
   const g = gtag();
   g("js", new Date());
+  // Back from the booking system or payment page (e.g. Planway -> /tak): don't count
+  // that site as a new traffic source, so the visit keeps its original source
+  // (Google, the Google profile, ChatGPT...). Same as GA4's "unwanted referrals".
+  if (isOwnFlowReferrer(document.referrer)) g("set", "ignore_referrer", true);
   g("config", measurementId);
   for (const [name, params] of pending.splice(0)) g("event", name, params);
   const s = document.createElement("script");
