@@ -1,0 +1,367 @@
+{
+ "/images/blogPage/hero/image.webp": {
+  "hash": "928f1555",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1920
+  ]
+ },
+ "/images/footer/hand-mob.webp": {
+  "hash": "86bd91ae",
+  "widths": [
+   384,
+   640,
+   682
+  ]
+ },
+ "/images/footer/hand.webp": {
+  "hash": "95a6ab1b",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1332
+  ]
+ },
+ "/images/footer/logo-desk.webp": {
+  "hash": "81a03240",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1920
+  ]
+ },
+ "/images/footer/spatulas-desk.webp": {
+  "hash": "6e5546ee",
+  "widths": [
+   384,
+   640,
+   709
+  ]
+ },
+ "/images/footer/spatulas.webp": {
+  "hash": "351807d9",
+  "widths": [
+   373
+  ]
+ },
+ "/images/gavekortPage/design/gift-back.webp": {
+  "hash": "a0395a8b",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1800
+  ]
+ },
+ "/images/gavekortPage/design/gift-front.webp": {
+  "hash": "818e5338",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1800
+  ]
+ },
+ "/images/gavekortPage/hero/bg-desk.webp": {
+  "hash": "2251d0fb",
+  "widths": [
+   384,
+   640,
+   828,
+   1054
+  ]
+ },
+ "/images/gavekortPage/hero/bg-mob.webp": {
+  "hash": "fc74417f",
+  "widths": [
+   384,
+   640,
+   828,
+   900
+  ]
+ },
+ "/images/gavekortPage/intro/cert-card.webp": {
+  "hash": "22c4bc7a",
+  "widths": [
+   384,
+   640,
+   828,
+   900
+  ]
+ },
+ "/images/homePage/about/image.webp": {
+  "hash": "ea9e3d32",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1920
+  ]
+ },
+ "/images/homePage/about/map.webp": {
+  "hash": "baab13ba",
+  "widths": [
+   384,
+   640
+  ]
+ },
+ "/images/homePage/course/imageOne.webp": {
+  "hash": "58436aff",
+  "widths": [
+   384,
+   640,
+   828,
+   853
+  ]
+ },
+ "/images/homePage/course/imageTwo.webp": {
+  "hash": "771e8d3c",
+  "widths": [
+   384,
+   640,
+   828,
+   853
+  ]
+ },
+ "/images/homePage/faq/decor-left.webp": {
+  "hash": "883e569c",
+  "widths": [
+   384,
+   584
+  ]
+ },
+ "/images/homePage/faq/decor-right.webp": {
+  "hash": "2b026732",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1410
+  ]
+ },
+ "/images/homePage/hero/imageFive.webp": {
+  "hash": "dedab55d",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1920
+  ]
+ },
+ "/images/homePage/hero/imageFour.webp": {
+  "hash": "79663526",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1920
+  ]
+ },
+ "/images/homePage/hero/imageOne.webp": {
+  "hash": "11110162",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1920
+  ]
+ },
+ "/images/homePage/hero/imageThree.webp": {
+  "hash": "09c39f29",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1920
+  ]
+ },
+ "/images/homePage/hero/imageTwo.webp": {
+  "hash": "d5859619",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1920
+  ]
+ },
+ "/images/homePage/hero/slideEleven.webp": {
+  "hash": "d4933a2f",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1366
+  ]
+ },
+ "/images/homePage/hero/slideFifteen.webp": {
+  "hash": "39f920be",
+  "widths": [
+   384,
+   640,
+   828,
+   1024
+  ]
+ },
+ "/images/homePage/hero/slideFive.webp": {
+  "hash": "2ee48d04",
+  "widths": [
+   384,
+   640,
+   828,
+   853
+  ]
+ },
+ "/images/homePage/hero/slideFourteen.webp": {
+  "hash": "e69fd325",
+  "widths": [
+   384,
+   640,
+   828,
+   960
+  ]
+ },
+ "/images/homePage/hero/slideNine.webp": {
+  "hash": "604d1248",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1280
+  ]
+ },
+ "/images/homePage/hero/slideOne.webp": {
+  "hash": "d6e912f9",
+  "widths": [
+   384,
+   640,
+   828,
+   960
+  ]
+ },
+ "/images/homePage/hero/slideSeven.webp": {
+  "hash": "3373c3ad",
+  "widths": [
+   384,
+   640,
+   828,
+   853
+  ]
+ },
+ "/images/homePage/hero/slideSeventeen.webp": {
+  "hash": "e38ca1bd",
+  "widths": [
+   384,
+   640,
+   828,
+   1024
+  ]
+ },
+ "/images/homePage/hero/slideSix.webp": {
+  "hash": "d5105202",
+  "widths": [
+   384,
+   640,
+   828,
+   853
+  ]
+ },
+ "/images/homePage/hero/slideSixteen.webp": {
+  "hash": "f5729763",
+  "widths": [
+   384,
+   640,
+   828,
+   1024
+  ]
+ },
+ "/images/homePage/hero/slideTen.webp": {
+  "hash": "27e559e2",
+  "widths": [
+   384,
+   640,
+   828,
+   853
+  ]
+ },
+ "/images/homePage/hero/slideThree.webp": {
+  "hash": "a5eb7b98",
+  "widths": [
+   384,
+   640,
+   828,
+   960
+  ]
+ },
+ "/images/homePage/price/image-mob.webp": {
+  "hash": "d548e4ff",
+  "widths": [
+   384,
+   640,
+   720
+  ]
+ },
+ "/images/homePage/price/image.webp": {
+  "hash": "9c34ba12",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1920
+  ]
+ },
+ "/images/homePage/reviews/image.webp": {
+  "hash": "a44d9307",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1920
+  ]
+ },
+ "/images/homePage/reviews/review-1.webp": {
+  "hash": "b705cd84",
+  "widths": [
+   384,
+   640,
+   828,
+   1024
+  ]
+ },
+ "/images/logo.png": {
+  "hash": "a502f61c",
+  "widths": [
+   384,
+   600
+  ]
+ },
+ "/images/servicesPage/hero/image.webp": {
+  "hash": "116b1e7b",
+  "widths": [
+   384,
+   640,
+   828,
+   1200,
+   1920
+  ]
+ }
+}

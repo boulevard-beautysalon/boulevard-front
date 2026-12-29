@@ -4,6 +4,7 @@ import BlogList from "@/components/blogPage/blogList/BlogList";
 import { ALL_BLOG_POSTS_QUERY } from "@/lib/queries";
 import { fetchSanityData } from "@/utils/fetchSanityData";
 import { BlogPost } from "@/types/blogPost";
+import { toBlogCards } from "@/utils/toBlogCards";
 import type { Metadata } from "next";
 import { getMetadataFromSanity } from "@/utils/getMetadataFromSanity";
 import { localizePath, toLocale } from "@/i18n/config";
@@ -49,7 +50,7 @@ export default async function BlogPage({ params }: PageProps<"/[lang]/blog">) {
         className="pb-6 lg:pb-8"
       />
       <>
-        <BlogList blogPosts={blogPosts} />
+        <BlogList blogPosts={toBlogCards(blogPosts)} />
       </>
     </>
   );

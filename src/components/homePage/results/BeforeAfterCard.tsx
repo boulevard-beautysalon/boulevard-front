@@ -1,4 +1,6 @@
 import type { KeyboardEvent, MouseEvent } from "react";
+import { useLang } from "@/i18n/LangProvider";
+import { resultAlt } from "./resultsAlt";
 import Image from "next/image";
 import type { ResultsBeforeAfterCard } from "@/types/results";
 import { urlForSanityImage } from "@/utils/getUrlForSanityImage";
@@ -33,6 +35,7 @@ export default function BeforeAfterCard({
   onBeforeClick,
   onAfterClick,
 }: BeforeAfterCardProps) {
+  const lang = useLang();
   const beforeUrl = urlForSanityImage(card.beforeImage).width(600).url();
   const afterUrl = urlForSanityImage(card.afterImage).width(600).url();
 
@@ -41,7 +44,7 @@ export default function BeforeAfterCard({
       <div {...openableImageProps(onBeforeClick)}>
         <Image
           src={beforeUrl}
-          alt={card.beforeImage.alt ?? "Før"}
+          alt={resultAlt(card.beforeImage, lang, "before")}
           fill
           className="object-cover"
           sizes="(max-width: 768px) 45vw, 20vw"
@@ -53,7 +56,7 @@ export default function BeforeAfterCard({
       <div {...openableImageProps(onAfterClick)}>
         <Image
           src={afterUrl}
-          alt={card.afterImage.alt ?? "Efter"}
+          alt={resultAlt(card.afterImage, lang, "after")}
           fill
           className="object-cover"
           sizes="(max-width: 768px) 45vw, 20vw"

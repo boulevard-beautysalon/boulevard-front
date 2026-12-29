@@ -5,6 +5,7 @@ import { postHref, postT } from "@/utils/blogPostLang";
 import * as motion from "motion/react-client";
 import { fadeInAnimation } from "@/utils/animationVariants";
 import { getBlogPostCardImageUrl } from "@/utils/getBlogPostImageUrl";
+import { calculateReadingTime } from "@/utils/calculateReadingTime";
 import EstimatedReadingTime from "@/components/shared/estReadingTime/EstimatedReadingTime";
 
 interface ArticleThreeProps {
@@ -48,13 +49,14 @@ export default function ArticleThree({ post }: ArticleThreeProps) {
           {heroDescription}
         </p>
         <div className="flex gap-3 items-center flex-wrap mb-6">
-          <EstimatedReadingTime post={post} />
+          <EstimatedReadingTime minutes={calculateReadingTime(post)} />
         </div>
         <div className="flex-grow relative w-full rounded-[12px] overflow-hidden">
           <Image
             src={getBlogPostCardImageUrl(post, { fitCrop: true })}
             alt={heroTitle}
             fill
+            sizes="(max-width: 1279px) 50vw, 25vw"
             className="object-cover"
           />
         </div>

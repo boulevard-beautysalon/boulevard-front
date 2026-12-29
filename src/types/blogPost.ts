@@ -87,3 +87,8 @@ export type BlogPost = {
   faq?: FaqSection | null;
   seo?: PageSeo | null;
 };
+
+/** What a blog card needs. Article texts stay on the server, so list pages are small. */
+export type BlogCardPost = Omit<BlogPost, "content" | "faq" | "seo"> & {
+  readingTime: number;
+};
