@@ -143,11 +143,8 @@
     50% { background-position: 0% 0; }
     100% { background-position: 100% 0; }
   }
-  /* Slow spin of the WEBBOND planet (like on zuhvala.com). */
-  .spin-slow { animation: planet-spin 18s linear infinite; }
-  @keyframes planet-spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) {
-    .silver-shine, .spin-slow { animation: none; }
+    .silver-shine { animation: none; }
   }
 
   .side-arrow {
