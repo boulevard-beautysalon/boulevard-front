@@ -7,13 +7,14 @@ import { PERIODS, demoReport, loadReport, rangeFor, type Report } from "@/lib/an
 import { ADMIN_DICT, ADMIN_LANGS, LANG_COOKIE, THEME_COOKIE, channelLabel, toAdminLang, toAdminTheme, type AdminDict, type AdminLang, type AdminTheme } from "@/lib/analytics/i18n";
 import { ANALYTICS } from "@/lib/analytics/config";
 import BarChart from "./BarChart";
+import { GOOGLE_HISTORY } from "@/lib/analytics/history";
 import { addResult, addSpend, deleteResult, deleteSpend, login, logout, setAvgTicket } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-const TABS = ["overview", "channels", "services", "pages", "spend", "setup"] as const;
+const TABS = ["overview", "channels", "services", "pages", "spend", "history", "setup"] as const;
 type Tab = (typeof TABS)[number];
-const TAB_ICONS: Record<Tab, string> = { overview: "◧", channels: "⇢", services: "✦", pages: "▤", spend: "kr", setup: "⚙" };
+const TAB_ICONS: Record<Tab, string> = { overview: "◧", channels: "⇢", services: "✦", pages: "▤", spend: "kr", history: "G", setup: "⚙" };
 
 /** Number helpers in the dashboard language. */
 function formatters(locale: string) {
@@ -113,7 +114,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
             </nav>
           </header>
 
-          {demo && (
+          {demo && tab !== "history" && (
             <div className="mb-6 rounded-[14px] border border-[var(--warn-line)] bg-[var(--warn-bg)] px-4 py-3 text-[13px] leading-relaxed text-[var(--warn-fg)]">
               <b>{d.demoTitle}</b> {loadError ?? d.demoText} {d.demoAfter}
             </div>
@@ -388,6 +389,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
 
         </>
       )}
+          {tab === "history" && <GoogleHistory d={d} f={f} from={report.range.from} to={report.range.to} />}
           {tab === "setup" && (
             <>
               <SetupHelp d={d} />
@@ -647,6 +649,46 @@ function FreePaid({ d, report, f }: { d: AdminDict; report: Report; f: Fmt }) {
         </ul>
       </div>
     </section>
+  );
+}
+
+/** Google Search Console + Business Profile snapshot (daily), cut to the selected period. */
+function GoogleHistory({ d, f, from, to }: { d: AdminDict; f: Fmt; from: string; to: string }) {
+  const h = d.history;
+  const days = GOOGLE_HISTORY.days.filter((x) => x.day >= from && x.day < to);
+  const sum = (k: keyof (typeof days)[number]) => days.reduce((a, x) => a + (Number(x[k]) || 0), 0);
+  const stat = (label: string, value: number) => (
+    <div className="rounded-[10px] bg-[var(--field)] px-3 py-2">
+      <p className="text-[18px] font-semibold tabular-nums text-[var(--fg)]">{f.n(value)}</p>
+      <p className="text-[11px] text-[var(--muted)]">{label}</p>
+    </div>
+  );
+  return (
+    <>
+      <section className={`${card} mt-4`}>
+        <h2 className="text-[18px] font-semibold text-[var(--fg)]">{h.title}</h2>
+        <p className="mt-1 max-w-[820px] text-[13px] text-[var(--muted)]">{h.text(fmtDate(GOOGLE_HISTORY.asOf))}</p>
+      </section>
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <section className={card}>
+          <BarChart label={h.gsc} color="#338ced" data={days.map((x) => ({ day: x.day, value: x.gscClicks }))} />
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            {stat(`${h.gsc.split(":")[0]} · ${h.total}`, sum("gscClicks"))}
+            {stat(h.gscImpr, sum("gscImpressions"))}
+          </div>
+        </section>
+        <section className={card}>
+          <BarChart label={h.gbpWeb} color="#2f9e6b" data={days.filter((x) => x.gbpWebsite !== null).map((x) => ({ day: x.day, value: x.gbpWebsite ?? 0 }))} />
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {stat(`${h.gbpWeb.split(":")[0]} · ${h.total}`, sum("gbpWebsite"))}
+            {stat(h.gbpDir, sum("gbpDirections"))}
+            {stat(h.gbpCalls, sum("gbpCalls"))}
+            {stat(h.gbpBook, sum("gbpBookings"))}
+            {stat(h.gbpImpr, sum("gbpImpressions"))}
+          </div>
+        </section>
+      </div>
+    </>
   );
 }
 
